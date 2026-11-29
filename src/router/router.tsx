@@ -1,9 +1,10 @@
-import {createBrowserRouter} from "react-router";
+import ComparePage from "../components/compare/ComparePage.tsx";
+import { createBrowserRouter } from "react-router";
 import App from "../App.tsx";
 import Layout from "./Layout.tsx";
 import ErrorPage from "./ErrorPage.tsx";
 import Redirect from "./Redirect.tsx";
-import {productsLoader} from "./loaders.ts";
+import { productsLoader } from "./loaders.ts";
 import ProductListPage from "../components/product-list/ProductListPage.tsx";
 import ProductDetailPage from "../components/product-detail/ProductDetailPage.tsx";
 import ProductReviewsPage from "../components/product-reviews/ProductReviewsPage.tsx";
@@ -32,58 +33,82 @@ export const router = createBrowserRouter([
         errorElement: <ErrorPage />,
         hydrateFallbackElement: <p className="emptyTitle">Đang tải...</p>,
         children: [
-            {index: true, element: <App />, loader: productsLoader},
-            {path: "news", element: <News />},
-            {path: "register", element: <Register />},
-            {path: "login", element: <LogIn />},
-            {path: "dashboard", element:
+            { index: true, element: <App />, loader: productsLoader },
+            { path: "news", element: <News /> },
+            { path: "register", element: <Register /> },
+            { path: "login", element: <LogIn /> },
+            {
+                path: "dashboard",
+                element: (
                     <ProtectedRoute allowedRoles={["Admin"]}>
                         <Dashboard />
                     </ProtectedRoute>
+                ),
             },
-            {path: "aboutus", element: <AboutUs />},
-            {path: "stores", element: <Stores />},
-            {path: "products", element: <ProductListPage />, loader: productsLoader},
-            {path: "products/:id/reviews", element: <ProductReviewsPage />, loader: productsLoader},
-            {path: "products/:id/:slug?", element: <ProductDetailPage />, loader: productsLoader},
-            {path: "cart", element:
+            { path: "aboutus", element: <AboutUs /> },
+            { path: "stores", element: <Stores /> },
+            { path: "products", element: <ProductListPage />, loader: productsLoader },
+            { path: "products/:id/reviews", element: <ProductReviewsPage />, loader: productsLoader },
+            { path: "products/:id/:slug?", element: <ProductDetailPage />, loader: productsLoader },
+            {
+                path: "cart",
+                element: (
                     <ProtectedRoute allowedRoles={["User", "Admin"]}>
                         <CartPage />
                     </ProtectedRoute>
-                , loader: productsLoader},
-            {path: "wishlist", element:
+                ),
+                loader: productsLoader,
+            },
+            {
+                path: "wishlist",
+                element: (
                     <ProtectedRoute allowedRoles={["User", "Admin"]}>
                         <WishlistPage />
                     </ProtectedRoute>
-                , loader: productsLoader},
-            {path: "checkout", element:
+                ),
+                loader: productsLoader,
+            },
+            {
+                path: "checkout",
+                element: (
                     <ProtectedRoute allowedRoles={["User", "Admin"]}>
                         <CheckoutPage />
                     </ProtectedRoute>
-                , loader: productsLoader},
-            {path: "order-success", element:
+                ),
+                loader: productsLoader,
+            },
+            {
+                path: "order-success",
+                element: (
                     <ProtectedRoute allowedRoles={["User", "Admin"]}>
                         <OrderSuccessPage />
                     </ProtectedRoute>
-                , loader: productsLoader},
-            {path: "orders", element:
+                ),
+                loader: productsLoader,
+            },
+            {
+                path: "orders",
+                element: (
                     <ProtectedRoute allowedRoles={["User", "Admin"]}>
                         <OrderHistoryPage />
                     </ProtectedRoute>
-                , loader: productsLoader},
-            {path: "shippingPolicy", element: <ShippingPolicy />},
-            {path: "warrantyPolicy", element: <WarrantyPolicy />},
-            {path: "paymentPolicy", element: <PaymentPolicy />},
-            {path: "returnPolicy", element: <ReturnPolicy />},
-            {path: "privacyPolicy", element: <PrivacyPolicy />},
-            {path: "index.html", element: <Redirect pathname="/" />},
-            {path: "ui/productList.html", element: <Redirect pathname="/products" />},
-            {path: "ui/productDetail.html", element: <Redirect pathname="/products" />},
-            {path: "ui/cart.html", element: <Redirect pathname="/cart" />},
-            {path: "ui/wishlist.html", element: <Redirect pathname="/wishlist" />},
-            {path: "ui/checkout.html", element: <Redirect pathname="/checkout" />},
-            {path: "ui/orderSuccess.html", element: <Redirect pathname="/order-success" />},
-            {path: "ui/orderHistory.html", element: <Redirect pathname="/orders" />},
+                ),
+                loader: productsLoader,
+            },
+            { path: "shippingPolicy", element: <ShippingPolicy /> },
+            { path: "warrantyPolicy", element: <WarrantyPolicy /> },
+            { path: "paymentPolicy", element: <PaymentPolicy /> },
+            { path: "returnPolicy", element: <ReturnPolicy /> },
+            { path: "privacyPolicy", element: <PrivacyPolicy /> },
+            { path: "index.html", element: <Redirect pathname="/" /> },
+            { path: "ui/productList.html", element: <Redirect pathname="/products" /> },
+            { path: "ui/productDetail.html", element: <Redirect pathname="/products" /> },
+            { path: "ui/cart.html", element: <Redirect pathname="/cart" /> },
+            { path: "ui/wishlist.html", element: <Redirect pathname="/wishlist" /> },
+            { path: "ui/checkout.html", element: <Redirect pathname="/checkout" /> },
+            { path: "ui/orderSuccess.html", element: <Redirect pathname="/order-success" /> },
+            { path: "ui/orderHistory.html", element: <Redirect pathname="/orders" /> },
+            { path: "compare", element: <ComparePage />, loader: productsLoader },
         ],
     },
 ]);
