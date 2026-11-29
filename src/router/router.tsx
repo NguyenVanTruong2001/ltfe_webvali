@@ -1,3 +1,4 @@
+import ComparePage from "../components/compare/ComparePage.tsx";
 import {createBrowserRouter} from "react-router";
 import App from "../App.tsx";
 import Layout from "./Layout.tsx";
@@ -65,6 +66,7 @@ export const router = createBrowserRouter([
             {path: "ui/orderHistory.html", element: <Redirect pathname="/orders" />},
             {path: "ui/orderDetail.html", element: <Redirect pathname="/order-detail" />},
             {path: "ui/orderTracking.html", element: <Redirect pathname="/order-tracking" />},
+            { path: "compare", element: <ComparePage />, loader: productsLoader },
         ],
     },
 ]);
