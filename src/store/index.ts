@@ -1,10 +1,11 @@
-import {configureStore} from '@reduxjs/toolkit'
-import cartReducer, {saveCart} from './cartSlice.ts'
+import { configureStore } from '@reduxjs/toolkit'
+import cartReducer, { saveCart } from './cartSlice.ts'
+import compareReducer, { saveCompare } from './compareSlice.ts'
 import ordersReducer from './ordersSlice.ts'
 import productsReducer from './productsSlice.ts'
-import reviewsReducer, {saveHelpful, saveReviews} from './reviewsSlice.ts'
-import voucherReducer, {saveVoucher} from './voucherSlice.ts'
-import wishlistReducer, {saveWishlist} from './wishlistSlice.ts'
+import reviewsReducer, { saveHelpful, saveReviews } from './reviewsSlice.ts'
+import voucherReducer, { saveVoucher } from './voucherSlice.ts'
+import wishlistReducer, { saveWishlist } from './wishlistSlice.ts'
 
 export const store = configureStore({
     reducer: {
@@ -14,6 +15,7 @@ export const store = configureStore({
         reviews: reviewsReducer,
         orders: ordersReducer,
         voucher: voucherReducer,
+        compare: compareReducer,
     },
 })
 
@@ -33,6 +35,7 @@ persistOnChange((state) => state.cart.lines, saveCart)
 persistOnChange((state) => state.voucher.code, saveVoucher)
 persistOnChange((state) => state.reviews.items, saveReviews)
 persistOnChange((state) => state.reviews.helpful, saveHelpful)
+persistOnChange((state) => state.compare.ids, saveCompare)
 
 export type RootState = ReturnType<typeof store.getState>
 export type AppDispatch = typeof store.dispatch
