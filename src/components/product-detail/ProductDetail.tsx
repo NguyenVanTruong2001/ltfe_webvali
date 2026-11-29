@@ -1,4 +1,5 @@
 import {useState} from "react";
+import {useNavigate} from "react-router";
 import type {Product} from "../../types/Product.ts";
 import ProductBreadcrumb from "./ProductBreadcrumb.tsx";
 import ProductGallery from "./ProductGallery.tsx";
@@ -12,10 +13,13 @@ import {useProductOptions} from "../../hooks/useProductOptions.ts";
 import {useAppDispatch, useAppSelector} from "../../store/hooks.ts";
 import {addToCart} from "../../store/cartSlice.ts";
 import {selectWishIds, toggleWish} from "../../store/wishlistSlice.ts";
+import {getSession} from "../account/session.ts";
 
 export default function ProductDetail({product}: {product: Product}) {
     const options = useProductOptions(product);
     const dispatch = useAppDispatch();
+    const navigate = useNavigate();
+    const session = getSession();
     const wished = useAppSelector((state) => selectWishIds(state).includes(product.id));
     const [notice, setNotice] = useState<string | null>(null);
 
@@ -35,7 +39,7 @@ export default function ProductDetail({product}: {product: Product}) {
 
     const handleBuyNow = () => {
         addCurrentToCart();
-        window.location.assign("/ui/checkout.html");
+        navigate("/checkout");
     };
 
     return (
@@ -58,16 +62,18 @@ export default function ProductDetail({product}: {product: Product}) {
                         onColorChange={options.selectColor}
                         onSizeChange={options.selectSize}
                     />
-                    <ProductBuyRow
-                        quantity={options.quantity}
-                        inStock={product.inStock}
-                        wished={wished}
-                        notice={notice}
-                        onQuantityChange={options.setQuantity}
-                        onAddToCart={handleAddToCart}
-                        onBuyNow={handleBuyNow}
-                        onToggleWish={() => dispatch(toggleWish(product.id))}
-                    />
+                    {session ? (
+                        <ProductBuyRow
+                            quantity={options.quantity}
+                            inStock={product.inStock}
+                            wished={wished}
+                            notice={notice}
+                            onQuantityChange={options.setQuantity}
+                            onAddToCart={handleAddToCart}
+                            onBuyNow={handleBuyNow}
+                            onToggleWish={() => dispatch(toggleWish(product.id))}
+                        />
+                    ) : (<></>)}
                 </ProductInfo>
             </section>
             <ProductTabs product={product} />
