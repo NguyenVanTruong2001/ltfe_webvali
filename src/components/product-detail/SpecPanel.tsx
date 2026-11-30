@@ -1,8 +1,8 @@
-import type {Product} from "../../types/Product.ts";
+import type {ProductInterface} from "../../dataset/Products.tsx";
 import {specRows} from "../../lib/productDetail/specs.ts";
 import {SIZE_GUIDE} from "../../lib/productDetail/sizeGuide.ts";
 
-export default function SpecPanel({product}: {product: Product}) {
+export default function SpecPanel({product}: {product: ProductInterface}) {
     const rows = specRows(product.specs);
 
     return (

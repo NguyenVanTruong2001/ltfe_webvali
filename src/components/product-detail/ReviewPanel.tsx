@@ -1,12 +1,12 @@
 import {Link} from "react-router";
-import type {Product} from "../../types/Product.ts";
+import type {ProductInterface} from "../../dataset/Products.tsx";
 import {useProductReviews} from "../../hooks/useProductReviews.ts";
 import {useReviewEligibility} from "../../hooks/useReviewEligibility.ts";
 import {formatRating} from "../../lib/productReviews/summary.ts";
 import ReviewItem from "../product-reviews/ReviewItem.tsx";
 import StarRating from "../product-reviews/StarRating.tsx";
 
-export default function ReviewPanel({product}: {product: Product}) {
+export default function ReviewPanel({product}: {product: ProductInterface}) {
     const {reviews, rating, count} = useProductReviews(product);
     const canWrite = useReviewEligibility(product.id) === "allowed";
     const ratingText = formatRating(rating);

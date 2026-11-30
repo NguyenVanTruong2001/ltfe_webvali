@@ -1,12 +1,12 @@
-import type {Product} from '../../types/Product.ts'
+import type {ProductInterface} from '../../dataset/Products.tsx'
 import type {CartLine} from '../../store/cartSlice.ts'
 
 export interface CartEntry {
     line: CartLine
-    product: Product | undefined
+    product: ProductInterface | undefined
 }
 
-export function buildEntries(lines: CartLine[], products: Product[]): CartEntry[] {
+export function buildEntries(lines: CartLine[], products: ProductInterface[]): CartEntry[] {
     const byId = new Map(products.map((product) => [product.id, product]))
     return lines.map((line) => ({line, product: byId.get(line.productId)}))
 }

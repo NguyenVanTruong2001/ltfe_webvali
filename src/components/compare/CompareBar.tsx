@@ -9,7 +9,7 @@ import {
     selectCompareIds,
     selectCompareNotice,
 } from "../../store/compareSlice.ts";
-import { Products } from "../../dataset/Products.tsx";
+import {Products} from "../../dataset/Products.tsx";
 import { formatPrice } from "../../lib/productList/format.ts";
 
 export default function CompareBar() {

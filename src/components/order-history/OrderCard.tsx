@@ -1,16 +1,16 @@
 import {useState} from "react";
-import type {Order} from "../../types/Order.ts";
-import type {Product} from "../../types/Product.ts";
+import type {OrderInterface} from "../../dataset/Orders.tsx";
+import type {ProductInterface} from "../../dataset/Products.tsx";
 import OrderThumb from "./OrderThumb.tsx";
 import {formatPrice} from "../../lib/productList/format.ts";
 import {canCancel, canReorder} from "../../lib/orders/reorder.ts";
 import {formatOrderDate, historyLines, orderTotalOf, STATUS_INFO} from "../../lib/orders/history.ts";
 
 interface OrderCardProps {
-    order: Order;
-    products: Product[];
-    onCancel: (order: Order) => void;
-    onReorder: (order: Order) => void;
+    order: OrderInterface;
+    products: ProductInterface[];
+    onCancel: (order: OrderInterface) => void;
+    onReorder: (order: OrderInterface) => void;
 }
 
 export default function OrderCard({order, products, onCancel, onReorder}: OrderCardProps) {

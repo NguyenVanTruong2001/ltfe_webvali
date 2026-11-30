@@ -1,12 +1,12 @@
 import type {CSSProperties} from "react";
-import type {Product} from "../../types/Product.ts";
+import type {ProductInterface} from "../../dataset/Products.tsx";
 import {FILTER_GROUPS} from "../../lib/productList/filterConfig.ts";
 import type {FilterGroup} from "../../lib/productList/filterConfig.ts";
 import {countOption, isChecked} from "../../lib/productList/filtering.ts";
 import type {FilterState} from "../../lib/productList/filtering.ts";
 
 interface FilterSidebarProps {
-    products: Product[]
+    products: ProductInterface[]
     filters: FilterState
     onToggle: (groupKey: string, value: string) => void
     onClear: () => void
@@ -14,7 +14,7 @@ interface FilterSidebarProps {
 
 interface GroupProps {
     group: FilterGroup
-    products: Product[]
+    products: ProductInterface[]
     filters: FilterState
     onToggle: (groupKey: string, value: string) => void
 }

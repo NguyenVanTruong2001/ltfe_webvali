@@ -1,6 +1,6 @@
 import {createSlice} from '@reduxjs/toolkit'
 import type {PayloadAction} from '@reduxjs/toolkit'
-import type {ProductReview} from '../types/Product.ts'
+import type {ProductReview} from '../dataset/Products.tsx'
 
 const STORAGE_KEY = 'valigo:reviews'
 const HELPFUL_KEY = 'valigo:reviewHelpful'

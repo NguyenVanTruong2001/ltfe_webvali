@@ -1,4 +1,4 @@
-import type {Product} from '../../types/Product.ts'
+import type {ProductInterface} from '../../dataset/Products.tsx'
 
 export type FilterInput = 'checkbox' | 'radio' | 'color'
 
@@ -8,7 +8,7 @@ export interface FilterOption {
     /** Mã màu dùng cho nhóm "color" */
     swatch?: string
     /** Sản phẩm có thuộc lựa chọn này không. Bỏ trống với lựa chọn "tất cả". */
-    test?: (product: Product) => boolean
+    test?: (product: ProductInterface) => boolean
 }
 
 export interface FilterGroup {
@@ -47,7 +47,7 @@ export function colorFamily(hex: string): string {
     return 'hong'
 }
 
-const hasColor = (family: string) => (p: Product) => p.colors.some((c) => colorFamily(c.hex) === family)
+const hasColor = (family: string) => (p: ProductInterface) => p.colors.some((c) => colorFamily(c.hex) === family)
 
 export const FILTER_GROUPS: FilterGroup[] = [
     {

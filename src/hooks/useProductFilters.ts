@@ -1,6 +1,6 @@
 import {useCallback, useMemo} from 'react'
 import {useSearchParams} from 'react-router'
-import type {Product} from '../types/Product.ts'
+import type {ProductInterface} from '../dataset/Products.tsx'
 import {FILTER_GROUPS} from '../lib/productList/filterConfig.ts'
 import type {SortKey} from '../lib/productList/filterConfig.ts'
 import {
@@ -13,7 +13,7 @@ import {
 import {buildSearchParams, PAGE_SIZE, parseSearch} from '../lib/productList/urlState.ts'
 import type {ListState} from '../lib/productList/urlState.ts'
 
-export function useProductFilters(products: Product[]) {
+export function useProductFilters(products: ProductInterface[]) {
     const [searchParams, setSearchParams] = useSearchParams()
     const state = useMemo(() => parseSearch(searchParams), [searchParams])
     const keyword = searchParams.get('q') ?? ''

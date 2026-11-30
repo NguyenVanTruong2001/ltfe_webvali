@@ -1,7 +1,7 @@
 import {Link} from "react-router";
-import type {Product} from "../../types/Product.ts";
+import type {ProductInterface} from "../../dataset/Products.tsx";
 
-export default function ReviewsBreadcrumb({product}: {product: Product}) {
+export default function ReviewsBreadcrumb({product}: {product: ProductInterface}) {
     return (
         <nav className="breadcrumb" aria-label="Đường dẫn">
             <ol>

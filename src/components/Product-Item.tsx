@@ -1,14 +1,14 @@
 import { memo, useState } from "react";
 import type { CSSProperties } from "react";
 import { Link } from "react-router";
-import type { Product } from "../types/Product.ts";
+import type { ProductInterface } from "../dataset/Products.tsx";
 import { formatPrice } from "../lib/productList/format.ts";
 import { getSession } from "./account/session.ts";
 import { useAppDispatch, useAppSelector } from "../store/hooks.ts";
 import { selectCompareIds, toggleCompare } from "../store/compareSlice.ts";
 
 interface ProductItemProps {
-    product: Product;
+    product: ProductInterface;
     wished?: boolean;
     onToggleWish?: (id: number) => void;
 }

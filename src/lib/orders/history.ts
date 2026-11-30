@@ -1,5 +1,5 @@
-import type {Order, OrderStatus} from '../../types/Order.ts'
-import type {Product} from '../../types/Product.ts'
+import type {OrderInterface, OrderStatus} from '../../dataset/Orders.tsx'
+import type {ProductInterface} from '../../dataset/Products.tsx'
 
 export const STATUS_INFO: Record<OrderStatus, {label: string, className: string}> = {
     pending: {label: 'Chờ xác nhận', className: 'isPending'},
@@ -20,7 +20,7 @@ export interface HistoryLine {
 
 const DEFAULT_COLOR = '#B9C3CD'
 
-export function sortNewestFirst(orders: Order[]): Order[] {
+export function sortNewestFirst(orders: OrderInterface[]): OrderInterface[] {
     return [...orders].sort((a, b) => b.placedAt.localeCompare(a.placedAt))
 }
 
@@ -36,7 +36,7 @@ export function formatOrderDate(placedAt: string): string {
     return `${label} lúc ${hours}:${minutes}`
 }
 
-export function historyLines(order: Order, products: Product[]): HistoryLine[] {
+export function historyLines(order: OrderInterface, products: ProductInterface[]): HistoryLine[] {
     const byId = new Map(products.map((product) => [product.id, product]))
     return order.items.map((item, index) => {
         const product = byId.get(item.productId)
@@ -59,7 +59,7 @@ export function historyLines(order: Order, products: Product[]): HistoryLine[] {
     })
 }
 
-export function orderTotalOf(order: Order, products: Product[]): number {
+export function orderTotalOf(order: OrderInterface, products: ProductInterface[]): number {
     if (order.total !== undefined) return order.total
     const subtotal = historyLines(order, products).reduce((sum, line) => sum + line.unitPrice * line.quantity, 0)
     return Math.max(0, subtotal - (order.discount ?? 0) + (order.shippingFee ?? 0))
@@ -80,11 +80,11 @@ export function parseFilter(value: string | null): StatusFilter {
     return match ? match.id : 'all'
 }
 
-export function filterOrders(orders: Order[], filter: StatusFilter): Order[] {
+export function filterOrders(orders: OrderInterface[], filter: StatusFilter): OrderInterface[] {
     return filter === 'all' ? orders : orders.filter((order) => order.status === filter)
 }
 
-export function countByFilter(orders: Order[]): Record<StatusFilter, number> {
+export function countByFilter(orders: OrderInterface[]): Record<StatusFilter, number> {
     const counts: Record<StatusFilter, number> = {all: orders.length, pending: 0, shipping: 0, delivered: 0, cancelled: 0}
     orders.forEach((order) => {
         counts[order.status] += 1

@@ -1,6 +1,6 @@
 import {useMemo} from "react";
 import {Link} from "react-router";
-import type {Product} from "../../types/Product.ts";
+import type {ProductInterface} from "../../dataset/Products.tsx";
 import {useProductReviews} from "../../hooks/useProductReviews.ts";
 import {countByStar} from "../../lib/productReviews/summary.ts";
 import {useReviewFilters} from "../../hooks/useReviewFilters.ts";
@@ -11,7 +11,7 @@ import ReviewList from "./ReviewList.tsx";
 import ReviewToolbar from "./ReviewToolbar.tsx";
 import ReviewComposer from "./ReviewComposer.tsx";
 
-export default function ProductReviews({product}: {product: Product}) {
+export default function ProductReviews({product}: {product: ProductInterface}) {
     const {reviews, rating, count} = useProductReviews(product);
     const counts = useMemo(() => countByStar(reviews), [reviews]);
     const filters = useReviewFilters(reviews);

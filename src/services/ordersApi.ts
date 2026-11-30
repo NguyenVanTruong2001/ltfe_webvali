@@ -1,5 +1,5 @@
 import {SEED_ORDERS} from '../lib/orders/seed.ts'
-import type {Order} from '../types/Order.ts'
+import type {OrderInterface} from '../dataset/Orders.tsx'
 
 const STORAGE_KEY = 'valigo:orders'
 const FAKE_DELAY_MS = 350
@@ -8,7 +8,7 @@ function delay(ms = FAKE_DELAY_MS): Promise<void> {
     return new Promise((resolve) => setTimeout(resolve, ms))
 }
 
-function readStorage(): Order[] {
+function readStorage(): OrderInterface[] {
     try {
         const raw = window.localStorage.getItem(STORAGE_KEY)
         if (!raw) {
@@ -22,7 +22,7 @@ function readStorage(): Order[] {
     }
 }
 
-function writeStorage(orders: Order[]): void {
+function writeStorage(orders: OrderInterface[]): void {
     try {
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(orders))
     } catch {
@@ -32,13 +32,13 @@ function writeStorage(orders: Order[]): void {
 
 export const ordersApi = {
     // GET /api/orders
-    async fetchOrders(): Promise<Order[]> {
+    async fetchOrders(): Promise<OrderInterface[]> {
         await delay()
         return readStorage()
     },
 
     // GET /api/orders/:code
-    async fetchOrderByCode(code: string): Promise<Order> {
+    async fetchOrderByCode(code: string): Promise<OrderInterface> {
         await delay()
         const normalized = code.trim().toUpperCase()
         const orders = readStorage()
@@ -50,7 +50,7 @@ export const ordersApi = {
     },
 
     // POST /api/orders
-    async createOrder(newOrder: Order): Promise<Order> {
+    async createOrder(newOrder: OrderInterface): Promise<OrderInterface> {
         await delay(450)
         const orders = readStorage()
         const updated = [newOrder, ...orders]
@@ -59,7 +59,7 @@ export const ordersApi = {
     },
 
     // PATCH /api/orders/:code/cancel
-    async cancelOrder(code: string): Promise<Order> {
+    async cancelOrder(code: string): Promise<OrderInterface> {
         await delay()
         const orders = readStorage()
         const target = orders.find((o) => o.code === code)

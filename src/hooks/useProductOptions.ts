@@ -1,8 +1,8 @@
 import {useCallback, useReducer} from 'react'
-import type {Product} from '../types/Product.ts'
+import type {ProductInterface} from '../dataset/Products.tsx'
 import {initOptions, optionsReducer} from '../lib/productDetail/options.ts'
 
-export function useProductOptions(product: Product) {
+export function useProductOptions(product: ProductInterface) {
     const [state, dispatch] = useReducer(optionsReducer, product, initOptions)
 
     const selectImage = useCallback((index: number) => dispatch({type: 'selectImage', index}), [])

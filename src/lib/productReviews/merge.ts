@@ -1,11 +1,11 @@
-import type {Product, ProductReview} from '../../types/Product.ts'
+import type {ProductInterface, ProductReview} from '../../dataset/Products.tsx'
 import type {StoredReview} from '../../store/reviewsSlice.ts'
 
 export interface DisplayReview extends ProductReview {
     own: boolean
 }
 
-export function mergeReviews(product: Product, stored: StoredReview[]): DisplayReview[] {
+export function mergeReviews(product: ProductInterface, stored: StoredReview[]): DisplayReview[] {
     const base = (product.reviews ?? []).map((review) => ({...review, own: false}))
     const mine = stored
         .filter((review) => review.productId === product.id)
@@ -20,7 +20,7 @@ export function mergeReviews(product: Product, stored: StoredReview[]): DisplayR
     return [...base, ...mine]
 }
 
-export function combineScore(product: Product, reviews: DisplayReview[]): {rating: number, count: number} {
+export function combineScore(product: ProductInterface, reviews: DisplayReview[]): {rating: number, count: number} {
     const mine = reviews.filter((review) => review.own)
     if (mine.length === 0) return {rating: product.rating, count: product.reviewCount}
 

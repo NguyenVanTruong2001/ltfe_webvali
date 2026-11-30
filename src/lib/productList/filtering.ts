@@ -1,4 +1,4 @@
-import type {Product} from '../../types/Product.ts'
+import type {ProductInterface} from '../../dataset/Products.tsx'
 import {FILTER_GROUPS} from './filterConfig.ts'
 import type {FilterGroup, FilterOption, SortKey} from './filterConfig.ts'
 
@@ -20,12 +20,12 @@ export function isChecked(state: FilterState, group: FilterGroup, option: Filter
     return selected.includes(option.value)
 }
 
-function matchesGroup(product: Product, group: FilterGroup, selected: string[]): boolean {
+function matchesGroup(product: ProductInterface, group: FilterGroup, selected: string[]): boolean {
     if (selected.length === 0) return true
     return group.options.some((o) => selected.includes(o.value) && (o.test ? o.test(product) : true))
 }
 
-function matchesKeyword(product: Product, keyword?: string): boolean {
+function matchesKeyword(product: ProductInterface, keyword?: string): boolean {
     const trimmed = keyword?.trim().toLowerCase()
     if (!trimmed) return true
     return (
@@ -35,11 +35,11 @@ function matchesKeyword(product: Product, keyword?: string): boolean {
 }
 
 export function applyFilters(
-    products: Product[],
+    products: ProductInterface[],
     state: FilterState,
     skipKey?: string,
     keyword?: string,
-): Product[] {
+): ProductInterface[] {
     return products.filter(
         (product) =>
             matchesKeyword(product, keyword) &&
@@ -50,7 +50,7 @@ export function applyFilters(
 }
 
 export function countOption(
-    products: Product[],
+    products: ProductInterface[],
     state: FilterState,
     group: FilterGroup,
     option: FilterOption,
@@ -91,7 +91,7 @@ function chipLabel(group: FilterGroup, option: FilterOption): string {
     return option.label
 }
 
-const comparators: Record<SortKey, (a: Product, b: Product) => number> = {
+const comparators: Record<SortKey, (a: ProductInterface, b: ProductInterface) => number> = {
     'newest': (a, b) => Number(b.isNewArrival) - Number(a.isNewArrival) || b.id - a.id,
     'bestseller': (a, b) => Number(b.isBestSeller) - Number(a.isBestSeller) || b.reviewCount - a.reviewCount,
     'price-asc': (a, b) => a.price - b.price,
@@ -100,6 +100,6 @@ const comparators: Record<SortKey, (a: Product, b: Product) => number> = {
     'rating': (a, b) => b.rating - a.rating || b.reviewCount - a.reviewCount,
 }
 
-export function sortProducts(products: Product[], sort: SortKey): Product[] {
+export function sortProducts(products: ProductInterface[], sort: SortKey): ProductInterface[] {
     return [...products].sort(comparators[sort])
 }

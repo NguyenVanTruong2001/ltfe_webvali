@@ -6,7 +6,7 @@ import {useAppDispatch, useAppSelector} from "../../store/hooks.ts";
 import {cancelOrderAsync, selectOrderByCode, selectOrdersLoading} from "../../store/ordersSlice.ts";
 import {ordersApi} from "../../services/ordersApi.ts";
 import {formatPrice} from "../../lib/productList/format.ts";
-import type {Order, OrderStatus, PaymentMethod, ShippingMethod} from "../../types/Order.ts";
+import type {OrderInterface, OrderStatus, PaymentMethod, ShippingMethod} from "../../dataset/Orders.tsx";
 
 const STATUS_LABEL: Record<OrderStatus, string> = {
     pending: "Chờ xác nhận",
@@ -56,7 +56,7 @@ export default function OrderDetailPage() {
     const orderFromStore = useAppSelector((state) => selectOrderByCode(state, code));
     const isStoreLoading = useAppSelector(selectOrdersLoading);
 
-    const [fetchedOrder, setFetchedOrder] = useState<Order | null>(null);
+    const [fetchedOrder, setFetchedOrder] = useState<OrderInterface | null>(null);
     const [loadingDirect, setLoadingDirect] = useState(false);
     const [isCancelling, setIsCancelling] = useState(false);
     const [cancelError, setCancelError] = useState<string | null>(null);
@@ -69,7 +69,7 @@ export default function OrderDetailPage() {
         setLoadingDirect(true);
         ordersApi
             .fetchOrderByCode(code)
-            .then((res: Order) => {
+            .then((res: OrderInterface) => {
                 if (!cancelled) setFetchedOrder(res);
             })
             .catch(() => {

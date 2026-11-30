@@ -1,4 +1,4 @@
-import type {Product} from "../../types/Product.ts";
+import type {ProductInterface} from "../../dataset/Products.tsx";
 
 const FEATURES = [
     {icon: "iShield", title: "Chất liệu", spec: "material"},
@@ -7,7 +7,7 @@ const FEATURES = [
     {icon: "iHeadset", title: "Khóa", spec: "lock"},
 ] as const;
 
-export default function DescriptionPanel({product}: {product: Product}) {
+export default function DescriptionPanel({product}: {product: ProductInterface}) {
     const features = FEATURES.filter((feature) => product.specs[feature.spec]);
 
     return (

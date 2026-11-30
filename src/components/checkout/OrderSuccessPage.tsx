@@ -5,7 +5,7 @@ import {useAppSelector} from "../../store/hooks.ts";
 import {selectOrders} from "../../store/ordersSlice.ts";
 import {selectProducts} from "../../store/productsSlice.ts";
 import {formatPrice} from "../../lib/productList/format.ts";
-import type {PaymentMethod, ShippingMethod} from "../../types/Order.ts";
+import type {PaymentMethod, ShippingMethod} from "../../dataset/Orders.tsx";
 
 const SHIPPING_LABELS: Record<ShippingMethod, string> = {
     standard: "Giao tiêu chuẩn, nhận hàng sau 2 đến 4 ngày",

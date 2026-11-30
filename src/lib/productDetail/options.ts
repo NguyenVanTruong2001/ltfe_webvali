@@ -1,4 +1,4 @@
-import type {Product} from '../../types/Product.ts'
+import type {ProductInterface} from '../../dataset/Products.tsx'
 
 export const MIN_QUANTITY = 1
 export const MAX_QUANTITY = 10
@@ -20,7 +20,7 @@ export function clampQuantity(quantity: number): number {
     return Math.min(MAX_QUANTITY, Math.max(MIN_QUANTITY, Math.trunc(quantity)))
 }
 
-export function initOptions(product: Product): OptionsState {
+export function initOptions(product: ProductInterface): OptionsState {
     return {
         imageIndex: 0,
         color: product.colors[0]?.name ?? '',

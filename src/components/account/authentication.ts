@@ -26,7 +26,7 @@ export interface AuthResult {
 }
 
 const REDIRECT_MAP: Record<Role, string> = {
-    Admin: "/dashboard",
+    Admin: "/admin/dashboard",
     User: "/"
 };
 

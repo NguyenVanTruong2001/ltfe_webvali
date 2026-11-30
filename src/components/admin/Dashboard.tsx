@@ -1,7 +1,8 @@
 import {useEffect, useState} from "react";
 import {getSession} from "../account/session.ts";
+import AdminPageHeader from "./AdminPage-Header.tsx";
 
-export default function Dashboard() {
+export default function AdminDashboard() {
     const [session, setSession] = useState(() => getSession())
     useEffect(() => {
         setSession(getSession)
@@ -13,7 +14,8 @@ export default function Dashboard() {
                 <>
                     {session.user.role === "Admin" ? (
                         <>
-                            <h1>ADMIN PAGE</h1>
+                            <AdminPageHeader />
+
                         </>
                     ) : (<></>)}
                 </>

@@ -1,4 +1,4 @@
-import type {ProductReview} from '../../types/Product.ts'
+import type {ProductReview} from '../../dataset/Products.tsx'
 
 export const STAR_LEVELS = [5, 4, 3, 2, 1] as const
 
