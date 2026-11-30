@@ -1,6 +1,6 @@
 import type {CSSProperties, ReactNode} from "react";
 import {Link} from "react-router";
-import type {Product} from "../../types/Product.ts";
+import type {ProductInterface} from "../../dataset/Products.tsx";
 import {formatPrice} from "../../lib/productList/format.ts";
 import {PERKS} from "../../lib/productDetail/content.ts";
 import {useProductReviews} from "../../hooks/useProductReviews.ts";
@@ -14,7 +14,7 @@ function Icon({id, className = "icon iconSm"}: {id: string, className?: string})
     );
 }
 
-export default function ProductInfo({product, children}: {product: Product, children?: ReactNode}) {
+export default function ProductInfo({product, children}: {product: ProductInterface, children?: ReactNode}) {
     const {rating, count} = useProductReviews(product);
     const ratingText = formatRating(rating);
     const highlights = [

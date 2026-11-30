@@ -1,11 +1,11 @@
-import type {Product} from "../../types/Product.ts";
+import type {ProductInterface} from "../../dataset/Products.tsx";
 import {useState} from "react";
 import type {CSSProperties} from "react"
 import {Link} from "react-router";
 import {formatPrice} from "../../lib/productList/format.ts";
 
 interface ProductItemProps {
-    product: Product
+    product: ProductInterface
     wished?: boolean
     onToggleWish?: (id: number) => void
 }

@@ -45,26 +45,6 @@ export default function PageHeader({current}: {current?: string}) {
         <SVG />
         <a className="skipLink" href="">Bỏ qua và đến nội dung chính</a>
         <input type="checkbox" id="navCheck" className="navCheck" aria-label="Mở menu" />
-        <div className="topbar">
-            {session ? (
-                <>
-                    {session.user.role === "Admin" ? (
-                        <div className="container topbarInner">
-                            <div className="topbarGroup"></div>
-                            <div className="topbarGroup">
-                                <Link to="/dashboard">
-                                    <svg className="icon iconSm" aria-hidden="true">
-                                        <use href="#iPackage" />
-                                    </svg>
-                                    Admin
-                                </Link>
-                            </div>
-                        </div>
-                    ) : (<></>)
-                    }
-                </>
-            ) : (<></>)}
-        </div>
         <header className="siteHeader">
             <div className="container mainbar">
                 <label htmlFor="navCheck" className="menuToggle" aria-label="Mở menu">
@@ -285,6 +265,15 @@ export default function PageHeader({current}: {current?: string}) {
                                 </div>
                             </div>
                         </li>
+                        {session ? (
+                            <>
+                            {session.user.role === "Admin" ? (
+                                    <li className="navItem">
+                                        <Link className="navLink" to="/admin/dashboard">Trở về Admin</Link>
+                                    </li>
+                                ) : (<></>)}
+                            </>
+                        ) : (<></>)}
                     </ul>
                 </div>
             </nav>

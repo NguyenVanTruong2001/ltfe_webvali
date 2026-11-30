@@ -5,7 +5,7 @@ import PageHeader from "../Page-Header.tsx";
 import PageFooter from "../Page-Footer.tsx";
 import {ordersApi} from "../../services/ordersApi.ts";
 import {formatPrice} from "../../lib/productList/format.ts";
-import type {Order, OrderStatus, PaymentMethod, ShippingMethod} from "../../types/Order.ts";
+import type {OrderInterface, OrderStatus, PaymentMethod, ShippingMethod} from "../../dataset/Orders.tsx";
 
 const STATUS_LABEL: Record<OrderStatus, string> = {
     pending: "Chờ xác nhận",
@@ -61,7 +61,7 @@ export default function OrderTrackingPage() {
     const [trackPhone, setTrackPhone] = useState("");
     const [isSearching, setIsSearching] = useState(false);
     const [statusMsg, setStatusMsg] = useState<string | null>(null);
-    const [foundOrder, setFoundOrder] = useState<Order | null>(null);
+    const [foundOrder, setFoundOrder] = useState<OrderInterface | null>(null);
 
     useEffect(() => {
         if (!initialCode) return;

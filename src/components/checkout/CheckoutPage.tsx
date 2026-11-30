@@ -10,7 +10,7 @@ import {removeFromCart} from "../../store/cartSlice.ts";
 import {removeVoucher} from "../../store/voucherSlice.ts";
 import {formatPrice} from "../../lib/productList/format.ts";
 import {isPurchasable, lineTotal, variantLabel} from "../../lib/cart/pricing.ts";
-import type {Order, PaymentMethod, ShippingMethod} from "../../types/Order.ts";
+import type {OrderInterface, PaymentMethod, ShippingMethod} from "../../dataset/Orders.tsx";
 import {generateOrderCode} from "../../lib/orders/code.ts";
 import {VIETNAM_LOCATIONS} from "../../lib/checkout/locations.ts";
 
@@ -70,7 +70,7 @@ export default function CheckoutPage() {
         setSubmitError(null);
 
         const code = generateOrderCode(orders.map((order) => order.code));
-        const newOrder: Order = {
+        const newOrder: OrderInterface = {
             code,
             placedAt: new Date().toISOString(),
             status: "pending",

@@ -1,16 +1,16 @@
 import {createAsyncThunk, createSlice} from '@reduxjs/toolkit'
 import {fetchProducts} from '../services/productService.ts'
-import type {Product} from '../types/Product.ts'
+import type {ProductInterface} from '../dataset/Products.tsx'
 
 export interface ProductsState {
-    items: Product[]
+    items: ProductInterface[]
     status: 'idle' | 'loading' | 'succeeded' | 'failed'
     error: string | null
 }
 
 const initialState: ProductsState = {items: [], status: 'idle', error: null}
 
-export const loadProducts = createAsyncThunk<Product[], void, {state: {products: ProductsState}}>(
+export const loadProducts = createAsyncThunk<ProductInterface[], void, {state: {products: ProductsState}}>(
     'products/load',
     (_arg, {signal}) => fetchProducts(signal),
     {

@@ -1,6 +1,6 @@
-import type {Order} from '../../types/Order.ts'
+import type {OrderInterface} from '../../dataset/Orders.tsx'
 
-export const SEED_ORDERS: Order[] = [
+export const SEED_ORDERS: OrderInterface[] = [
     {
         code: 'VLG-261103-0827',
         placedAt: '2026-11-03',

@@ -4,11 +4,11 @@ import ProductItem from "../Product-Item.tsx";
 import {useAppDispatch, useAppSelector} from "../../store/hooks.ts";
 import {selectProducts} from "../../store/productsSlice.ts";
 import {selectWishIds, toggleWish} from "../../store/wishlistSlice.ts";
-import type {Product} from "../../types/Product.ts";
+import type {ProductInterface} from "../../dataset/Products.tsx";
 
 const RELATED_LIMIT = 4;
 
-export default function RelatedProducts({product}: {product: Product}) {
+export default function RelatedProducts({product}: {product: ProductInterface}) {
     const dispatch = useAppDispatch();
     const products = useAppSelector(selectProducts);
     const wishIds = useAppSelector(selectWishIds);

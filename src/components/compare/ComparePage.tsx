@@ -2,8 +2,8 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router";
 import PageHeader from "../Page-Header.tsx";
 import PageFooter from "../Page-Footer.tsx";
-import type { Product } from "../../types/Product.ts";
-import { Products } from "../../dataset/Products.tsx";
+import type { ProductInterface } from "../../dataset/Products.tsx";
+import {Products} from "../../dataset/Products.tsx";
 import { useAppDispatch, useAppSelector } from "../../store/hooks.ts";
 import {
     clearCompare,
@@ -24,7 +24,7 @@ const CATEGORY_LABELS: Record<string, string> = {
 interface CompareRow {
     key: string;
     label: string;
-    getValue: (p: Product) => string;
+    getValue: (p: ProductInterface) => string;
 }
 
 const COMPARE_ROWS: CompareRow[] = [
@@ -44,7 +44,7 @@ const COMPARE_ROWS: CompareRow[] = [
 ];
 
 export default function ComparePage() {
-    const allProducts: Product[] = Products;
+    const allProducts: ProductInterface[] = Products;
     const dispatch = useAppDispatch();
     const compareIds = useAppSelector(selectCompareIds);
     const [onlyDiff, setOnlyDiff] = useState(false);
@@ -53,7 +53,7 @@ export default function ComparePage() {
         () =>
             compareIds
                 .map((id) => allProducts.find((p) => p.id === id))
-                .filter((p): p is Product => Boolean(p)),
+                .filter((p): p is ProductInterface => Boolean(p)),
         [compareIds, allProducts]
     );
 
@@ -72,7 +72,7 @@ export default function ComparePage() {
         const sameCategory = remaining.filter((p) => activeCategories.has(p.category));
         const others = remaining.filter((p) => !activeCategories.has(p.category));
 
-        const shuffle = (list: Product[]) => [...list].sort(() => Math.random() - 0.5);
+        const shuffle = (list: ProductInterface[]) => [...list].sort(() => Math.random() - 0.5);
 
         return [...shuffle(sameCategory), ...shuffle(others)].slice(0, 4);
     }, [allProducts, compareIds, comparedProducts]);

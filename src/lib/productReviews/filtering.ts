@@ -1,4 +1,4 @@
-import type {ProductReview} from '../../types/Product.ts'
+import type {ProductReview} from '../../dataset/Products.tsx'
 import type {ReviewSortKey} from './urlState.ts'
 
 export function filterByStar<T extends ProductReview>(reviews: T[], star: number | null): T[] {

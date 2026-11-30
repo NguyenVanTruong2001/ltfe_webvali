@@ -1,12 +1,12 @@
-import type {Order} from '../../types/Order.ts'
-import type {Product} from '../../types/Product.ts'
+import type {OrderInterface} from '../../dataset/Orders.tsx'
+import type {ProductInterface} from '../../dataset/Products.tsx'
 import type {AddToCartPayload} from '../../store/cartSlice.ts'
 
-export function canCancel(order: Order): boolean {
+export function canCancel(order: OrderInterface): boolean {
     return order.status === 'pending'
 }
 
-export function canReorder(order: Order): boolean {
+export function canReorder(order: OrderInterface): boolean {
     return order.status === 'delivered' || order.status === 'cancelled'
 }
 
@@ -15,7 +15,7 @@ export interface ReorderPlan {
     skipped: number
 }
 
-export function planReorder(order: Order, products: Product[]): ReorderPlan {
+export function planReorder(order: OrderInterface, products: ProductInterface[]): ReorderPlan {
     const byId = new Map(products.map((product) => [product.id, product]))
     const payloads: AddToCartPayload[] = []
     order.items.forEach((item) => {

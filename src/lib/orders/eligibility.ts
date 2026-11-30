@@ -1,8 +1,8 @@
-import type {Order} from '../../types/Order.ts'
+import type {OrderInterface} from '../../dataset/Orders.tsx'
 
 export type ReviewEligibility = 'allowed' | 'in_progress' | 'none'
 
-export function reviewEligibility(orders: Order[], productId: number): ReviewEligibility {
+export function reviewEligibility(orders: OrderInterface[], productId: number): ReviewEligibility {
     const containing = orders.filter((order) => order.items.some((item) => item.productId === productId))
 
     if (containing.some((order) => order.status === 'delivered')) return 'allowed'

@@ -1,6 +1,6 @@
 import {useEffect} from "react";
 import {Link, useLocation, useSearchParams} from "react-router";
-import type {Product} from "../../types/Product.ts";
+import type {ProductInterface} from "../../dataset/Products.tsx";
 import {parseTab, TABS} from "../../lib/productDetail/content.ts";
 import {useProductReviews} from "../../hooks/useProductReviews.ts";
 import DescriptionPanel from "./DescriptionPanel.tsx";
@@ -8,7 +8,7 @@ import SpecPanel from "./SpecPanel.tsx";
 import ReviewPanel from "./ReviewPanel.tsx";
 import WarrantyPanel from "./WarrantyPanel.tsx";
 
-export default function ProductTabs({product}: {product: Product}) {
+export default function ProductTabs({product}: {product: ProductInterface}) {
     const [searchParams] = useSearchParams();
     const {hash} = useLocation();
     const tab = parseTab(searchParams.get("tab"));

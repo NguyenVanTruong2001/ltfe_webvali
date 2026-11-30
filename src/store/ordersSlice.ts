@@ -3,10 +3,10 @@ import {reviewEligibility} from '../lib/orders/eligibility.ts'
 import type {ReviewEligibility} from '../lib/orders/eligibility.ts'
 import {SEED_ORDERS} from '../lib/orders/seed.ts'
 import {ordersApi} from '../services/ordersApi.ts'
-import type {Order} from '../types/Order.ts'
+import type {OrderInterface} from '../dataset/Orders.tsx'
 
 export interface OrdersState {
-    items: Order[]
+    items: OrderInterface[]
     loading: boolean
     error: string | null
 }
@@ -15,7 +15,7 @@ export const fetchOrders = createAsyncThunk('orders/fetchOrders', async () => {
     return await ordersApi.fetchOrders()
 })
 
-export const createOrderAsync = createAsyncThunk('orders/createOrder', async (order: Order) => {
+export const createOrderAsync = createAsyncThunk('orders/createOrder', async (order: OrderInterface) => {
     return await ordersApi.createOrder(order)
 })
 

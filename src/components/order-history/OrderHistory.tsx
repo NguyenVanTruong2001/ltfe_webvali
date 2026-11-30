@@ -9,7 +9,7 @@ import {selectProducts} from "../../store/productsSlice.ts";
 import {countByFilter, filterOrders, parseFilter, sortNewestFirst} from "../../lib/orders/history.ts";
 import type {StatusFilter} from "../../lib/orders/history.ts";
 import {planReorder} from "../../lib/orders/reorder.ts";
-import type {Order} from "../../types/Order.ts";
+import type {OrderInterface} from "../../dataset/Orders.tsx";
 
 export default function OrderHistory() {
     const dispatch = useAppDispatch();
@@ -23,7 +23,7 @@ export default function OrderHistory() {
     const counts = useMemo(() => countByFilter(sorted), [sorted]);
     const visible = useMemo(() => filterOrders(sorted, filter), [sorted, filter]);
 
-    const handleCancel = async (order: Order) => {
+    const handleCancel = async (order: OrderInterface) => {
         try {
             await dispatch(cancelOrderAsync(order.code)).unwrap();
             setNotice(`Đã hủy đơn ${order.code}.`);
@@ -32,7 +32,7 @@ export default function OrderHistory() {
         }
     };
 
-    const handleReorder = (order: Order) => {
+    const handleReorder = (order: OrderInterface) => {
         const {payloads} = planReorder(order, products);
         if (payloads.length === 0) {
             setNotice(`Các sản phẩm trong đơn ${order.code} hiện đã hết hàng.`);

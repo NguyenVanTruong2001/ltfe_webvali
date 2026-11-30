@@ -1,6 +1,6 @@
 import {useState} from "react";
 import {useNavigate} from "react-router";
-import type {Product} from "../../types/Product.ts";
+import type {ProductInterface} from "../../dataset/Products.tsx";
 import ProductBreadcrumb from "./ProductBreadcrumb.tsx";
 import ProductGallery from "./ProductGallery.tsx";
 import ProductInfo from "./ProductInfo.tsx";
@@ -15,7 +15,7 @@ import {addToCart} from "../../store/cartSlice.ts";
 import {selectWishIds, toggleWish} from "../../store/wishlistSlice.ts";
 import {getSession} from "../account/session.ts";
 
-export default function ProductDetail({product}: {product: Product}) {
+export default function ProductDetail({product}: {product: ProductInterface}) {
     const options = useProductOptions(product);
     const dispatch = useAppDispatch();
     const navigate = useNavigate();

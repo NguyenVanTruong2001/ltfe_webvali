@@ -24,7 +24,7 @@ export interface OrderCustomer {
     note?: string
 }
 
-export interface Order {
+export interface OrderInterface {
     code: string
     placedAt: string
     status: OrderStatus
