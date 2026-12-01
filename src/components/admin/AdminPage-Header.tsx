@@ -1,20 +1,15 @@
 import {useState, useEffect, type SyntheticEvent} from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
-import { useAppSelector } from "../../store/hooks.ts";
-import { selectCartCount } from "../../store/cartSlice.ts";
-import { selectWishIds } from "../../store/wishlistSlice.ts";
 import {SVG} from "../SVG.tsx";
 import {clearSession, getSession, type SessionAuth} from "../account/session.ts";
 import {getRedirectPathByRole} from "../account/authentication.ts";
 
-export default function AdminPageHeader({current}: {current?: string}) {
+export default function AdminPageHeader() {
     const navigate = useNavigate();
     const [searchParams] = useSearchParams();
     const [isLoading, setIsLoading] = useState(false);
     const [session, setSession] = useState<SessionAuth | null>(() => getSession())
     const [keyword, setKeyword] = useState(searchParams.get("q") ?? "");
-    const cartCount = useAppSelector(selectCartCount);
-    const wishCount = useAppSelector(selectWishIds).length;
     const accountPath = getRedirectPathByRole(session?.user.role);
 
     const handleLogout = () => {
@@ -43,7 +38,6 @@ export default function AdminPageHeader({current}: {current?: string}) {
 
     return (<>
         <SVG />
-        <a className="skipLink" href="">Bỏ qua và đến nội dung chính</a>
         <input type="checkbox" id="navCheck" className="navCheck" aria-label="Mở menu" />
         <header className="siteHeader">
             <div className="container mainbar">
@@ -73,6 +67,7 @@ export default function AdminPageHeader({current}: {current?: string}) {
                     <span className="logoText">
                         Valigo
                     </span>
+                    <span className="logoText" style={{color: "coral"}}>ADMIN</span>
                 </Link>
                 <form className="search" role="search" onSubmit={handleSearch}>
                     <label className="visuallyHidden" htmlFor="siteSearch">Tìm sản phẩm</label>
@@ -91,76 +86,35 @@ export default function AdminPageHeader({current}: {current?: string}) {
                     </button>
                 </form>
                 <div className="actions">
-                    {session ? (
-                        <>
-                            <Link to={accountPath} className="action">
-                                <svg className="icon iconLg" aria-hidden="true">
-                                    <use href="#iUser" />
-                                </svg>
-                                <span className="actionLabel">
-                                    {session.user.fullname}
-                                </span>
-                            </Link>
-                            {session.user.role === "User" ? (
-                                <>
-                                    <Link to="/wishlist" className="action" aria-label={`Yêu thích, ${wishCount} sản phẩm`}>
-                                        <span className="actionIcon">
-                                            <svg className="icon iconLg" aria-hidden="true">
-                                                <use href="#iHeart" />
-                                            </svg>
-                                            {wishCount > 0 && <span className="count">{wishCount}</span>}
-                                        </span>
-                                        <span className="actionLabel">Yêu thích</span>
-                                    </Link>
-                                    <Link to="/cart" className="action" aria-label={`Giỏ hàng, ${cartCount} sản phẩm`}>
-                                        <span className="actionIcon">
-                                            <svg className="icon iconLg" aria-hidden="true">
-                                                <use href="#iBag" />
-                                            </svg>
-                                            {cartCount > 0 && <span className="count">{cartCount}</span>}
-                                        </span>
-                                        <span className="actionLabel">Giỏ hàng</span>
-                                    </Link>
-                                </>
-                            ) : (<></>)}
-                            <button
-                                type="button"
-                                className={`action ${isLoading ? "isLoading" : ""}`}
-                                onClick={handleLogout}
-                                style={{color: "coral"}}
-                                aria-label="Đăng xuất"
-                            >
-                                <svg className="icon iconLg" aria-hidden="true">
-                                    <use href="#iUser" />
-                                </svg>
-                                <span className="actionLabel">
-                                    {isLoading ? "Đang đăng xuất..." : "Đăng xuất"}
-                                </span>
-                            </button>
-                        </>
-                    ) : (
-                        <>
-                            <Link to="/login" className="action">
-                                <svg className="icon iconLg" aria-hidden="true">
-                                    <use href="#iUser" />
-                                </svg>
-                                <span className="actionLabel">Đăng nhập</span>
-                            </Link>
-                            <Link to="/register" className="action" style={{color: "coral"}}>
-                                <svg className="icon iconLg" aria-hidden="true">
-                                    <use href="#iUser" />
-                                </svg>
-                                <span className="actionLabel">Đăng ký</span>
-                            </Link>
-                        </>
-                    )}
+                    <Link to={accountPath} className="action">
+                        <svg className="icon iconLg" aria-hidden="true">
+                            <use href="#iUser" />
+                        </svg>
+                        <span className="actionLabel">
+                            {session.user.fullname}
+                        </span>
+                    </Link>
+                    <button
+                        type="button"
+                        className={`action ${isLoading ? "isLoading" : ""}`}
+                        onClick={handleLogout}
+                        style={{color: "coral"}}
+                        aria-label="Đăng xuất"
+                    >
+                        <svg className="icon iconLg" aria-hidden="true">
+                            <use href="#iUser" />
+                        </svg>
+                        <span className="actionLabel">
+                            {isLoading ? "Đang đăng xuất..." : "Đăng xuất"}
+                        </span>
+                    </button>
                 </div>
             </div>
             <nav className="mainnav" aria-label="Danh mục chính">
                 <div className="container">
                     <ul className="navList">
                         <li className="navItem">
-                            <Link className="navLink isHot isActive" to="/admin/dashboard">Dashboard</Link>
+                            <Link className="navLink isHot" to="/admin/dashboard">Dashboard</Link>
                         </li>
                         <li className="navItem">
                             <Link className="navLink" to="/admin/users">Quản lý người dùng</Link>

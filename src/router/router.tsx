@@ -25,6 +25,10 @@ import Register from "../components/account/Register.tsx";
 import LogIn from "../components/account/LogIn.tsx";
 import AdminDashboard from "../components/admin/Dashboard.tsx";
 import ProtectedRoute from "./ProtectedRoute.tsx";
+import ProductManagement from "../components/admin/ProductManagement.tsx";
+import UserManagement from "../components/admin/UserManagement.tsx";
+import ReviewManagement from "../components/admin/ReviewManagement.tsx";
+import OrderManagement from "../components/admin/OrderManagement.tsx";
 
 export const router = createBrowserRouter([
     {
@@ -42,6 +46,38 @@ export const router = createBrowserRouter([
                 element: (
                     <ProtectedRoute allowedRoles={["Admin"]}>
                         <AdminDashboard />
+                    </ProtectedRoute>
+                ),
+            },
+            {
+                path: "admin/products",
+                element: (
+                    <ProtectedRoute allowedRoles={["Admin"]}>
+                        <ProductManagement />
+                    </ProtectedRoute>
+                ),
+            },
+            {
+                path: "admin/users",
+                element: (
+                    <ProtectedRoute allowedRoles={["Admin"]}>
+                        <UserManagement />
+                    </ProtectedRoute>
+                ),
+            },
+            {
+                path: "admin/orders",
+                element: (
+                    <ProtectedRoute allowedRoles={["Admin"]}>
+                        <OrderManagement />
+                    </ProtectedRoute>
+                ),
+            },
+            {
+                path: "admin/reviews",
+                element: (
+                    <ProtectedRoute allowedRoles={["Admin"]}>
+                        <ReviewManagement />
                     </ProtectedRoute>
                 ),
             },
