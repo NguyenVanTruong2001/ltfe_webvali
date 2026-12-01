@@ -43,7 +43,6 @@ export default function PageHeader({current}: {current?: string}) {
 
     return (<>
         <SVG />
-        <a className="skipLink" href="">Bỏ qua và đến nội dung chính</a>
         <input type="checkbox" id="navCheck" className="navCheck" aria-label="Mở menu" />
         <header className="siteHeader">
             <div className="container mainbar">
@@ -100,21 +99,21 @@ export default function PageHeader({current}: {current?: string}) {
                                 </span>
                             </Link>
                             <Link to="/wishlist" className="action" aria-label={`Yêu thích, ${wishCount} sản phẩm`}>
-                            <span className="actionIcon">
-                                <svg className="icon iconLg" aria-hidden="true">
-                                    <use href="#iHeart" />
-                                </svg>
-                                {wishCount > 0 && <span className="count">{wishCount}</span>}
-                            </span>
+                                <span className="actionIcon">
+                                    <svg className="icon iconLg" aria-hidden="true">
+                                        <use href="#iHeart" />
+                                    </svg>
+                                    {wishCount > 0 && <span className="count">{wishCount}</span>}
+                                </span>
                                 <span className="actionLabel">Yêu thích</span>
                             </Link>
                             <Link to="/cart" className="action" aria-label={`Giỏ hàng, ${cartCount} sản phẩm`}>
-                            <span className="actionIcon">
-                                <svg className="icon iconLg" aria-hidden="true">
-                                    <use href="#iBag" />
-                                </svg>
-                                {cartCount > 0 && <span className="count">{cartCount}</span>}
-                            </span>
+                                <span className="actionIcon">
+                                    <svg className="icon iconLg" aria-hidden="true">
+                                        <use href="#iBag" />
+                                    </svg>
+                                    {cartCount > 0 && <span className="count">{cartCount}</span>}
+                                </span>
                                 <span className="actionLabel">Giỏ hàng</span>
                             </Link>
                             <button
