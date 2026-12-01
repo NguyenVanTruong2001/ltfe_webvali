@@ -114,7 +114,7 @@ export default function AdminPageHeader() {
                 <div className="container">
                     <ul className="navList">
                         <li className="navItem">
-                            <Link className="navLink isHot isActive" to="/admin/dashboard">Dashboard</Link>
+                            <Link className="navLink isHot" to="/admin/dashboard">Dashboard</Link>
                         </li>
                         <li className="navItem">
                             <Link className="navLink" to="/admin/users">Quản lý người dùng</Link>
