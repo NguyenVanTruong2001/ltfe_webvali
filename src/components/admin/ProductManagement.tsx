@@ -560,7 +560,7 @@ export default function ProductManagement() {
                                                 Hủy
                                             </button>
                                             <button type="submit" className="btn btnPrimary">
-                                                {editingProduct.id ? 'Lưu thay đổi sản phẩm' : 'Tạo sản phẩm mới'}
+                                                {editingProduct.id ? 'Lưu thay đổi' : 'Tạo'}
                                             </button>
                                         </div>
                                     </form>
