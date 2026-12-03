@@ -231,6 +231,13 @@
   transition-delay: 0s;
 }
 
+.navItem.isMegaClosed .mega {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
 .megaInner {
   display: grid;
   grid-template-columns: repeat(3, minmax(160px, 240px));
