@@ -7459,3 +7459,59 @@ svg {
     font-size: 11px;
   }
 }
+
+.adminModalLg {
+  width: min(820px, 100%);
+}
+
+.productFormSections {
+  display: grid;
+  gap: 20px;
+}
+
+.formBlock {
+  padding: 18px;
+  border: 1.5px solid var(--line);
+  background: #fafbfc;
+}
+
+.formBlockTitle {
+  margin: 0 0 14px;
+  font-family: var(--fontDisplay);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.toggleRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+}
+
+.variantList {
+  display: grid;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.variantRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.variantAddRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}

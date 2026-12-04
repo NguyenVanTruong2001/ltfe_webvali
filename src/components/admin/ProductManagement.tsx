@@ -1,9 +1,575 @@
 import AdminPageHeader from "./AdminPage-Header.tsx";
+import {type ProductInterface, Products} from "../../dataset/Products.tsx";
+import React, {useState} from "react";
+import {formatPrice} from "../../lib/productList/format.ts";
+import {Link} from "react-router"
+
+const ALL_SIZES: Array<'S' | 'M' | 'L'> = ['S', 'M', 'L'];
 
 export default function ProductManagement() {
+    const [searchTerm, setSearchTerm] = useState("");
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [editingProduct, setEditingProduct] = useState<Partial<ProductInterface> | null>(null);
+
+    const filteredProducts = Products.filter(
+        (p) =>
+            p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            p.sku.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            p.brand.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+
+    const openAddModal = () => {
+        setEditingProduct({
+            name: '',
+            sku: '',
+            brand: 'Pisani',
+            price: 1500000,
+            originalPrice: 2000000,
+            category: 'suitchase-hard',
+            inStock: true,
+            sizes: ['S', 'M', 'L'],
+            colors: [{ name: 'Đen Thạch Anh', hex: '#1A1A1A' }],
+            images: [
+                'https://plus.unsplash.com/premium_photo-1684407616508-b9e82c8bc8a0?w=600&auto=format&fit=crop&q=60',
+            ],
+            description: '',
+        });
+        setIsModalOpen(true);
+    };
+
+    const openEditModal = (product: ProductInterface) => {
+        setEditingProduct({ ...product });
+        setIsModalOpen(true);
+    };
+
+    const handleSubmit = (e: React.SubmitEvent) => {
+        e.preventDefault();
+        if (!editingProduct?.name || !editingProduct?.sku) return;
+        setIsModalOpen(false);
+        setEditingProduct(null);
+    };
+
     return (
         <>
             <AdminPageHeader />
+            <div className="adminWrapper">
+                <div className="container">
+                    <div className="adminHeaderBar">
+                        <div>
+                            <span className="adminBadge">Hệ thống quản trị</span>
+                            <h1 className="pageTitle" style={{ marginTop: 8 }}>
+                                Quản lý sản phẩm
+                            </h1>
+                            <p className="pageSub">
+                                Quản lý danh mục vali, đơn đặt hàng, tài khoản khách hàng và đánh giá sản phẩm.
+                            </p>
+                        </div>
+                    </div>
+                    <section className="panel">
+                        <div className="panelHead">
+                            <h2 className="panelTitle">Danh sách Sản phẩm ({filteredProducts.length})</h2>
+                            <button type="button" className="btn btnPrimary" onClick={openAddModal}>
+                                + Thêm sản phẩm mới
+                            </button>
+                        </div>
+
+                        <div className="adminToolbar">
+                            <input
+                                type="search"
+                                className="adminSearchInput"
+                                placeholder="Tìm theo tên vali, mã SKU, thương hiệu..."
+                                value={searchTerm}
+                                onChange={(e) => setSearchTerm(e.target.value)}
+                            />
+                        </div>
+
+                        <div className="adminTableWrap">
+                            <table className="adminTable">
+                                <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Ảnh</th>
+                                    <th>Tên sản phẩm / Mã SKU</th>
+                                    <th>Loại sản phẩm</th>
+                                    <th>Thương hiệu</th>
+                                    <th>Giá bán</th>
+                                    <th>Trạng thái</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                {filteredProducts.map((product) => (
+                                    <tr key={product.id}>
+                                        <td>#{product.id}</td>
+                                        <td>
+                                            <img src={product.images[0]} alt={product.name} className="adminThumb" />
+                                        </td>
+                                        <td>
+                                            <strong>{product.name}</strong>
+                                            <div style={{ fontSize: 12, color: 'var(--inkSoft)' }}>
+                                                SKU: {product.sku} | Size: {product.sizes.join(', ')}
+                                            </div>
+                                        </td>
+                                        <td>{product.category}</td>
+                                        <td>{product.brand}</td>
+                                        <td>
+                                            <strong>{formatPrice(product.price)}</strong>
+                                            {product.originalPrice > product.price && (
+                                                <div style={{ fontSize: 12, color: 'var(--inkFaint)', textDecoration: 'line-through' }}>
+                                                    {formatPrice(product.originalPrice)}
+                                                </div>
+                                            )}
+                                        </td>
+                                        <td>
+                                            <button
+                                                type="button"
+                                                className={`statusBadge ${product.inStock ? 'isDelivered' : 'isCancelled'}`}
+                                                style={{ border: 0, cursor: 'pointer' }}
+                                                title="Nhấn để đổi trạng thái kho"
+                                            >
+                                                {product.inStock ? 'Còn hàng' : 'Tạm hết'}
+                                            </button>
+                                        </td>
+                                        <td>
+                                            <div className="adminActionGroup">
+                                                <Link to={"/products/" + product.id + "/" + product.sku}
+                                                      type="button"
+                                                      className="btn btnPrimary btnSm"
+                                                      style={{background: "lightblue"}}
+                                                >
+                                                    Chi tiết
+                                                </Link>
+                                                <button
+                                                    type="button"
+                                                    className="btn btnGhost btnSm"
+                                                    onClick={() => openEditModal(product)}
+                                                >
+                                                    Sửa
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    className="btn btnDanger btnSm"
+                                                >
+                                                    Xóa
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                ))}
+                                {filteredProducts.length === 0 && (
+                                    <tr>
+                                        <td colSpan={7} style={{ textAlign: 'center', padding: 32, color: 'var(--inkSoft)' }}>
+                                            Không tìm thấy sản phẩm nào phù hợp.
+                                        </td>
+                                    </tr>
+                                )}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        {/* Modal Thêm / Sửa Sản phẩm */}
+                        {isModalOpen && editingProduct && (
+                            <div className="adminModalBackdrop">
+                                <div className="adminModal adminModalLg">
+                                    <div className="adminModalHead">
+                                        <div>
+                                            <h3 className="panelTitle">
+                                                {editingProduct.id
+                                                    ? `Chỉnh sửa Sản phẩm #${editingProduct.id}`
+                                                    : 'Thêm Sản phẩm mới'}
+                                            </h3>
+                                            <span style={{ fontSize: 13, color: 'var(--inkSoft)' }}>
+                                                Cập nhật đầy đủ thông tin, biến thể màu/size, hình ảnh và thông số kỹ thuật
+                                            </span>
+                                        </div>
+                                        <button
+                                            type="button"
+                                            className="textAction"
+                                            onClick={() => setIsModalOpen(false)}
+                                        >
+                                            Đóng ✕
+                                        </button>
+                                    </div>
+
+                                    <form onSubmit={handleSubmit} className="productFormSections">
+                                        {/* 1. Thông tin cơ bản & Nhãn */}
+                                        <div className="formBlock">
+                                            <h4 className="formBlockTitle">1. Thông tin cơ bản</h4>
+                                            <div className="fieldGrid">
+                                                <div className="formField span2">
+                                                    <label>Tên sản phẩm *</label>
+                                                    <input
+                                                        type="text"
+                                                        required
+                                                        placeholder="VD: Vali Khung Nhôm Cao Cấp Horizon Titan"
+                                                        value={editingProduct.name || ''}
+                                                    />
+                                                </div>
+
+                                                <div className="formField">
+                                                    <label>Slug (Đường dẫn URL)</label>
+                                                    <input
+                                                        type="text"
+                                                        placeholder="vali-khung-nhom-horizon-titan"
+                                                        value={editingProduct.slug || ''}
+                                                        onChange={(e) =>
+                                                            setEditingProduct({ ...editingProduct, slug: e.target.value })
+                                                        }
+                                                    />
+                                                </div>
+
+                                                <div className="formField">
+                                                    <label>Mã SKU *</label>
+                                                    <input
+                                                        type="text"
+                                                        required
+                                                        placeholder="VD: HT-2026-BLK"
+                                                        value={editingProduct.sku || ''}
+                                                        onChange={(e) =>
+                                                            setEditingProduct({ ...editingProduct, sku: e.target.value })
+                                                        }
+                                                    />
+                                                </div>
+
+                                                <div className="formField">
+                                                    <label>Thương hiệu</label>
+                                                    <select
+                                                        value={editingProduct.brand || 'Pisani'}
+                                                        onChange={(e) =>
+                                                            setEditingProduct({ ...editingProduct, brand: e.target.value })
+                                                        }
+                                                    >
+                                                        <option value="Pisani">Pisani</option>
+                                                        <option value="Larita">Larita</option>
+                                                        <option value="Bamozo">Bamozo</option>
+                                                        <option value="Mr.Vui">Mr.Vui</option>
+                                                    </select>
+                                                </div>
+
+                                                <div className="formField">
+                                                    <label>Danh mục</label>
+                                                    <select
+                                                        value={editingProduct.category || 'suitchase-hard'}
+                                                        onChange={(e) =>
+                                                            setEditingProduct({ ...editingProduct, category: e.target.value })
+                                                        }
+                                                    >
+                                                        <option value="suitchase-hard">Vali khung nhôm (suitchase-hard)</option>
+                                                        <option value="suitcase-soft">Vali nhựa PP (suitcase-soft)</option>
+                                                        <option value="travel-bag">Vali nhựa PC (travel-bag)</option>
+                                                        <option value="accessory">Vali vải (accessory)</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <div className="toggleRow">
+                                                <label className="checkLine" style={{ marginTop: 0 }}>
+                                                    <input
+                                                        type="checkbox"
+                                                        checked={Boolean(editingProduct.inStock)}
+                                                        onChange={(e) =>
+                                                            setEditingProduct({ ...editingProduct, inStock: e.target.checked })
+                                                        }
+                                                    />
+                                                    <span>Còn hàng (In Stock)</span>
+                                                </label>
+
+                                                <label className="checkLine" style={{ marginTop: 0 }}>
+                                                    <input
+                                                        type="checkbox"
+                                                        checked={Boolean(editingProduct.isBestSeller)}
+                                                        onChange={(e) =>
+                                                            setEditingProduct({
+                                                                ...editingProduct,
+                                                                isBestSeller: e.target.checked,
+                                                            })
+                                                        }
+                                                    />
+                                                    <span>Bán chạy (Best Seller)</span>
+                                                </label>
+
+                                                <label className="checkLine" style={{ marginTop: 0 }}>
+                                                    <input
+                                                        type="checkbox"
+                                                        checked={Boolean(editingProduct.isNewArrival)}
+                                                        onChange={(e) =>
+                                                            setEditingProduct({
+                                                                ...editingProduct,
+                                                                isNewArrival: e.target.checked,
+                                                            })
+                                                        }
+                                                    />
+                                                    <span>Hàng mới (New Arrival)</span>
+                                                </label>
+                                            </div>
+                                        </div>
+
+                                        {/* 2. Giá bán & Khuyến mãi */}
+                                        <div className="formBlock">
+                                            <h4 className="formBlockTitle">2. Giá bán & Khuyến mãi</h4>
+                                            <div className="fieldGrid">
+                                                <div className="formField">
+                                                    <label>Giá bán (VNĐ) *</label>
+                                                    <input
+                                                        type="number"
+                                                        required
+                                                        min={0}
+                                                        step={1000}
+                                                        value={editingProduct.price ?? 0}
+                                                        onChange={(e) =>
+                                                            setEditingProduct({
+                                                                ...editingProduct,
+                                                                price: Number(e.target.value),
+                                                            })
+                                                        }
+                                                    />
+                                                </div>
+
+                                                <div className="formField">
+                                                    <label>Giá gốc / Giá niêm yết (VNĐ)</label>
+                                                    <input
+                                                        type="number"
+                                                        min={0}
+                                                        step={1000}
+                                                        value={editingProduct.originalPrice ?? 0}
+                                                        onChange={(e) =>
+                                                            setEditingProduct({
+                                                                ...editingProduct,
+                                                                originalPrice: Number(e.target.value),
+                                                            })
+                                                        }
+                                                    />
+                                                </div>
+                                            </div>
+                                            <div style={{ marginTop: 10, fontSize: 13, color: 'var(--inkSoft)' }}>
+                                                Phần trăm giảm giá tự động tính:{' '}
+                                                <strong style={{ color: 'var(--coral)' }}>-{Math.round(100 - editingProduct.price * 100 / editingProduct.originalPrice)}%</strong>
+                                            </div>
+                                        </div>
+
+                                        {/* 3. Kích thước & Màu sắc */}
+                                        <div className="formBlock">
+                                            <h4 className="formBlockTitle">3. Kích thước & Màu sắc</h4>
+
+                                            <div className="formField" style={{ marginBottom: 16 }}>
+                                                <label>Kích thước hỗ trợ (Sizes)</label>
+                                                <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 4 }}>
+                                                    {ALL_SIZES.map((sz) => {
+                                                        const active = (editingProduct.sizes || []).includes(sz);
+                                                        return (
+                                                            <button
+                                                                key={sz}
+                                                                type="button"
+                                                                className={`chip ${active ? 'isActive' : ''}`}
+                                                            >
+                                                                Size {sz}
+                                                            </button>
+                                                        );
+                                                    })}
+                                                </div>
+                                            </div>
+
+                                            <div className="formField">
+                                                <label>Bảng màu sản phẩm (Colors)</label>
+                                                <div className="variantList">
+                                                    {(editingProduct.colors || []).map((col, idx) => (
+                                                        <div key={idx} className="variantRow">
+                                                            <input
+                                                                type="color"
+                                                                value={col.hex}
+                                                                title="Chọn mã màu"
+                                                                style={{ width: 42, height: 38, padding: 2, cursor: 'pointer' }}
+                                                            />
+                                                            <input
+                                                                type="text"
+                                                                value={col.hex}
+                                                                style={{ width: 105, height: 38, padding: '0 8px' }}
+                                                            />
+                                                            <input
+                                                                type="text"
+                                                                value={col.name}
+                                                                placeholder="Tên màu"
+                                                                style={{ flex: 1, minWidth: 130, height: 38, padding: '0 10px' }}
+                                                            />
+                                                            <button
+                                                                type="button"
+                                                                className="btn btnDanger btnSm"
+                                                            >
+                                                                Xóa
+                                                            </button>
+                                                        </div>
+                                                    ))}
+                                                </div>
+
+                                                <div className="variantAddRow">
+                                                    <input
+                                                        type="color"
+                                                        style={{ width: 42, height: 40, padding: 2, cursor: 'pointer' }}
+                                                    />
+                                                    <input
+                                                        type="text"
+                                                        className="adminSearchInput"
+                                                        style={{ height: 40, flex: 1, minWidth: 160 }}
+                                                        placeholder="Tên màu mới (VD: Xanh Rêu)..."
+                                                    />
+                                                    <button
+                                                        type="button"
+                                                        className="btn btnGhost btnSm"
+                                                        style={{ height: 40 }}
+                                                    >
+                                                        + Thêm màu
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        {/* 4. Hình ảnh sản phẩm */}
+                                        <div className="formBlock">
+                                            <h4 className="formBlockTitle">
+                                                4. Hình ảnh sản phẩm ({(editingProduct.images || []).length} ảnh)
+                                            </h4>
+
+                                            <div className="variantList">
+                                                {(editingProduct.images || []).map((url, idx) => (
+                                                    <div key={idx} className="variantRow">
+                                                        <img
+                                                            src={url}
+                                                            alt={`Ảnh ${idx + 1}`}
+                                                            className="adminThumb"
+                                                            style={{ width: 42, height: 42 }}
+                                                        />
+                                                        <textarea
+                                                            value={url}
+                                                            placeholder="https://..."
+                                                            style={{ flex: 1, minWidth: 160, padding: '0 10px' }}
+                                                        />
+                                                        {idx === 0 ? (
+                                                            <span className="tag isDefault">Ảnh chính</span>
+                                                        ) : (
+                                                            <button
+                                                                type="button"
+                                                                className="btn btnGhost btnSm"
+                                                            >
+                                                                Đặt làm ảnh chính
+                                                            </button>
+                                                        )}
+                                                        <button
+                                                            type="button"
+                                                            className="btn btnDanger btnSm"
+                                                        >
+                                                            Xóa
+                                                        </button>
+                                                    </div>
+                                                ))}
+                                            </div>
+
+                                            <div className="variantAddRow">
+                                                <textarea
+                                                    className="adminSearchInput"
+                                                    style={{ height: 40, flex: 1 }}
+                                                    placeholder="Dán link ảnh mới (https://...)..."
+                                                />
+                                                <button
+                                                    type="button"
+                                                    className="btn btnGhost btnSm"
+                                                    style={{ height: 40 }}
+                                                >
+                                                    + Thêm ảnh
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        {/* 5. Thông số kỹ thuật & Mô tả */}
+                                        <div className="formBlock">
+                                            <h4 className="formBlockTitle">5. Thông số kỹ thuật & Mô tả chi tiết</h4>
+                                            <div className="fieldGrid">
+                                                <div className="formField span2">
+                                                    <label>Chất liệu (material)</label>
+                                                    <textarea value={editingProduct.specs?.material || ''}/>
+                                                </div>
+
+                                                <div className="formField">
+                                                    <label>Trọng lượng (weight)</label>
+                                                    <textarea
+                                                        placeholder="VD: 3.8 kg (Size S)"
+                                                        value={editingProduct.specs?.weight || ''}
+                                                    />
+                                                </div>
+
+                                                <div className="formField">
+                                                    <label>Kích thước đo (dimensions)</label>
+                                                    <textarea
+                                                        placeholder="VD: 55 x 36 x 23 cm"
+                                                        value={editingProduct.specs?.dimensions || ''}
+                                                    />
+                                                </div>
+
+                                                <div className="formField">
+                                                    <label>Dung tích (capacity)</label>
+                                                    <textarea
+                                                        placeholder="VD: 42 Lít"
+                                                        value={editingProduct.specs?.capacity || ''}
+                                                    />
+                                                </div>
+
+                                                <div className="formField">
+                                                    <label>Bánh xe (wheels)</label>
+                                                    <textarea
+                                                        placeholder="VD: 8 Bánh xe xoay 360 độ"
+                                                        value={editingProduct.specs?.wheels || ''}
+                                                    />
+                                                </div>
+
+                                                <div className="formField">
+                                                    <label>Hệ thống khóa (lock)</label>
+                                                    <textarea
+                                                        placeholder="VD: Khóa mã số TSA"
+                                                        value={editingProduct.specs?.lock || ''}
+                                                    />
+                                                </div>
+
+                                                <div className="formField">
+                                                    <label>Bảo hành (warranty)</label>
+                                                    <textarea
+                                                        placeholder="VD: 10 năm chính hãng"
+                                                        value={editingProduct.specs?.warranty || ''}
+                                                    />
+                                                </div>
+
+                                                <div className="formField span2">
+                                                    <label>Mô tả sản phẩm (description)</label>
+                                                    <textarea
+                                                        rows={4}
+                                                        placeholder="Mô tả chi tiết tính năng, chất liệu, công dụng của vali..."
+                                                        value={editingProduct.description || ''}
+                                                        onChange={(e) =>
+                                                            setEditingProduct({ ...editingProduct, description: e.target.value })
+                                                        }
+                                                    />
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        {/* Footer hành động */}
+                                        <div className="formActions">
+                                            <button
+                                                type="button"
+                                                className="btn btnGhost"
+                                                onClick={() => setIsModalOpen(false)}
+                                            >
+                                                Hủy
+                                            </button>
+                                            <button type="submit" className="btn btnPrimary">
+                                                {editingProduct.id ? 'Lưu thay đổi' : 'Tạo'}
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        )}
+                    </section>
+                </div>
+            </div>
         </>
     )
 }
