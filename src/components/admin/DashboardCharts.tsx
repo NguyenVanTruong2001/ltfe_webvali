@@ -33,7 +33,7 @@ export const DashboardCharts: React.FC<AdminOverviewTabProps> =
     const [hoveredMonth, setHoveredMonth] = useState<number | null>(null);
 
     const deliveredRevenue = useMemo(
-        () => orders.filter((o) => o.status === 'delivered').reduce((s, o) => s + o.total, 0),
+        () => orders.filter((o) => o.status === 'delivered').reduce((s, o) => s + (o.total ?? 0), 0),
         [orders]
     );
 
@@ -98,7 +98,7 @@ export const DashboardCharts: React.FC<AdminOverviewTabProps> =
                 label: ORDER_STATUS_MAP[st].label,
                 color: ORDER_STATUS_MAP[st].color,
                 count: list.length,
-                amount: list.reduce((s, o) => s + o.total, 0),
+                amount: list.reduce((s, o) => s + (o.total ?? 0), 0),
                 pct: orders.length ? Math.round((list.length / orders.length) * 100) : 0,
             };
         });
@@ -301,9 +301,9 @@ export const DashboardCharts: React.FC<AdminOverviewTabProps> =
                                         <strong>{o.code}</strong>
                                         <div style={{ fontSize: 12, color: 'var(--inkSoft)' }}>{o.placedAt}</div>
                                     </td>
-                                    <td>{o.customer.fullName}</td>
+                                    <td>{o.customer?.fullName ?? "Khách hàng Valigo"}</td>
                                     <td>
-                                        <strong>{formatPrice(o.total)}</strong>
+                                        <strong>{formatPrice(o.total ?? 0)}</strong>
                                     </td>
                                     <td>
                                         <select

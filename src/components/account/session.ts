@@ -25,10 +25,10 @@ export function saveSession(user: SessionUser, remember = false): SessionAuth {
     return session;
 }
 
-export function getSession(): SessionAuth {
+export function getSession(): SessionAuth | null {
     try {
         const raw = sessionStorage.getItem(SESSION_STORAGE);
-        if (!raw) return;
+        if (!raw) return null;
 
         const parsed = JSON.parse(raw);
         if (!parsed.user.id || !parsed.user.role) return null;
