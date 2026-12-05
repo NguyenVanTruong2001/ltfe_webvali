@@ -14,6 +14,7 @@ import {useAppDispatch, useAppSelector} from "../../store/hooks.ts";
 import {addToCart} from "../../store/cartSlice.ts";
 import {selectWishIds, toggleWish} from "../../store/wishlistSlice.ts";
 import {getSession} from "../account/session.ts";
+import {imageIndexOfColor} from "../../lib/productList/image.ts";
 
 export default function ProductDetail({product}: {product: ProductInterface}) {
     const options = useProductOptions(product);
@@ -30,6 +31,11 @@ export default function ProductDetail({product}: {product: ProductInterface}) {
             size: options.size,
             quantity: options.quantity,
         }));
+    };
+
+    const handleColorChange = (color: string) => {
+        options.selectColor(color);
+        options.selectImage(imageIndexOfColor(product, color));
     };
 
     const handleAddToCart = () => {
@@ -59,7 +65,7 @@ export default function ProductDetail({product}: {product: ProductInterface}) {
                         sizes={product.sizes}
                         color={options.color}
                         size={options.size}
-                        onColorChange={options.selectColor}
+                        onColorChange={handleColorChange}
                         onSizeChange={options.selectSize}
                     />
                     {session ? (

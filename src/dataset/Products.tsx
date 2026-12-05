@@ -1,6 +1,7 @@
 export interface ProductColor {
     name: string
     hex: string
+    image?: string
 }
 
 export interface ProductReview {
@@ -45,14 +46,13 @@ export const Products: ProductInterface[] = [
         originalPrice: 3200000,
         discountPercent: 23,
         images: [
-            'https://plus.unsplash.com/premium_photo-1684407616508-b9e82c8bc8a0?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-            'https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-            'https://images.unsplash.com/photo-1564209906116-fb6887675069?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            'https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85',
+            'https://images.unsplash.com/photo-1673505705673-9e2c09d388b8?w=800&auto=format&fit=crop&q=85'
         ],
         colors: [
             { name: 'Đen Thạch Anh', hex: '#1A1A1A' },
             { name: 'Bạc Titan', hex: '#C0C0C0' },
-            { name: 'Xanh Rose Gold', hex: '#B76E79' }
+            { name: 'Hồng Rose Gold', hex: '#B76E79' }
         ],
         sizes: ['S', 'M', 'L'],
         inStock: true,
@@ -98,9 +98,8 @@ export const Products: ProductInterface[] = [
         originalPrice: 1800000,
         discountPercent: 28,
         images: [
-            'https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-            'https://images.unsplash.com/photo-1564209906116-fb6887675069?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-            'https://images.unsplash.com/photo-1673505705680-36437a06ee27?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            'https://images.unsplash.com/photo-1631729311503-6cdcfcf2bc93?w=800&auto=format&fit=crop&q=85',
+            'https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85'
         ],
         colors: [
             { name: 'Xanh Pastel', hex: '#AEC6CF' },
@@ -135,8 +134,7 @@ export const Products: ProductInterface[] = [
         originalPrice: 2100000,
         discountPercent: 12,
         images: [
-            'https://images.unsplash.com/photo-1564209906116-fb6887675069?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-            'https://images.unsplash.com/photo-1673505705680-36437a06ee27?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            'https://95stores.pk/cdn/shop/files/8_350dc049-9387-4beb-a4bf-18bfa5cb27d2.png?v=1748430727&width=1200'
         ],
         colors: [
             { name: 'Đen Doanh Nhân', hex: '#0F0F0F' },
@@ -170,8 +168,8 @@ export const Products: ProductInterface[] = [
         originalPrice: 1850000,
         discountPercent: 22,
         images: [
-            'https://images.unsplash.com/photo-1673505705680-36437a06ee27?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-            'https://plus.unsplash.com/premium_photo-1679423808722-5eb50d6b7de7?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            'https://images.unsplash.com/photo-1670888691438-f4fcc1125e4b?w=800&auto=format&fit=crop&q=85',
+            'https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85'
         ],
         colors: [
             { name: 'Nâu Bò', hex: '#8B4513' },
@@ -205,8 +203,7 @@ export const Products: ProductInterface[] = [
         originalPrice: 950000,
         discountPercent: 17,
         images: [
-            'https://plus.unsplash.com/premium_photo-1679423808722-5eb50d6b7de7?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-            'https://images.unsplash.com/photo-1673505705680-36437a06ee27?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            'https://hauptstadtkoffer.de/media/catalog/product/cache/720e36b3cf3ffdbcaef16736b8ca212b/m/a/main_5_8.jpg'
         ],
         colors: [
             { name: 'Vàng Khủng Long', hex: '#FFD700' },
@@ -241,8 +238,8 @@ export const Products: ProductInterface[] = [
         originalPrice: 4200000,
         discountPercent: 24,
         images: [
-            'https://images.unsplash.com/photo-1673505705680-36437a06ee27?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-            'https://images.unsplash.com/photo-1786021114316-58bd9b0edfcd?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            'https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85',
+            'https://images.unsplash.com/photo-1673505705673-9e2c09d388b8?w=800&auto=format&fit=crop&q=85'
         ],
         colors: [
             { name: 'Xám Titan', hex: '#5A5A5A' },
@@ -276,8 +273,7 @@ export const Products: ProductInterface[] = [
         originalPrice: 1550000,
         discountPercent: 23,
         images: [
-            'https://images.unsplash.com/photo-1786021114316-58bd9b0edfcd?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-            'https://images.unsplash.com/photo-1673505705700-e0afd7273fbd?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            'https://95stores.pk/cdn/shop/files/8_350dc049-9387-4beb-a4bf-18bfa5cb27d2.png?v=1748430727&width=1200'
         ],
         colors: [
             { name: 'Đen Trơn', hex: '#000000' },
@@ -311,8 +307,7 @@ export const Products: ProductInterface[] = [
         originalPrice: 1650000,
         discountPercent: 22,
         images: [
-            'https://images.unsplash.com/photo-1673505705700-e0afd7273fbd?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-            'https://images.unsplash.com/photo-1786021114316-58bd9b0edfcd?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            'https://95stores.pk/cdn/shop/files/8_350dc049-9387-4beb-a4bf-18bfa5cb27d2.png?v=1748430727&width=1200'
         ],
         colors: [
             { name: 'Be Sáng', hex: '#F5F5DC' },
@@ -346,8 +341,8 @@ export const Products: ProductInterface[] = [
         originalPrice: 3200000,
         discountPercent: 23,
         images: [
-            'https://images.unsplash.com/photo-1673505705680-36437a06ee27?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-            'https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            'https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85',
+            'https://images.unsplash.com/photo-1673505705673-9e2c09d388b8?w=800&auto=format&fit=crop&q=85'
         ],
         colors: [
             { name: 'Đen Thạch Anh', hex: '#1A1A1A' },
@@ -382,8 +377,8 @@ export const Products: ProductInterface[] = [
         originalPrice: 1800000,
         discountPercent: 28,
         images: [
-            'https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-            'https://plus.unsplash.com/premium_photo-1684407616508-b9e82c8bc8a0?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            'https://images.unsplash.com/photo-1631729311503-6cdcfcf2bc93?w=800&auto=format&fit=crop&q=85',
+            'https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85'
         ],
         colors: [
             { name: 'Xanh Pastel', hex: '#AEC6CF' },
@@ -418,8 +413,8 @@ export const Products: ProductInterface[] = [
         originalPrice: 1750000,
         discountPercent: 23,
         images: [
-            'https://images.unsplash.com/photo-1564209906116-fb6887675069?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-            'https://plus.unsplash.com/premium_photo-1684407616508-b9e82c8bc8a0?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            'https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85',
+            'https://images.unsplash.com/photo-1673505705673-9e2c09d388b8?w=800&auto=format&fit=crop&q=85'
         ],
         colors: [
             { name: 'Đen Doanh Nhân', hex: '#0F0F0F' },
@@ -453,8 +448,8 @@ export const Products: ProductInterface[] = [
         originalPrice: 1950000,
         discountPercent: 24,
         images: [
-            'https://plus.unsplash.com/premium_photo-1684407616508-b9e82c8bc8a0?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-            'https://images.unsplash.com/photo-1564209906116-fb6887675069?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            'https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85',
+            'https://images.unsplash.com/photo-1673505705673-9e2c09d388b8?w=800&auto=format&fit=crop&q=85'
         ],
         colors: [
             { name: 'Nâu Bò', hex: '#8B4513' },
@@ -489,8 +484,8 @@ export const Products: ProductInterface[] = [
         originalPrice: 4390000,
         discountPercent: 21,
         images: [
-            'https://plus.unsplash.com/premium_photo-1684407616508-b9e82c8bc8a0?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-            'https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            'https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85',
+            'https://images.unsplash.com/photo-1673505705673-9e2c09d388b8?w=800&auto=format&fit=crop&q=85'
         ],
         colors: [
             { name: 'Bạc Ánh Kim', hex: '#C0C0C0' },
@@ -524,8 +519,8 @@ export const Products: ProductInterface[] = [
         originalPrice: 3300000,
         discountPercent: 18,
         images: [
-            'https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-            'https://images.unsplash.com/photo-1564209906116-fb6887675069?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            'https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85',
+            'https://images.unsplash.com/photo-1673505705673-9e2c09d388b8?w=800&auto=format&fit=crop&q=85'
         ],
         colors: [
             { name: 'Xám Chì', hex: '#5A626A' },
@@ -559,8 +554,8 @@ export const Products: ProductInterface[] = [
         originalPrice: 2890000,
         discountPercent: 21,
         images: [
-            'https://images.unsplash.com/photo-1673505705680-36437a06ee27?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-            'https://plus.unsplash.com/premium_photo-1684407616508-b9e82c8bc8a0?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            'https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85',
+            'https://images.unsplash.com/photo-1673505705673-9e2c09d388b8?w=800&auto=format&fit=crop&q=85'
         ],
         colors: [
             { name: 'Đen Tuyền', hex: '#141414' },
@@ -594,8 +589,8 @@ export const Products: ProductInterface[] = [
         originalPrice: 3100000,
         discountPercent: 18,
         images: [
-            'https://images.unsplash.com/photo-1786021114316-58bd9b0edfcd?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-            'https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            'https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85',
+            'https://images.unsplash.com/photo-1673505705673-9e2c09d388b8?w=800&auto=format&fit=crop&q=85'
         ],
         colors: [
             { name: 'Bạc Xước', hex: '#B8C2CC' },
@@ -629,8 +624,8 @@ export const Products: ProductInterface[] = [
         originalPrice: 4600000,
         discountPercent: 15,
         images: [
-            'https://plus.unsplash.com/premium_photo-1684407616508-b9e82c8bc8a0?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-            'https://images.unsplash.com/photo-1673505705680-36437a06ee27?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            'https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85',
+            'https://images.unsplash.com/photo-1673505705673-9e2c09d388b8?w=800&auto=format&fit=crop&q=85'
         ],
         colors: [
             { name: 'Hồng Vàng', hex: '#E5A4B4' },
@@ -665,8 +660,8 @@ export const Products: ProductInterface[] = [
         originalPrice: 1690000,
         discountPercent: 30,
         images: [
-            'https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-            'https://images.unsplash.com/photo-1673505705680-36437a06ee27?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            'https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85',
+            'https://images.unsplash.com/photo-1673505705673-9e2c09d388b8?w=800&auto=format&fit=crop&q=85'
         ],
         colors: [
             { name: 'Xanh Bạc Hà', hex: '#77BFA3' },
@@ -701,8 +696,8 @@ export const Products: ProductInterface[] = [
         originalPrice: 2100000,
         discountPercent: 24,
         images: [
-            'https://images.unsplash.com/photo-1564209906116-fb6887675069?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-            'https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            'https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85',
+            'https://images.unsplash.com/photo-1673505705673-9e2c09d388b8?w=800&auto=format&fit=crop&q=85'
         ],
         colors: [
             { name: 'Xanh Dương Đậm', hex: '#224470' },
@@ -736,8 +731,8 @@ export const Products: ProductInterface[] = [
         originalPrice: 1350000,
         discountPercent: 30,
         images: [
-            'https://images.unsplash.com/photo-1673505705680-36437a06ee27?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-            'https://images.unsplash.com/photo-1786021114316-58bd9b0edfcd?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            'https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85',
+            'https://images.unsplash.com/photo-1673505705673-9e2c09d388b8?w=800&auto=format&fit=crop&q=85'
         ],
         colors: [
             { name: 'Đen Carbon', hex: '#23272D' },
@@ -771,8 +766,8 @@ export const Products: ProductInterface[] = [
         originalPrice: 1450000,
         discountPercent: 25,
         images: [
-            'https://images.unsplash.com/photo-1786021114316-58bd9b0edfcd?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-            'https://images.unsplash.com/photo-1564209906116-fb6887675069?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            'https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85',
+            'https://images.unsplash.com/photo-1673505705673-9e2c09d388b8?w=800&auto=format&fit=crop&q=85'
         ],
         colors: [
             { name: 'Xanh Rêu', hex: '#5D6E47' },
@@ -806,8 +801,8 @@ export const Products: ProductInterface[] = [
         originalPrice: 1850000,
         discountPercent: 25,
         images: [
-            'https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-            'https://plus.unsplash.com/premium_photo-1684407616508-b9e82c8bc8a0?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            'https://images.unsplash.com/photo-1631729311503-6cdcfcf2bc93?w=800&auto=format&fit=crop&q=85',
+            'https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85'
         ],
         colors: [
             { name: 'Kem Sữa', hex: '#EFE6D2' },
@@ -842,8 +837,8 @@ export const Products: ProductInterface[] = [
         originalPrice: 2590000,
         discountPercent: 23,
         images: [
-            'https://plus.unsplash.com/premium_photo-1684407616508-b9e82c8bc8a0?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-            'https://images.unsplash.com/photo-1564209906116-fb6887675069?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            'https://images.unsplash.com/photo-1670888691438-f4fcc1125e4b?w=800&auto=format&fit=crop&q=85',
+            'https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85'
         ],
         colors: [
             { name: 'Xanh Dương Ánh Kim', hex: '#264973' },
@@ -877,8 +872,8 @@ export const Products: ProductInterface[] = [
         originalPrice: 2150000,
         discountPercent: 23,
         images: [
-            'https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-            'https://images.unsplash.com/photo-1673505705680-36437a06ee27?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            'https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85',
+            'https://images.unsplash.com/photo-1673505705673-9e2c09d388b8?w=800&auto=format&fit=crop&q=85'
         ],
         colors: [
             { name: 'Bạc Ngọc Trai', hex: '#C2CBD4' },
@@ -912,8 +907,8 @@ export const Products: ProductInterface[] = [
         originalPrice: 1790000,
         discountPercent: 22,
         images: [
-            'https://images.unsplash.com/photo-1673505705680-36437a06ee27?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-            'https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            'https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85',
+            'https://images.unsplash.com/photo-1673505705673-9e2c09d388b8?w=800&auto=format&fit=crop&q=85'
         ],
         colors: [
             { name: 'Đen Bóng', hex: '#1C2026' },
@@ -947,8 +942,8 @@ export const Products: ProductInterface[] = [
         originalPrice: 1890000,
         discountPercent: 21,
         images: [
-            'https://images.unsplash.com/photo-1786021114316-58bd9b0edfcd?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-            'https://plus.unsplash.com/premium_photo-1684407616508-b9e82c8bc8a0?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            'https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85',
+            'https://images.unsplash.com/photo-1673505705673-9e2c09d388b8?w=800&auto=format&fit=crop&q=85'
         ],
         colors: [
             { name: 'Nâu Cà Phê', hex: '#6F4828' },
@@ -982,8 +977,8 @@ export const Products: ProductInterface[] = [
         originalPrice: 2750000,
         discountPercent: 20,
         images: [
-            'https://images.unsplash.com/photo-1564209906116-fb6887675069?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-            'https://images.unsplash.com/photo-1786021114316-58bd9b0edfcd?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            'https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85',
+            'https://images.unsplash.com/photo-1673505705673-9e2c09d388b8?w=800&auto=format&fit=crop&q=85'
         ],
         colors: [
             { name: 'Be Kem', hex: '#E9DEC4' },
@@ -1018,8 +1013,7 @@ export const Products: ProductInterface[] = [
         originalPrice: 2290000,
         discountPercent: 22,
         images: [
-            'https://images.unsplash.com/photo-1564209906116-fb6887675069?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-            'https://plus.unsplash.com/premium_photo-1679423808722-5eb50d6b7de7?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            'https://95stores.pk/cdn/shop/files/8_350dc049-9387-4beb-a4bf-18bfa5cb27d2.png?v=1748430727&width=1200'
         ],
         colors: [
             { name: 'Đen Than', hex: '#1E2228' },
@@ -1053,8 +1047,7 @@ export const Products: ProductInterface[] = [
         originalPrice: 1890000,
         discountPercent: 23,
         images: [
-            'https://plus.unsplash.com/premium_photo-1679423808722-5eb50d6b7de7?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-            'https://images.unsplash.com/photo-1564209906116-fb6887675069?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            'https://95stores.pk/cdn/shop/files/8_350dc049-9387-4beb-a4bf-18bfa5cb27d2.png?v=1748430727&width=1200'
         ],
         colors: [
             { name: 'Xám Ghi', hex: '#8A949E' },
@@ -1088,8 +1081,7 @@ export const Products: ProductInterface[] = [
         originalPrice: 1190000,
         discountPercent: 25,
         images: [
-            'https://images.unsplash.com/photo-1673505705700-e0afd7273fbd?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-            'https://images.unsplash.com/photo-1564209906116-fb6887675069?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            'https://95stores.pk/cdn/shop/files/8_350dc049-9387-4beb-a4bf-18bfa5cb27d2.png?v=1748430727&width=1200'
         ],
         colors: [
             { name: 'Đen', hex: '#1B1B1B' },
@@ -1123,8 +1115,7 @@ export const Products: ProductInterface[] = [
         originalPrice: 1650000,
         discountPercent: 24,
         images: [
-            'https://images.unsplash.com/photo-1564209906116-fb6887675069?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-            'https://images.unsplash.com/photo-1673505705700-e0afd7273fbd?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            'https://95stores.pk/cdn/shop/files/8_350dc049-9387-4beb-a4bf-18bfa5cb27d2.png?v=1748430727&width=1200'
         ],
         colors: [
             { name: 'Be Sáng', hex: '#E6DBC2' },
@@ -1158,8 +1149,7 @@ export const Products: ProductInterface[] = [
         originalPrice: 2950000,
         discountPercent: 19,
         images: [
-            'https://plus.unsplash.com/premium_photo-1679423808722-5eb50d6b7de7?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-            'https://images.unsplash.com/photo-1786021114316-58bd9b0edfcd?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            'https://95stores.pk/cdn/shop/files/8_350dc049-9387-4beb-a4bf-18bfa5cb27d2.png?v=1748430727&width=1200'
         ],
         colors: [
             { name: 'Đen Tuyền', hex: '#121518' },
