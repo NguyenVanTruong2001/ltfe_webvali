@@ -4,14 +4,14 @@ import {UsersData} from "../../dataset/Users.tsx";
 import {OrdersData, type OrderStatus} from "../../dataset/Orders.tsx";
 import {Products} from "../../dataset/Products.tsx";
 import {formatPrice} from "../../lib/productList/format.ts";
-import {DashboardCharts, type FlatReview} from "./DashboardCharts.tsx";
+import {DashboardCharts, type ReviewInterface} from "./DashboardCharts.tsx";
 
 export default function AdminPage() {
     const [users, ] = useState(UsersData);
     const [orders, setOrders] = useState(OrdersData);
     const [products, ] = useState(Products);
-    const [reviews, ] = useState<FlatReview[]>(() => {
-        const list: FlatReview[] = [];
+    const [reviews, ] = useState<ReviewInterface[]>(() => {
+        const list: ReviewInterface[] = [];
         Products.forEach((p) => {
             p.reviews?.forEach((r, idx) => {
                 list.push({

@@ -10,7 +10,7 @@ const ORDER_STATUS_MAP: Record<OrderStatus, { label: string; className: string; 
     cancelled: { label: 'Đã hủy', className: 'statusBadge isCancelled', color: '#d13438' },
 };
 
-export interface FlatReview {
+export interface ReviewInterface {
     id: string;
     productId: number;
     productName: string;
@@ -19,13 +19,12 @@ export interface FlatReview {
     rating: number;
     comment: string;
     date: string;
-    adminReply?: string;
 }
 
 interface AdminOverviewTabProps {
     products: ProductInterface[];
     orders: OrderInterface[];
-    reviews: FlatReview[];
+    reviews: ReviewInterface[];
     onUpdateOrderStatus: (orderId: string, status: OrderStatus) => void;
 }
 

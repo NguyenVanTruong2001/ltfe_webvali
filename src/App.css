@@ -7110,6 +7110,7 @@ svg {
 }
 
 .adminSearchInput {
+  width: 500px;
   min-width: 260px;
   height: 44px;
   padding: 0 14px;

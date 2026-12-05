@@ -126,10 +126,11 @@ export default function OrderManagement() {
                                         <td>
                                             <button
                                                 type="button"
-                                                className="btn btnDark btnSm"
+                                                className="btn btnPrimary btnSm"
+                                                style={{background: "lightblue"}}
                                                 onClick={() => setSelectedOrder(order)}
                                             >
-                                                Xem
+                                                Chi tiết
                                             </button>
                                         </td>
                                     </tr>
