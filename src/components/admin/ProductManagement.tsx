@@ -2,13 +2,13 @@ import AdminPageHeader from "./AdminPage-Header.tsx";
 import {type ProductInterface, Products} from "../../dataset/Products.tsx";
 import React, {useState} from "react";
 import {formatPrice} from "../../lib/productList/format.ts";
-import {Link} from "react-router"
 
 const ALL_SIZES: Array<'S' | 'M' | 'L'> = ['S', 'M', 'L'];
 
 export default function ProductManagement() {
     const [searchTerm, setSearchTerm] = useState("");
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const [selectedProduct, setSelectedProduct] = useState<ProductInterface>(null);
     const [editingProduct, setEditingProduct] = useState<Partial<ProductInterface> | null>(null);
 
     const filteredProducts = Products.filter(
@@ -69,7 +69,7 @@ export default function ProductManagement() {
                         <div className="panelHead">
                             <h2 className="panelTitle">Danh sách Sản phẩm ({filteredProducts.length})</h2>
                             <button type="button" className="btn btnPrimary" onClick={openAddModal}>
-                                + Thêm sản phẩm mới
+                                Thêm sản phẩm mới
                             </button>
                         </div>
 
@@ -132,13 +132,14 @@ export default function ProductManagement() {
                                         </td>
                                         <td>
                                             <div className="adminActionGroup">
-                                                <Link to={"/products/" + product.id + "/" + product.sku}
-                                                      type="button"
-                                                      className="btn btnPrimary btnSm"
-                                                      style={{background: "lightblue"}}
+                                                <button
+                                                    onClick={() => setSelectedProduct(product)}
+                                                    type="button"
+                                                    className="btn btnPrimary btnSm"
+                                                    style={{background: "lightblue"}}
                                                 >
                                                     Chi tiết
-                                                </Link>
+                                                </button>
                                                 <button
                                                     type="button"
                                                     className="btn btnGhost btnSm"
@@ -167,7 +168,6 @@ export default function ProductManagement() {
                             </table>
                         </div>
 
-                        {/* Modal Thêm / Sửa Sản phẩm */}
                         {isModalOpen && editingProduct && (
                             <div className="adminModalBackdrop">
                                 <div className="adminModal adminModalLg">
@@ -192,7 +192,6 @@ export default function ProductManagement() {
                                     </div>
 
                                     <form onSubmit={handleSubmit} className="productFormSections">
-                                        {/* 1. Thông tin cơ bản & Nhãn */}
                                         <div className="formBlock">
                                             <h4 className="formBlockTitle">1. Thông tin cơ bản</h4>
                                             <div className="fieldGrid">
@@ -271,7 +270,7 @@ export default function ProductManagement() {
                                                             setEditingProduct({ ...editingProduct, inStock: e.target.checked })
                                                         }
                                                     />
-                                                    <span>Còn hàng (In Stock)</span>
+                                                    <span>Còn hàng</span>
                                                 </label>
 
                                                 <label className="checkLine" style={{ marginTop: 0 }}>
@@ -304,7 +303,6 @@ export default function ProductManagement() {
                                             </div>
                                         </div>
 
-                                        {/* 2. Giá bán & Khuyến mãi */}
                                         <div className="formBlock">
                                             <h4 className="formBlockTitle">2. Giá bán & Khuyến mãi</h4>
                                             <div className="fieldGrid">
@@ -347,7 +345,6 @@ export default function ProductManagement() {
                                             </div>
                                         </div>
 
-                                        {/* 3. Kích thước & Màu sắc */}
                                         <div className="formBlock">
                                             <h4 className="formBlockTitle">3. Kích thước & Màu sắc</h4>
 
@@ -370,7 +367,7 @@ export default function ProductManagement() {
                                             </div>
 
                                             <div className="formField">
-                                                <label>Bảng màu sản phẩm (Colors)</label>
+                                                <label>Bảng màu sản phẩm</label>
                                                 <div className="variantList">
                                                     {(editingProduct.colors || []).map((col, idx) => (
                                                         <div key={idx} className="variantRow">
@@ -423,7 +420,6 @@ export default function ProductManagement() {
                                             </div>
                                         </div>
 
-                                        {/* 4. Hình ảnh sản phẩm */}
                                         <div className="formBlock">
                                             <h4 className="formBlockTitle">
                                                 4. Hình ảnh sản phẩm ({(editingProduct.images || []).length} ảnh)
@@ -479,7 +475,6 @@ export default function ProductManagement() {
                                             </div>
                                         </div>
 
-                                        {/* 5. Thông số kỹ thuật & Mô tả */}
                                         <div className="formBlock">
                                             <h4 className="formBlockTitle">5. Thông số kỹ thuật & Mô tả chi tiết</h4>
                                             <div className="fieldGrid">
@@ -550,7 +545,6 @@ export default function ProductManagement() {
                                             </div>
                                         </div>
 
-                                        {/* Footer hành động */}
                                         <div className="formActions">
                                             <button
                                                 type="button"
@@ -564,6 +558,90 @@ export default function ProductManagement() {
                                             </button>
                                         </div>
                                     </form>
+                                </div>
+                            </div>
+                        )}
+
+                        {selectedProduct && (
+                            <div className="adminModalBackdrop">
+                                <div className="adminModal adminModalLg">
+                                    <div className="adminModalHead">
+                                        <div>
+                                            <h3 className="panelTitle">Thông tin sản phẩm</h3>
+                                            <span style={{ fontSize: 13, color: 'var(--inkSoft)' }}>
+                                                {selectedProduct.id + " - " + selectedProduct.name}
+                                            </span>
+                                        </div>
+                                        <button
+                                            type="button"
+                                            className="textAction"
+                                            onClick={() => setSelectedProduct(null)}
+                                        >
+                                            Đóng ✕
+                                        </button>
+                                    </div>
+                                    <div className="productFormSections">
+                                        <div className="formBlock">
+                                            <h4 className="formBlockTitle">1. Thông tin cơ bản</h4>
+                                            <div className="fieldGrid">
+                                                <div className="formField span2">
+                                                    <p>Tên sản phẩm: {selectedProduct.name}</p>
+                                                    <p>Slug (Đường dẫn URL): {selectedProduct.slug}</p>
+                                                    <p>Mã SKU: {selectedProduct.sku}</p>
+                                                    <p>Thương hiệu: {selectedProduct.brand}</p>
+                                                    <p>Loại sản phẩm: {selectedProduct.category}</p>
+                                                    <div className="toggleRow">
+                                                        <p>Hàng mới: {selectedProduct.isNewArrival ? "true" : "false"}</p>
+                                                        <p>Bán chạy: {selectedProduct.isBestSeller ? "true" : "false"}</p>
+                                                        <p>Còn hàng: {selectedProduct.inStock ? "true" : "false"}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="formBlock">
+                                            <h4 className="formBlockTitle">2. Giá bán & Khuyến mãi</h4>
+                                            <div className="fieldGrid">
+                                                <div className="formField span2">
+                                                    <p>Giá gốc / giá niêm yết: {formatPrice(selectedProduct.originalPrice)}</p>
+                                                    <p>Giá bán: {formatPrice(selectedProduct.price)}</p>
+                                                    <p>Giảm giá: -{selectedProduct.discountPercent}%</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="formBlock">
+                                            <h4 className="formBlockTitle">3. Kích thước & Màu sắc</h4>
+                                            <div className="fieldGrid">
+                                                <div className="formField span2">
+                                                    <p>Kích thước: {selectedProduct.sizes.toString()}</p>
+                                                    <p>Màu sắc: {selectedProduct.colors.map(value => value.name + " - " + value.hex + ", ")}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="formBlock">
+                                            <h4 className="formBlockTitle">4. Hình ảnh sản phẩm</h4>
+                                            <div className="fieldGrid">
+                                                <div className="formField span2">
+                                                    {selectedProduct.images.map(value =>
+                                                        (<img key={value} src={value} alt={value}
+                                                              style={{width: "20%"}} />))}
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="formBlock">
+                                            <h4 className="formBlockTitle">5. Thông số kỹ thuật & Mô tả chi tiết</h4>
+                                            <div className="fieldGrid">
+                                                <div className="formField span2">
+                                                    <p>Chất liệu: {selectedProduct.specs.material}</p>
+                                                    <p>Trọng lượng: {selectedProduct.specs.weight}</p>
+                                                    <p>Kích thước: {selectedProduct.specs.dimensions}</p>
+                                                    <p>Dung tích: {selectedProduct.specs.capacity}</p>
+                                                    <p>Bánh xe: {selectedProduct.specs.wheels}</p>
+                                                    <p>Hệ thống khóa: {selectedProduct.specs.lock}</p>
+                                                    <p>Bảo hành: {selectedProduct.specs.warranty}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         )}

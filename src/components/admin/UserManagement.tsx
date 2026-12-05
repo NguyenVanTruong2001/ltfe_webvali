@@ -5,9 +5,10 @@ import {getSession} from "../account/session.ts";
 
 export default function UserManagement() {
     const currentUserId = getSession().user.id;
+    const [selectedUser, setSelectedUser] = useState<UsersInterface>(null);
     const [searchTerm, setSearchTerm] = useState("");
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [form, setForm] = useState<Omit<UsersInterface, 'id'>>({
+    const [form, setForm] = useState({
         fullname: "",
         email: "",
         telephone: "",
@@ -65,7 +66,7 @@ export default function UserManagement() {
                         <div className="panelHead">
                             <h2 className="panelTitle">Danh sách Tài khoản ({filteredUsers.length})</h2>
                             <button type="button" className="btn btnPrimary" onClick={openAddModal}>
-                                + Thêm User mới
+                                Thêm User mới
                             </button>
                         </div>
 
@@ -113,6 +114,7 @@ export default function UserManagement() {
                                                     className="btn btnPrimary btnSm"
                                                     style={{background: "lightblue"}}
                                                     disabled={user.id === currentUserId}
+                                                    onClick={() => setSelectedUser(user)}
                                                 >
                                                     Chi tiết
                                                 </button>
@@ -139,7 +141,6 @@ export default function UserManagement() {
                             </table>
                         </div>
 
-                        {/* Modal Thêm User */}
                         {isModalOpen && editingUser && (
                             <div className="adminModalBackdrop">
                                 <div className="adminModal">
@@ -214,6 +215,41 @@ export default function UserManagement() {
                                             </button>
                                         </div>
                                     </form>
+                                </div>
+                            </div>
+                        )}
+
+                        {selectedUser && (
+                            <div className="adminModalBackdrop">
+                                <div className="adminModal adminModalLg">
+                                    <div className="adminModalHead">
+                                        <div>
+                                            <h3 className="panelTitle">Thông tin sản phẩm</h3>
+                                            <span style={{ fontSize: 13, color: 'var(--inkSoft)' }}>
+                                                {selectedUser.id + " - " + selectedUser.fullname}
+                                            </span>
+                                        </div>
+                                        <button
+                                            type="button"
+                                            className="textAction"
+                                            onClick={() => setSelectedUser(null)}
+                                        >
+                                            Đóng ✕
+                                        </button>
+                                    </div>
+                                    <div className="productFormSections">
+                                        <div className="formBlock">
+                                            <div className="fieldGrid">
+                                                <div className="formField span2">
+                                                    <p>Tên người dùng: {selectedUser.fullname}</p>
+                                                    <p>Email: {selectedUser.email}</p>
+                                                    <p>Số điện thoại: {selectedUser.telephone}</p>
+                                                    <p>Mật khẩu: {selectedUser.password}</p>
+                                                    <p>Vai trò: {selectedUser.role}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         )}
