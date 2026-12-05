@@ -1,6 +1,7 @@
 import {Link} from "react-router";
 import {formatPrice} from "../../lib/productList/format.ts";
 import {isUnavailable, lineTotal, variantLabel} from "../../lib/cart/pricing.ts";
+import {imageOfColor} from "../../lib/productList/image.ts";
 import type {CartEntry} from "../../lib/cart/pricing.ts";
 import {useAppDispatch, useAppSelector} from "../../store/hooks.ts";
 import {removeFromCart, setLineQuantity} from "../../store/cartSlice.ts";
@@ -56,7 +57,7 @@ export default function CartItem({entry, onNotice}: CartItemProps) {
     return (
         <li className={unavailable ? "cartItem isUnavailable" : "cartItem"}>
             <Link to={detailPath} className="cartThumb" aria-label={`Xem ${product.name}`}>
-                <img className="cartPhoto" src={product.images[0]} alt={product.name} />
+                <img className="cartPhoto" src={imageOfColor(product, line.color)} alt={product.name} />
             </Link>
             <div className="cartInfo">
                 <h3 className="cartName">

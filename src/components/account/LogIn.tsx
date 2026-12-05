@@ -27,8 +27,8 @@ export const LogIn: React.FC<LogInProps> = ({onNav, onAuthSuccess}) => {
     const [showPassword, setShowPassword] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
 
-    const logInIdRef = useRef(null);
-    const passwordRef = useRef(null);
+    const logInIdRef = useRef<HTMLInputElement>(null);
+    const passwordRef = useRef<HTMLInputElement>(null);
 
     const validateLogInId = (string: string): boolean => {
         const trim = string.trim();

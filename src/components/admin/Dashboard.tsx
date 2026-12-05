@@ -32,7 +32,7 @@ export default function AdminPage() {
     const stats = useMemo(() => {
         const revenue = orders
             .filter((o) => o.status === 'delivered')
-            .reduce((sum, o) => sum + o.total, 0);
+            .reduce((sum, o) => sum + (o.total ?? 0), 0);
         const pendingOrders = orders.filter((o) => o.status === 'pending').length;
         return {
             revenue,

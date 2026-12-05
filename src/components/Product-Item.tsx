@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { Link } from "react-router";
 import type { ProductInterface } from "../dataset/Products.tsx";
 import { formatPrice } from "../lib/productList/format.ts";
+import { imageOfColor } from "../lib/productList/image.ts";
 import { getSession } from "./account/session.ts";
 import { useAppDispatch, useAppSelector } from "../store/hooks.ts";
 import { selectCompareIds, toggleCompare } from "../store/compareSlice.ts";
@@ -42,7 +43,7 @@ function ProductItem({ product, wished = false, onToggleWish }: ProductItemProps
                         </button>
                     ) : null}
                     <Link to={detailPath} aria-label={`Xem ${product.name}`}>
-                        <img className="cardImage" src={product.images[0]} alt={product.name} />
+                        <img className="cardImage" src={imageOfColor(product, activeColor)} alt={product.name} />
                     </Link>
                     <span className="quickHint">Xem nhanh</span>
                 </div>

@@ -20,8 +20,8 @@ export default function OrderManagement() {
         const matchStatus = statusFilter === 'all' || o.status === statusFilter;
         const matchQuery =
             o.code.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            o.customer.fullName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            o.customer.phone.includes(searchTerm);
+            (o.customer?.fullName ?? "").toLowerCase().includes(searchTerm.toLowerCase()) ||
+            (o.customer?.phone ?? "").includes(searchTerm);
         return matchStatus && matchQuery;
     });
 
@@ -97,14 +97,14 @@ export default function OrderManagement() {
                                             </strong>
                                         </td>
                                         <td>
-                                            <strong>{order.customer.fullName}</strong>
+                                            <strong>{order.customer?.fullName ?? "Khách hàng Valigo"}</strong>
                                             <div style={{ fontSize: 13, color: 'var(--inkSoft)' }}>
-                                                {order.customer.phone}
+                                                {order.customer?.phone}
                                             </div>
                                         </td>
                                         <td>{formatOrderDate(order.placedAt)}</td>
                                         <td>
-                                            <strong>{formatPrice(order.total)}</strong>
+                                            <strong>{formatPrice(order.total ?? 0)}</strong>
                                         </td>
                                         <td>
                                             <span className={ORDER_STATUS_MAP[order.status].className}>
@@ -158,22 +158,22 @@ export default function OrderManagement() {
 
                                     <div style={{ display: 'grid', gap: 10, marginBottom: 20, fontSize: 14 }}>
                                         <div>
-                                            Người nhận: {selectedOrder.customer.fullName}
+                                            Người nhận: {selectedOrder.customer?.fullName}
                                         </div>
                                         <div>
-                                            Email: {selectedOrder.customer.email}
+                                            Email: {selectedOrder.customer?.email}
                                         </div>
                                         <div>
-                                            Địa chỉ giao: {selectedOrder.customer.address}, {selectedOrder.customer.ward}, {selectedOrder.customer.district}, {selectedOrder.customer.province}
+                                            Địa chỉ giao: {selectedOrder.customer?.address}, {selectedOrder.customer?.ward}, {selectedOrder.customer?.district}, {selectedOrder.customer?.province}
                                         </div>
                                         <div>
-                                            Số điện thoại: {selectedOrder.customer.phone}
+                                            Số điện thoại: {selectedOrder.customer?.phone}
                                         </div>
                                         <div>
                                             Ngày nhận hàng: {formatOrderDate(selectedOrder.deliveredAt)}
                                         </div>
                                         <div>
-                                            Ghi chú: {selectedOrder.customer.note}
+                                            Ghi chú: {selectedOrder.customer?.note}
                                         </div>
                                     </div>
 
@@ -216,7 +216,7 @@ export default function OrderManagement() {
                                         }}
                                     >
                                         <span>Tổng cộng:</span>
-                                        <span>{formatPrice(selectedOrder.subtotal)}</span>
+                                        <span>{formatPrice(selectedOrder.subtotal ?? 0)}</span>
                                     </div>
                                     <div
                                         style={{
@@ -227,7 +227,7 @@ export default function OrderManagement() {
                                         }}
                                     >
                                         <span>Phí vận chuyển:</span>
-                                        <span>{formatPrice(selectedOrder.shippingFee)}</span>
+                                        <span>{formatPrice(selectedOrder.shippingFee ?? 0)}</span>
                                     </div>
                                     <div
                                         style={{
@@ -238,7 +238,7 @@ export default function OrderManagement() {
                                         }}
                                     >
                                         <span>Voucher:</span>
-                                        <span>{selectedOrder.voucherCode} (-{formatPrice(selectedOrder.discount)})</span>
+                                        <span>{selectedOrder.voucherCode} (-{formatPrice(selectedOrder.discount ?? 0)})</span>
                                     </div>
                                     <div
                                         style={{
@@ -251,7 +251,7 @@ export default function OrderManagement() {
                                         }}
                                     >
                                         <span>Thành tiền:</span>
-                                        <span style={{fontSize: 18}}>{formatPrice(selectedOrder.total)}</span>
+                                        <span style={{fontSize: 18}}>{formatPrice(selectedOrder.total ?? 0)}</span>
                                     </div>
                                 </div>
                             </div>

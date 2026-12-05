@@ -3,6 +3,7 @@ import {useState} from "react";
 import type {CSSProperties} from "react"
 import {Link} from "react-router";
 import {formatPrice} from "../../lib/productList/format.ts";
+import {imageOfColor} from "../../lib/productList/image.ts";
 
 interface ProductItemProps {
     product: ProductInterface
@@ -32,7 +33,7 @@ export default function FlashSaleItem({product, wished = false, onToggleWish}: P
                     </svg>
                 </button>
                 <Link to={detailPath} aria-label={`Xem ${product.name}`}>
-                    <img className="cardImage" src={product.images[0]} alt={product.name} />
+                    <img className="cardImage" src={imageOfColor(product, activeColor)} alt={product.name} />
                 </Link>
                 <span className="quickHint">Xem nhanh</span>
             </div>

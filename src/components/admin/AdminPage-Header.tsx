@@ -91,7 +91,7 @@ export default function AdminPageHeader() {
                             <use href="#iUser" />
                         </svg>
                         <span className="actionLabel">
-                            {session.user.fullname}
+                            {session?.user.fullname}
                         </span>
                     </Link>
                     <button

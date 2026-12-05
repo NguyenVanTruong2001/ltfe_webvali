@@ -4,7 +4,7 @@ import React, {useState} from "react";
 import {getSession} from "../account/session.ts";
 
 export default function UserManagement() {
-    const currentUserId = getSession().user.id;
+    const currentUserId = getSession()?.user.id;
     const [selectedUser, setSelectedUser] = useState<UsersInterface>(null);
     const [searchTerm, setSearchTerm] = useState("");
     const [isModalOpen, setIsModalOpen] = useState(false);

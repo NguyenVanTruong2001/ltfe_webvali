@@ -30,8 +30,8 @@ const REDIRECT_MAP: Record<Role, string> = {
     User: "/"
 };
 
-export function getRedirectPathByRole(role: Role) {
-    return REDIRECT_MAP[role] ?? "/";
+export function getRedirectPathByRole(role?: Role) {
+    return role ? REDIRECT_MAP[role] ?? "/" : "/";
 }
 
 export function getAllUsers(): UsersInterface[] {
