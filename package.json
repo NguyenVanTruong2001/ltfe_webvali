@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "api": "json-server --watch server/db.json --port 1080",
+    "start": "concurrently \"npm run api\" \"npm run dev\"",
     "lint": "oxlint",
     "preview": "vite preview"
   },
@@ -23,6 +24,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
+    "concurrently": "^10.1.0",
     "json-server": "^1.0.0-beta.15",
     "oxlint": "^1.89.0",
     "typescript": "~7.0.2",
