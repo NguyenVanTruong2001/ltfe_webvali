@@ -1,7 +1,8 @@
 import AdminPageHeader from "./AdminPage-Header.tsx";
-import {UsersData, type UsersInterface} from "../../dataset/Users.tsx";
+import {type UsersInterface} from "../../dataset/Users.tsx";
 import React, {useState} from "react";
 import {getSession} from "../account/session.ts";
+import {getAllUsers} from "../account/authentication.ts";
 
 export default function UserManagement() {
     const currentUserId = getSession()?.user.id;
@@ -17,7 +18,7 @@ export default function UserManagement() {
     });
     const [editingUser, setEditingUser] = useState<Partial<UsersInterface> | null>(null);
 
-    const filteredUsers = UsersData.filter(
+    const filteredUsers = getAllUsers().filter(
         (u) =>
             u.fullname.toLowerCase().includes(searchTerm.toLowerCase()) ||
             u.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -88,14 +89,14 @@ export default function UserManagement() {
                                     <th>Họ và tên</th>
                                     <th>Email</th>
                                     <th>Số điện thoại</th>
-                                    <th>Vai trò (Role)</th>
+                                    <th>Vai trò</th>
                                     <th>Thao tác</th>
                                 </tr>
                                 </thead>
                                 <tbody>
                                 {filteredUsers.map((user) => (
                                     <tr key={user.id}>
-                                        <td>#{user.id}</td>
+                                        <td>{user.id}</td>
                                         <td>
                                             <strong>{user.fullname}</strong>
                                             {user.id === currentUserId && (
@@ -113,7 +114,6 @@ export default function UserManagement() {
                                                     type="button"
                                                     className="btn btnPrimary btnSm"
                                                     style={{background: "lightblue"}}
-                                                    disabled={user.id === currentUserId}
                                                     onClick={() => setSelectedUser(user)}
                                                 >
                                                     Chi tiết
@@ -150,8 +150,8 @@ export default function UserManagement() {
                                                 ? `Chỉnh sửa người dùng #${editingUser.id}`
                                                 : 'Thêm người dùng mới'}
                                         </h3>
-                                        <button type="button" className="textAction" onClick={() => setIsModalOpen(false)}>
-                                            Đóng ✕
+                                        <button type="button" className="btn btnDanger" onClick={() => setIsModalOpen(false)}>
+                                            Đóng
                                         </button>
                                     </div>
 
@@ -224,17 +224,17 @@ export default function UserManagement() {
                                 <div className="adminModal adminModalLg">
                                     <div className="adminModalHead">
                                         <div>
-                                            <h3 className="panelTitle">Thông tin sản phẩm</h3>
+                                            <h3 className="panelTitle">Thông tin người dùng</h3>
                                             <span style={{ fontSize: 13, color: 'var(--inkSoft)' }}>
                                                 {selectedUser.id + " - " + selectedUser.fullname}
                                             </span>
                                         </div>
                                         <button
                                             type="button"
-                                            className="textAction"
+                                            className="btn btnDanger"
                                             onClick={() => setSelectedUser(null)}
                                         >
-                                            Đóng ✕
+                                            Đóng
                                         </button>
                                     </div>
                                     <div className="productFormSections">

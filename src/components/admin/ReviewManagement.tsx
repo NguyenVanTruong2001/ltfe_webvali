@@ -6,7 +6,7 @@ import {Products} from "../../dataset/Products.tsx";
 export default function ReviewManagement() {
     const [searchTerm, setSearchTerm] = useState("");
     const [starFilter, setStarFilter] = useState(0);
-    const [reviews, ] = useState<ReviewInterface[]>(() => {
+    const [reviews, ] = useState(() => {
         const list: ReviewInterface[] = [];
         Products.forEach((p) => {
             p.reviews?.forEach((r, idx) => {
@@ -88,7 +88,7 @@ export default function ReviewManagement() {
                                                 <strong>{rev.userName}</strong>
                                                 <span style={{ color: '#f5a400', fontWeight: 700 }}>
                                                     {'★'.repeat(rev.rating)}
-                                                    {'☆'.repeat(5 - rev.rating)}
+                                                    {''.repeat(5 - rev.rating)}
                                                 </span>
                                                 <span className="reviewTag">{rev.productName}</span>
                                                 <span className="reviewDate">{rev.date}</span>

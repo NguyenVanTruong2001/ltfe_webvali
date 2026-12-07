@@ -3,7 +3,7 @@ import {type ProductInterface, Products} from "../../dataset/Products.tsx";
 import React, {useState} from "react";
 import {formatPrice} from "../../lib/productList/format.ts";
 
-const ALL_SIZES: Array<'S' | 'M' | 'L'> = ['S', 'M', 'L'];
+const ALL_SIZES = ['S', 'M', 'L'];
 
 export default function ProductManagement() {
     const [searchTerm, setSearchTerm] = useState("");
@@ -184,10 +184,10 @@ export default function ProductManagement() {
                                         </div>
                                         <button
                                             type="button"
-                                            className="textAction"
+                                            className="btn btnDanger"
                                             onClick={() => setIsModalOpen(false)}
                                         >
-                                            Đóng ✕
+                                            Đóng
                                         </button>
                                     </div>
 
@@ -196,7 +196,7 @@ export default function ProductManagement() {
                                             <h4 className="formBlockTitle">1. Thông tin cơ bản</h4>
                                             <div className="fieldGrid">
                                                 <div className="formField span2">
-                                                    <label>Tên sản phẩm *</label>
+                                                    <label>Tên sản phẩm <sup>*</sup></label>
                                                     <input
                                                         type="text"
                                                         required
@@ -206,7 +206,7 @@ export default function ProductManagement() {
                                                 </div>
 
                                                 <div className="formField">
-                                                    <label>Slug (Đường dẫn URL)</label>
+                                                    <label>Slug (Đường dẫn URL) <sup>*</sup></label>
                                                     <input
                                                         type="text"
                                                         placeholder="vali-khung-nhom-horizon-titan"
@@ -218,7 +218,7 @@ export default function ProductManagement() {
                                                 </div>
 
                                                 <div className="formField">
-                                                    <label>Mã SKU *</label>
+                                                    <label>Mã SKU <sup>*</sup></label>
                                                     <input
                                                         type="text"
                                                         required
@@ -231,7 +231,7 @@ export default function ProductManagement() {
                                                 </div>
 
                                                 <div className="formField">
-                                                    <label>Thương hiệu</label>
+                                                    <label>Thương hiệu <sup>*</sup></label>
                                                     <select
                                                         value={editingProduct.brand || 'Pisani'}
                                                         onChange={(e) =>
@@ -246,7 +246,7 @@ export default function ProductManagement() {
                                                 </div>
 
                                                 <div className="formField">
-                                                    <label>Danh mục</label>
+                                                    <label>Danh mục <sup>*</sup></label>
                                                     <select
                                                         value={editingProduct.category || 'suitchase-hard'}
                                                         onChange={(e) =>
@@ -307,11 +307,11 @@ export default function ProductManagement() {
                                             <h4 className="formBlockTitle">2. Giá bán & Khuyến mãi</h4>
                                             <div className="fieldGrid">
                                                 <div className="formField">
-                                                    <label>Giá bán (VNĐ) *</label>
+                                                    <label>Giá bán (VNĐ) <sup>*</sup></label>
                                                     <input
                                                         type="number"
                                                         required
-                                                        min={0}
+                                                        min={1000000}
                                                         step={1000}
                                                         value={editingProduct.price ?? 0}
                                                         onChange={(e) =>
@@ -324,10 +324,10 @@ export default function ProductManagement() {
                                                 </div>
 
                                                 <div className="formField">
-                                                    <label>Giá gốc / Giá niêm yết (VNĐ)</label>
+                                                    <label>Giá gốc / Giá niêm yết (VNĐ) <sup>*</sup></label>
                                                     <input
                                                         type="number"
-                                                        min={0}
+                                                        min={1000000}
                                                         step={1000}
                                                         value={editingProduct.originalPrice ?? 0}
                                                         onChange={(e) =>
@@ -349,7 +349,7 @@ export default function ProductManagement() {
                                             <h4 className="formBlockTitle">3. Kích thước & Màu sắc</h4>
 
                                             <div className="formField" style={{ marginBottom: 16 }}>
-                                                <label>Kích thước hỗ trợ (Sizes)</label>
+                                                <label>Kích thước sản phẩm (Sizes) <sup>*</sup></label>
                                                 <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 4 }}>
                                                     {ALL_SIZES.map((sz) => {
                                                         const active = (editingProduct.sizes || []).includes(sz);
@@ -367,7 +367,7 @@ export default function ProductManagement() {
                                             </div>
 
                                             <div className="formField">
-                                                <label>Bảng màu sản phẩm</label>
+                                                <label>Màu sản phẩm <sup>*</sup></label>
                                                 <div className="variantList">
                                                     {(editingProduct.colors || []).map((col, idx) => (
                                                         <div key={idx} className="variantRow">
@@ -414,7 +414,7 @@ export default function ProductManagement() {
                                                         className="btn btnGhost btnSm"
                                                         style={{ height: 40 }}
                                                     >
-                                                        + Thêm màu
+                                                        Thêm màu
                                                     </button>
                                                 </div>
                                             </div>
@@ -470,7 +470,7 @@ export default function ProductManagement() {
                                                     className="btn btnGhost btnSm"
                                                     style={{ height: 40 }}
                                                 >
-                                                    + Thêm ảnh
+                                                    Thêm ảnh
                                                 </button>
                                             </div>
                                         </div>
@@ -479,12 +479,12 @@ export default function ProductManagement() {
                                             <h4 className="formBlockTitle">5. Thông số kỹ thuật & Mô tả chi tiết</h4>
                                             <div className="fieldGrid">
                                                 <div className="formField span2">
-                                                    <label>Chất liệu (material)</label>
+                                                    <label>Chất liệu (material) <sup>*</sup></label>
                                                     <textarea value={editingProduct.specs?.material || ''}/>
                                                 </div>
 
                                                 <div className="formField">
-                                                    <label>Trọng lượng (weight)</label>
+                                                    <label>Trọng lượng (weight) <sup>*</sup></label>
                                                     <textarea
                                                         placeholder="VD: 3.8 kg (Size S)"
                                                         value={editingProduct.specs?.weight || ''}
@@ -492,7 +492,7 @@ export default function ProductManagement() {
                                                 </div>
 
                                                 <div className="formField">
-                                                    <label>Kích thước đo (dimensions)</label>
+                                                    <label>Kích thước đo (dimensions) <sup>*</sup></label>
                                                     <textarea
                                                         placeholder="VD: 55 x 36 x 23 cm"
                                                         value={editingProduct.specs?.dimensions || ''}
@@ -500,7 +500,7 @@ export default function ProductManagement() {
                                                 </div>
 
                                                 <div className="formField">
-                                                    <label>Dung tích (capacity)</label>
+                                                    <label>Dung tích (capacity) <sup>*</sup></label>
                                                     <textarea
                                                         placeholder="VD: 42 Lít"
                                                         value={editingProduct.specs?.capacity || ''}
@@ -508,7 +508,7 @@ export default function ProductManagement() {
                                                 </div>
 
                                                 <div className="formField">
-                                                    <label>Bánh xe (wheels)</label>
+                                                    <label>Bánh xe (wheels) <sup>*</sup></label>
                                                     <textarea
                                                         placeholder="VD: 8 Bánh xe xoay 360 độ"
                                                         value={editingProduct.specs?.wheels || ''}
@@ -516,7 +516,7 @@ export default function ProductManagement() {
                                                 </div>
 
                                                 <div className="formField">
-                                                    <label>Hệ thống khóa (lock)</label>
+                                                    <label>Hệ thống khóa (lock) <sup>*</sup></label>
                                                     <textarea
                                                         placeholder="VD: Khóa mã số TSA"
                                                         value={editingProduct.specs?.lock || ''}
@@ -524,7 +524,7 @@ export default function ProductManagement() {
                                                 </div>
 
                                                 <div className="formField">
-                                                    <label>Bảo hành (warranty)</label>
+                                                    <label>Bảo hành (warranty) <sup>*</sup></label>
                                                     <textarea
                                                         placeholder="VD: 10 năm chính hãng"
                                                         value={editingProduct.specs?.warranty || ''}
@@ -532,7 +532,7 @@ export default function ProductManagement() {
                                                 </div>
 
                                                 <div className="formField span2">
-                                                    <label>Mô tả sản phẩm (description)</label>
+                                                    <label>Mô tả sản phẩm (description) <sup>*</sup></label>
                                                     <textarea
                                                         rows={4}
                                                         placeholder="Mô tả chi tiết tính năng, chất liệu, công dụng của vali..."
