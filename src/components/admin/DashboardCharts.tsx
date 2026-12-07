@@ -2,8 +2,9 @@ import React, { useMemo, useState } from 'react';
 import type { ProductInterface } from '../../dataset/Products.tsx';
 import {formatPrice} from "../../lib/productList/format.ts";
 import type {OrderInterface, OrderStatus} from "../../dataset/Orders.tsx";
+import {formatOrderDate} from "../../lib/orders/history.ts";
 
-const ORDER_STATUS_MAP: Record<OrderStatus, { label: string; className: string; color: string }> = {
+export const ORDER_STATUS_MAP: Record<OrderStatus, { label: string; className: string; color: string }> = {
     pending: { label: 'Chờ xác nhận', className: 'statusBadge isPending', color: '#5f7185' },
     shipping: { label: 'Đang giao hàng', className: 'statusBadge isShipping', color: '#ffc400' },
     delivered: { label: 'Đã giao', className: 'statusBadge isDelivered', color: '#1e7a5c' },
@@ -29,7 +30,7 @@ interface AdminOverviewTabProps {
 }
 
 export const DashboardCharts: React.FC<AdminOverviewTabProps> =
-    ({products, orders, reviews, onUpdateOrderStatus,}) => {
+    ({products, orders, reviews}) => {
     const [hoveredMonth, setHoveredMonth] = useState<number | null>(null);
 
     const deliveredRevenue = useMemo(
@@ -37,7 +38,6 @@ export const DashboardCharts: React.FC<AdminOverviewTabProps> =
         [orders]
     );
 
-    // 1. Doanh thu 6 tháng
     const monthlyRevenue = useMemo(() => {
         const base = [
             { month: 'T7/26', value: 18500000, orders: 9 },
@@ -55,7 +55,6 @@ export const DashboardCharts: React.FC<AdminOverviewTabProps> =
         return base.map((b) => ({ ...b, pct: Math.round((b.value / max) * 100) }));
     }, [deliveredRevenue, orders]);
 
-    // 2. Cơ cấu danh mục
     const categoryStats = useMemo(() => {
         const map: Record<string, { label: string; color: string; count: number }> = {
             'suitchase-hard': { label: 'Vali khung nhôm', color: '#12263a', count: 0 },
@@ -73,7 +72,6 @@ export const DashboardCharts: React.FC<AdminOverviewTabProps> =
                 { ...item, pct: Math.round((item.count / total) * 100) })), total};
     }, [products]);
 
-    // 3. Phân bổ thương hiệu
     const brandStats = useMemo(() => {
         const counts: Record<string, number> = {};
         products.forEach((p) => {
@@ -88,7 +86,6 @@ export const DashboardCharts: React.FC<AdminOverviewTabProps> =
             .sort((a, b) => b.count - a.count);
     }, [products]);
 
-    // 4. Trạng thái đơn hàng
     const orderBreakdown = useMemo(() => {
         const keys: OrderStatus[] = ['delivered', 'shipping', 'pending', 'cancelled'];
         return keys.map((st) => {
@@ -104,7 +101,6 @@ export const DashboardCharts: React.FC<AdminOverviewTabProps> =
         });
     }, [orders]);
 
-    // 5. Phân bổ đánh giá sao
     const ratingBreakdown = useMemo(() => {
         const total = reviews.length || 1;
         return [5, 4, 3, 2, 1].map((star) => {
@@ -133,7 +129,6 @@ export const DashboardCharts: React.FC<AdminOverviewTabProps> =
 
     return (
         <div style={{ display: 'grid', gap: 24 }}>
-            {/* Hàng 1: Biểu đồ Doanh thu 6 tháng & Trạng thái Đơn hàng */}
             <div className="overviewGrid">
                 <section className="panel">
                     <div className="panelHead">
@@ -277,8 +272,6 @@ export const DashboardCharts: React.FC<AdminOverviewTabProps> =
                 </section>
             </div>
 
-            {/* Hàng 3: Đơn hàng gần đây & Top Vali bán chạy */}
-            <div className="overviewGrid">
                 <section className="panel">
                     <div className="panelHead">
                         <h2 className="panelTitle">Đơn hàng cần xử lý gần đây</h2>
@@ -299,26 +292,16 @@ export const DashboardCharts: React.FC<AdminOverviewTabProps> =
                                 <tr key={o.code}>
                                     <td>
                                         <strong>{o.code}</strong>
-                                        <div style={{ fontSize: 12, color: 'var(--inkSoft)' }}>{o.placedAt}</div>
+                                        <div style={{ fontSize: 12, color: 'var(--inkSoft)' }}>{formatOrderDate(o.placedAt)}</div>
                                     </td>
                                     <td>{o.customer?.fullName ?? "Khách hàng Valigo"}</td>
                                     <td>
                                         <strong>{formatPrice(o.total ?? 0)}</strong>
                                     </td>
                                     <td>
-                                        <select
-                                            className="sortSelect"
-                                            style={{ height: 34, fontSize: 12, padding: '0 8px' }}
-                                            value={o.status}
-                                            onChange={(e) =>
-                                                onUpdateOrderStatus(o.code, e.target.value as OrderStatus)
-                                            }
-                                        >
-                                            <option value="pending">Chờ xác nhận</option>
-                                            <option value="shipping">Đang giao</option>
-                                            <option value="delivered">Đã giao</option>
-                                            <option value="cancelled">Đã hủy</option>
-                                        </select>
+                                        <span className={ORDER_STATUS_MAP[o.status].className}>
+                                            {ORDER_STATUS_MAP[o.status].label}
+                                        </span>
                                     </td>
                                 </tr>
                             ))}
@@ -370,7 +353,7 @@ export const DashboardCharts: React.FC<AdminOverviewTabProps> =
                                         {p.name}
                                     </div>
                                     <div style={{ fontSize: 12, color: 'var(--inkSoft)' }}>
-                                        {p.brand} • ★ {p.rating} ({p.reviewCount} đánh giá)
+                                        {p.brand} • {p.rating} ★ ({p.reviewCount} đánh giá)
                                     </div>
                                 </div>
                                 <strong style={{ fontFamily: 'var(--fontDisplay)', fontSize: 18 }}>
@@ -381,6 +364,5 @@ export const DashboardCharts: React.FC<AdminOverviewTabProps> =
                     </div>
                 </section>
             </div>
-        </div>
     );
 };

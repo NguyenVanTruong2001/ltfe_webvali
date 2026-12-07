@@ -82,7 +82,7 @@ export const Products: ProductInterface[] = [
             {
                 id: 'rev-2',
                 userName: 'Trần Thị Thu Thảo',
-                rating: 5,
+                rating: 4,
                 comment: 'Màu Bạc bên ngoài nhìn sang lắm. Bánh xe kéo êm ru không nghe tiếng động.',
                 date: '2026-03-01'
             }
@@ -156,7 +156,23 @@ export const Products: ProductInterface[] = [
             wheels: '4 Bánh xe đơn chịu lực cao',
             lock: 'Khóa kéo gài TSA',
             warranty: '3 năm'
-        }
+        },
+        reviews: [
+            {
+                id: 'rev-1',
+                userName: 'Nguyễn Văn Minh',
+                rating: 4,
+                comment: 'Vali chắc chắn, đi công tác Châu Âu mang theo rất ổn. Khóa mở mượt mà.',
+                date: '2026-02-15'
+            },
+            {
+                id: 'rev-2',
+                userName: 'Trần Thị Thu Thảo',
+                rating: 3,
+                comment: 'Màu Bạc bên ngoài nhìn sang lắm. Bánh xe kéo êm ru không nghe tiếng động.',
+                date: '2026-03-01'
+            }
+        ]
     },
     {
         id: 4,
@@ -191,7 +207,23 @@ export const Products: ProductInterface[] = [
             wheels: '8 Bánh xe xoay 360 độ chống ồn',
             lock: 'Khóa số âm TSA chuẩn quốc tế',
             warranty: '5 năm'
-        }
+        },
+        reviews: [
+            {
+                id: 'rev-1',
+                userName: 'Nguyễn Văn Minh',
+                rating: 3,
+                comment: 'Vali chắc chắn, đi công tác Châu Âu mang theo rất ổn. Khóa mở mượt mà.',
+                date: '2026-02-15'
+            },
+            {
+                id: 'rev-2',
+                userName: 'Trần Thị Thu Thảo',
+                rating: 2,
+                comment: 'Màu Bạc bên ngoài nhìn sang lắm. Bánh xe kéo êm ru không nghe tiếng động.',
+                date: '2026-03-01'
+            }
+        ]
     },
     {
         id: 5,
@@ -226,7 +258,23 @@ export const Products: ProductInterface[] = [
             wheels: '4 Bánh xe xoay 360 độ tích hợp đèn LED phát sáng',
             lock: 'Khóa kéo tiêu chuẩn',
             warranty: '2 năm'
-        }
+        },
+        reviews: [
+            {
+                id: 'rev-1',
+                userName: 'Nguyễn Văn Minh',
+                rating: 2,
+                comment: 'Vali chắc chắn, đi công tác Châu Âu mang theo rất ổn. Khóa mở mượt mà.',
+                date: '2026-02-15'
+            },
+            {
+                id: 'rev-2',
+                userName: 'Trần Thị Thu Thảo',
+                rating: 1,
+                comment: 'Màu Bạc bên ngoài nhìn sang lắm. Bánh xe kéo êm ru không nghe tiếng động.',
+                date: '2026-03-01'
+            }
+        ]
     },
     {
         id: 6,
@@ -261,7 +309,23 @@ export const Products: ProductInterface[] = [
             wheels: '8 Bánh xe giảm chấn công nghệ Lisof Nhật',
             lock: 'Bộ kép 2 khóa sập TSA chuẩn Quốc tế',
             warranty: '10 năm 1 đổi 1'
-        }
+        },
+        reviews: [
+            {
+                id: 'rev-1',
+                userName: 'Nguyễn Văn Minh',
+                rating: 5,
+                comment: 'Vali chắc chắn, đi công tác Châu Âu mang theo rất ổn. Khóa mở mượt mà.',
+                date: '2026-02-15'
+            },
+            {
+                id: 'rev-2',
+                userName: 'Trần Thị Thu Thảo',
+                rating: 4,
+                comment: 'Màu Bạc bên ngoài nhìn sang lắm. Bánh xe kéo êm ru không nghe tiếng động.',
+                date: '2026-03-01'
+            }
+        ]
     },
     {
         id: 7,

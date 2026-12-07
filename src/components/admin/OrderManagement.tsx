@@ -1,15 +1,9 @@
 import AdminPageHeader from "./AdminPage-Header.tsx";
 import {useState} from "react";
 import {formatPrice} from "../../lib/productList/format.ts";
-import {OrdersData, type OrderInterface, type OrderStatus} from "../../dataset/Orders.tsx";
+import {OrdersData, type OrderInterface} from "../../dataset/Orders.tsx";
 import {formatOrderDate} from "../../lib/orders/history.ts";
-
-export const ORDER_STATUS_MAP: Record<OrderStatus, { label: string; className: string; color: string }> = {
-    pending: { label: 'Chờ xác nhận', className: 'statusBadge isPending', color: '#5f7185' },
-    shipping: { label: 'Đang giao hàng', className: 'statusBadge isShipping', color: '#ffc400' },
-    delivered: { label: 'Đã giao', className: 'statusBadge isDelivered', color: '#1e7a5c' },
-    cancelled: { label: 'Đã hủy', className: 'statusBadge isCancelled', color: '#d13438' },
-};
+import {ORDER_STATUS_MAP} from "./DashboardCharts.tsx";
 
 export default function OrderManagement() {
     const [searchTerm, setSearchTerm] = useState('');
@@ -148,11 +142,12 @@ export default function OrderManagement() {
                                             <div style={{ fontSize: 13, color: 'var(--inkSoft)' }}>
                                                 <p>Ngày đặt: {formatOrderDate(selectedOrder.placedAt)}</p>
                                                 <p>Thanh toán: {selectedOrder.paymentMethod}</p>
-                                                <p>Trạng thái: {selectedOrder.status}</p>
+                                                <p>Trạng thái: <span>{ORDER_STATUS_MAP[selectedOrder.status].label}</span>
+                                                </p>
                                             </div>
                                         </div>
-                                        <button type="button" className="textAction" onClick={() => setSelectedOrder(null)}>
-                                            Đóng ✕
+                                        <button type="button" className="btn btnDanger" onClick={() => setSelectedOrder(null)}>
+                                            Đóng
                                         </button>
                                     </div>
 
