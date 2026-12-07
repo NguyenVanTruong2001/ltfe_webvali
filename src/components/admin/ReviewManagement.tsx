@@ -1,14 +1,14 @@
 import AdminPageHeader from "./AdminPage-Header.tsx";
 import {useState} from "react";
 import {type ReviewInterface} from "./DashboardCharts.tsx";
-import {Products} from "../../dataset/Products.tsx";
+import {getAllProducts} from "./ProductManagement.tsx";
 
 export default function ReviewManagement() {
     const [searchTerm, setSearchTerm] = useState("");
     const [starFilter, setStarFilter] = useState(0);
-    const [reviews, ] = useState(() => {
+    const [reviews, setReview] = useState(() => {
         const list: ReviewInterface[] = [];
-        Products.forEach((p) => {
+        getAllProducts().forEach((p) => {
             p.reviews?.forEach((r, idx) => {
                 list.push({
                     id: `${p.id}-${r.id}-${idx}`,
@@ -33,6 +33,15 @@ export default function ReviewManagement() {
             r.comment.toLowerCase().includes(searchTerm.toLowerCase());
         return matchStar && matchQuery;
     });
+
+    const deleteReview = (review: ReviewInterface) => {
+        const product = getAllProducts().find((p) => p.id === review.productId);
+        setReview((prevState) => prevState.filter(value => value.id !== review.id));
+        if (product?.reviews)
+            product.reviews = product.reviews.filter(
+                (r) => `${product.id}-${r.id}-${product.reviews?.indexOf(r)}` !== review.id
+            );
+    }
 
     return (
         <>
@@ -79,36 +88,42 @@ export default function ReviewManagement() {
                         </div>
 
                         <ul className="reviewList">
-                            {filteredReviews.map((rev) => (
-                                <li key={rev.id} className="reviewItem">
-                                    <div className="avatar">{rev.userName.charAt(0).toUpperCase()}</div>
-                                    <div className="reviewBody" style={{ width: '100%' }}>
-                                        <div className="reviewHead" style={{ width: '100%', justifyContent: 'space-between' }}>
-                                            <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-                                                <strong>{rev.userName}</strong>
-                                                <span style={{ color: '#f5a400', fontWeight: 700 }}>
-                                                    {'★'.repeat(rev.rating)}
-                                                    {''.repeat(5 - rev.rating)}
-                                                </span>
-                                                <span className="reviewTag">{rev.productName}</span>
-                                                <span className="reviewDate">{rev.date}</span>
-                                            </div>
-
-                                            <div className="adminActionGroup">
-                                                <button
-                                                    type="button"
-                                                    className="btn btnDanger"
-                                                >
-                                                    Xóa
-                                                </button>
-                                            </div>
-                                        </div>
-                                        <p className="reviewText">{rev.comment}</p>
-                                    </div>
+                            {filteredReviews.length === 0 ? (
+                                <li className="reviewEmpty">
+                                    Không có đánh giá nào khớp với bộ lọc hiện tại.
                                 </li>
-                            ))}
-                            {filteredReviews.length === 0 && (
-                                <li className="reviewEmpty">Không có đánh giá nào khớp với bộ lọc hiện tại.</li>
+                            ) : (
+                                <>
+                                    {filteredReviews.map((review) => (
+                                        <li key={review.id} className="reviewItem">
+                                            <div className="avatar">{review.userName.charAt(0).toUpperCase()}</div>
+                                            <div className="reviewBody" style={{ width: '100%' }}>
+                                                <div className="reviewHead" style={{ width: '100%', justifyContent: 'space-between' }}>
+                                                    <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                                                        <strong>{review.userName}</strong>
+                                                        <span style={{ color: '#f5a400', fontWeight: 700 }}>
+                                                    {'★'.repeat(review.rating)}
+                                                            {''.repeat(5 - review.rating)}
+                                                </span>
+                                                        <span className="reviewTag">{review.productName}</span>
+                                                        <span className="reviewDate">{review.date}</span>
+                                                    </div>
+
+                                                    <div className="adminActionGroup">
+                                                        <button
+                                                            type="button"
+                                                            className="btn btnDanger"
+                                                            onClick={() => deleteReview(review)}
+                                                        >
+                                                            Xóa
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                <p className="reviewText">{review.comment}</p>
+                                            </div>
+                                        </li>
+                                    ))}
+                                </>
                             )}
                         </ul>
                     </section>

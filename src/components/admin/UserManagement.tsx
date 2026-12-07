@@ -1,7 +1,7 @@
 import AdminPageHeader from "./AdminPage-Header.tsx";
-import {type UsersInterface} from "../../dataset/Users.tsx";
+import {type Role, type UsersInterface} from "../../dataset/Users.tsx";
 import React, {useState} from "react";
-import {getSession} from "../account/session.ts";
+import {getSession, REGISTER_STORAGE} from "../account/session.ts";
 import {getAllUsers} from "../account/authentication.ts";
 
 export default function UserManagement() {
@@ -9,16 +9,27 @@ export default function UserManagement() {
     const [selectedUser, setSelectedUser] = useState<UsersInterface>(null);
     const [searchTerm, setSearchTerm] = useState("");
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [form, setForm] = useState({
-        fullname: "",
-        email: "",
-        telephone: "",
-        password: "",
-        role: "User",
+    const [users, setUsers] = useState(() => {
+        try {
+            const saveUser = sessionStorage.getItem(REGISTER_STORAGE);
+            if (saveUser) {
+                const parsed = JSON.parse(saveUser);
+                if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+            }
+        } catch {}
+        return getAllUsers();
     });
-    const [editingUser, setEditingUser] = useState<Partial<UsersInterface> | null>(null);
-
-    const filteredUsers = getAllUsers().filter(
+    const syncUsers = (updater: (prev: UsersInterface[]) => UsersInterface[]) => {
+        setUsers((prev) => {
+            const next = updater(prev);
+            try {
+                sessionStorage.setItem(REGISTER_STORAGE, JSON.stringify(next));
+            } catch {}
+            return next;
+        });
+    };
+    const [editingUser, setEditingUser] = useState<Partial<UsersInterface>>(null);
+    const filteredUsers = users.filter(
         (u) =>
             u.fullname.toLowerCase().includes(searchTerm.toLowerCase()) ||
             u.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -41,10 +52,70 @@ export default function UserManagement() {
         setIsModalOpen(true);
     };
 
-    const handleSubmit = (e: React.SubmitEvent) => {
+    const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
-        setForm({ fullname: '', email: '', telephone: '', password: '', role: 'User' });
+        if (!editingUser) return;
+
+        const trimmedFullname = (editingUser.fullname ?? "").trim();
+        const trimmedEmail = (editingUser.email ?? "").trim();
+        const trimmedTelephone = (editingUser.telephone ?? "").trim();
+        const trimmedPassword = editingUser.password ?? "";
+        const role: Role = editingUser.role === "Admin" ? "Admin" : "User";
+
+        if (!trimmedFullname || !trimmedEmail || !trimmedTelephone) return;
+
+        if (editingUser.id !== undefined) {
+            syncUsers((prev) =>
+                prev.map((u) => {
+                    if (u.id !== editingUser.id) return u;
+                    return {
+                        ...u,
+                        fullname: trimmedFullname,
+                        email: trimmedEmail,
+                        telephone: trimmedTelephone,
+                        password: trimmedPassword.trim() ? trimmedPassword : u.password,
+                        role: u.id === currentUserId ? u.role : role,
+                    };
+                })
+            );
+
+            if (selectedUser?.id === editingUser.id) {
+                setSelectedUser((prev) =>
+                    prev
+                        ? {
+                            ...prev,
+                            fullname: trimmedFullname,
+                            email: trimmedEmail,
+                            telephone: trimmedTelephone,
+                            password: trimmedPassword.trim() ? trimmedPassword : prev.password,
+                            role: prev.id === currentUserId ? prev.role : role,
+                        }
+                        : null
+                );
+            }
+        } else {
+            if (!trimmedPassword.trim()) return;
+            const nextId = users.length > 0 ? Math.max(...users.map((u) => u.id)) + 1 : 1;
+            const createdUser: UsersInterface = {
+                id: nextId,
+                fullname: trimmedFullname,
+                email: trimmedEmail,
+                telephone: trimmedTelephone,
+                password: trimmedPassword,
+                role,
+            };
+            syncUsers((prev) => [...prev, createdUser]);
+        }
+
         setIsModalOpen(false);
+    };
+
+    const deleteUser = (user: UsersInterface) => {
+        if (user.id === currentUserId) return;
+        syncUsers((prev) => prev.filter((u) => u.id !== user.id));
+        if (selectedUser?.id === user.id) {
+            setSelectedUser(null);
+        }
     };
 
     return (
@@ -130,6 +201,7 @@ export default function UserManagement() {
                                                     type="button"
                                                     className="btn btnDanger btnSm"
                                                     disabled={user.id === currentUserId}
+                                                    onClick={() => deleteUser(user)}
                                                 >
                                                     Xóa
                                                 </button>
@@ -157,49 +229,52 @@ export default function UserManagement() {
 
                                     <form onSubmit={handleSubmit} className="fieldGrid">
                                         <div className="formField span2">
-                                            <label>Họ và tên *</label>
+                                            <label>Họ và tên <sup>*</sup></label>
                                             <input
                                                 type="text"
                                                 required
-                                                value={form.fullname}
-                                                onChange={(e) => setForm({ ...form, fullname: e.target.value })}
+                                                value={editingUser.fullname || ""}
+                                                onChange={(e) => setEditingUser({ ...editingUser, fullname: e.target.value })}
                                             />
                                         </div>
 
                                         <div className="formField">
-                                            <label>Email *</label>
+                                            <label>Email <sup>*</sup></label>
                                             <input
                                                 type="email"
                                                 required
-                                                value={form.email}
-                                                onChange={(e) => setForm({ ...form, email: e.target.value })}
+                                                value={editingUser.email || ""}
+                                                onChange={(e) => setEditingUser({ ...editingUser, email: e.target.value })}
                                             />
                                         </div>
 
                                         <div className="formField">
-                                            <label>Số điện thoại *</label>
+                                            <label>Số điện thoại <sup>*</sup></label>
                                             <input
                                                 type="tel"
                                                 required
-                                                value={form.telephone}
-                                                onChange={(e) => setForm({ ...form, telephone: e.target.value })}
+                                                value={editingUser.telephone || ""}
+                                                onChange={(e) => setEditingUser({ ...editingUser, telephone: e.target.value })}
                                             />
                                         </div>
 
                                         <div className="formField">
-                                            <label>Mật khẩu *</label>
+                                            <label>Mật khẩu <sup>*</sup></label>
                                             <input
                                                 type="password"
                                                 required
-                                                value={form.password}
-                                                onChange={(e) => setForm({ ...form, password: e.target.value })}
+                                                value={editingUser.password}
+                                                onChange={(e) => setEditingUser({ ...editingUser, password: e.target.value })}
                                             />
                                         </div>
 
                                         <div className="formField">
-                                            <label>Phân quyền</label>
+                                            <label>Phân quyền <sup>*</sup></label>
                                             <select
-                                                value={form.role}
+                                                value={editingUser.role}
+                                                onChange={(e) => {
+                                                    setEditingUser({...editingUser, role: e.target.value as Role})
+                                                }}
                                             >
                                                 <option value="User">User</option>
                                                 <option value="Admin">Admin</option>

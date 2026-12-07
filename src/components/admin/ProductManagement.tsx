@@ -4,6 +4,16 @@ import React, {useState} from "react";
 import {formatPrice} from "../../lib/productList/format.ts";
 
 const ALL_SIZES = ['S', 'M', 'L'];
+const ALL_CATEGORY = {
+    "suitchase-hard": "Vali khung nhôm",
+    "suitcase-soft": "Vali nhựa PP",
+    "travel-bag": "Vali nhựa PC",
+    "accessory": "Vali vải",
+};
+
+export function getAllProducts(): ProductInterface[] {
+    return Products;
+}
 
 export default function ProductManagement() {
     const [searchTerm, setSearchTerm] = useState("");
@@ -11,7 +21,7 @@ export default function ProductManagement() {
     const [selectedProduct, setSelectedProduct] = useState<ProductInterface>(null);
     const [editingProduct, setEditingProduct] = useState<Partial<ProductInterface> | null>(null);
 
-    const filteredProducts = Products.filter(
+    const filteredProducts = getAllProducts().filter(
         (p) =>
             p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
             p.sku.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -110,7 +120,7 @@ export default function ProductManagement() {
                                                 SKU: {product.sku} | Size: {product.sizes.join(', ')}
                                             </div>
                                         </td>
-                                        <td>{product.category}</td>
+                                        <td>{ALL_CATEGORY[product.category]}</td>
                                         <td>{product.brand}</td>
                                         <td>
                                             <strong>{formatPrice(product.price)}</strong>
@@ -574,10 +584,10 @@ export default function ProductManagement() {
                                         </div>
                                         <button
                                             type="button"
-                                            className="textAction"
+                                            className="btn btnDanger"
                                             onClick={() => setSelectedProduct(null)}
                                         >
-                                            Đóng ✕
+                                            Đóng
                                         </button>
                                     </div>
                                     <div className="productFormSections">
