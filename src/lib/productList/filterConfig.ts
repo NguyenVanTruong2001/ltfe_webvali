@@ -5,9 +5,7 @@ export type FilterInput = 'checkbox' | 'radio' | 'color'
 export interface FilterOption {
     value: string
     label: string
-    /** Mã màu dùng cho nhóm "color" */
     swatch?: string
-    /** Sản phẩm có thuộc lựa chọn này không. Bỏ trống với lựa chọn "tất cả". */
     test?: (product: ProductInterface) => boolean
 }
 
@@ -18,7 +16,6 @@ export interface FilterGroup {
     options: FilterOption[]
 }
 
-/** Gom mã màu hex về một nhóm màu để lọc (dữ liệu có hơn 20 tên màu khác nhau). */
 export function colorFamily(hex: string): string {
     const r = parseInt(hex.slice(1, 3), 16) / 255
     const g = parseInt(hex.slice(3, 5), 16) / 255
@@ -65,10 +62,11 @@ export const FILTER_GROUPS: FilterGroup[] = [
         title: 'Loại sản phẩm',
         input: 'checkbox',
         options: [
-            {value: 'suitchase-hard', label: 'Vali khung nhôm', test: (p) => p.category === 'suitchase-hard'},
-            {value: 'suitcase-soft', label: 'Vali nhựa PP', test: (p) => p.category === 'suitcase-soft'},
-            {value: 'travel-bag', label: 'Vali nhựa PC', test: (p) => p.category === 'travel-bag'},
-            {value: 'accessory', label: 'Vali vải', test: (p) => p.category === 'accessory'},
+            {value: 'vali-nhua', label: 'Vali kéo nhựa', test: (p) => p.category === 'vali-nhua'},
+            {value: 'vali-vai', label: 'Vali kéo vải', test: (p) => p.category === 'vali-vai'},
+            {value: 'vali-size-trung', label: 'Vali size trung', test: (p) => p.category === 'vali-size-trung'},
+            {value: 'vali-size-dai', label: 'Vali size đại', test: (p) => p.category === 'vali-size-dai'},
+            {value: 'vali-tre-em', label: 'Vali trẻ em', test: (p) => p.category === 'vali-tre-em'},
         ],
     },
     {
@@ -103,7 +101,11 @@ export const FILTER_GROUPS: FilterGroup[] = [
         title: 'Thương hiệu',
         input: 'checkbox',
         options: [
-            {value: 'hol', label: 'HOL', test: (p) => p.brand === 'HOL'},
+            {value: 'HOL', label: 'HOL', test: (p) => p.brand === 'HOL'},
+            {value: 'Samsonite', label: 'Samsonite', test: (p) => p.brand === 'Samsonite'},
+            {value: 'American Tourister', label: 'American Tourister', test: (p) => p.brand === 'American Tourister'},
+            {value: 'Delsey', label: 'Delsey', test: (p) => p.brand === 'Delsey'},
+            {value: 'Kamiliant', label: 'Kamiliant', test: (p) => p.brand === 'Kamiliant'},
         ],
     },
     {
