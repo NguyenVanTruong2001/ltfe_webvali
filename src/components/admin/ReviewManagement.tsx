@@ -1,14 +1,16 @@
 import AdminPageHeader from "./AdminPage-Header.tsx";
-import {useState} from "react";
+import {useMemo, useState} from "react";
 import {type ReviewInterface} from "./DashboardCharts.tsx";
-import {getAllProducts} from "./ProductManagement.tsx";
+import {useProducts} from "../../hooks/useProducts.ts";
 
 export default function ReviewManagement() {
     const [searchTerm, setSearchTerm] = useState("");
     const [starFilter, setStarFilter] = useState(0);
-    const [reviews, setReview] = useState(() => {
+    const {products} = useProducts();
+    const [removedIds, setRemovedIds] = useState<string[]>([]);
+    const allReviews = useMemo<ReviewInterface[]>(() => {
         const list: ReviewInterface[] = [];
-        getAllProducts().forEach((p) => {
+        products.forEach((p) => {
             p.reviews?.forEach((r, idx) => {
                 list.push({
                     id: `${p.id}-${r.id}-${idx}`,
@@ -23,7 +25,8 @@ export default function ReviewManagement() {
             });
         });
         return list;
-    });
+    }, [products]);
+    const reviews = allReviews.filter((review) => !removedIds.includes(review.id));
 
     const filteredReviews = reviews.filter((r) => {
         const matchStar = starFilter === 0 || r.rating === starFilter;
@@ -35,12 +38,7 @@ export default function ReviewManagement() {
     });
 
     const deleteReview = (review: ReviewInterface) => {
-        const product = getAllProducts().find((p) => p.id === review.productId);
-        setReview((prevState) => prevState.filter(value => value.id !== review.id));
-        if (product?.reviews)
-            product.reviews = product.reviews.filter(
-                (r) => `${product.id}-${r.id}-${product.reviews?.indexOf(r)}` !== review.id
-            );
+        setRemovedIds((prevState) => [...prevState, review.id]);
     }
 
     return (

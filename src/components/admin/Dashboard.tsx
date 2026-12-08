@@ -1,18 +1,18 @@
 import AdminPageHeader from "./AdminPage-Header.tsx";
 import {useMemo, useState} from "react";
+import {useProducts} from "../../hooks/useProducts.ts";
 import {UsersData} from "../../dataset/Users.tsx";
 import {OrdersData, type OrderStatus} from "../../dataset/Orders.tsx";
-import {Products} from "../../dataset/Products.tsx";
 import {formatPrice} from "../../lib/productList/format.ts";
 import {DashboardCharts, type ReviewInterface} from "./DashboardCharts.tsx";
 
 export default function AdminPage() {
     const [users, ] = useState(UsersData);
     const [orders, setOrders] = useState(OrdersData);
-    const [products, ] = useState(Products);
-    const [reviews, ] = useState<ReviewInterface[]>(() => {
+    const {products} = useProducts();
+    const reviews = useMemo<ReviewInterface[]>(() => {
         const list: ReviewInterface[] = [];
-        Products.forEach((p) => {
+        products.forEach((p) => {
             p.reviews?.forEach((r, idx) => {
                 list.push({
                     id: `${p.id}-${r.id}-${idx}`,
@@ -27,7 +27,7 @@ export default function AdminPage() {
             });
         });
         return list;
-    });
+    }, [products]);
 
     const stats = useMemo(() => {
         const revenue = orders

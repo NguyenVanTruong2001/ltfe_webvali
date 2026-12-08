@@ -1,5 +1,6 @@
 import AdminPageHeader from "./AdminPage-Header.tsx";
-import {type ProductInterface, Products} from "../../dataset/Products.tsx";
+import type {ProductInterface} from "../../dataset/Products.tsx";
+import {useProducts} from "../../hooks/useProducts.ts";
 import React, {useState} from "react";
 import {formatPrice} from "../../lib/productList/format.ts";
 
@@ -11,17 +12,14 @@ const ALL_CATEGORY = {
     "accessory": "Vali vải",
 };
 
-export function getAllProducts(): ProductInterface[] {
-    return Products;
-}
-
 export default function ProductManagement() {
+    const {products} = useProducts();
     const [searchTerm, setSearchTerm] = useState("");
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [selectedProduct, setSelectedProduct] = useState<ProductInterface>(null);
     const [editingProduct, setEditingProduct] = useState<Partial<ProductInterface> | null>(null);
 
-    const filteredProducts = getAllProducts().filter(
+    const filteredProducts = products.filter(
         (p) =>
             p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
             p.sku.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -32,7 +30,7 @@ export default function ProductManagement() {
         setEditingProduct({
             name: '',
             sku: '',
-            brand: 'Pisani',
+            brand: 'HOL',
             price: 1500000,
             originalPrice: 2000000,
             category: 'suitchase-hard',
@@ -243,11 +241,12 @@ export default function ProductManagement() {
                                                 <div className="formField">
                                                     <label>Thương hiệu <sup>*</sup></label>
                                                     <select
-                                                        value={editingProduct.brand || 'Pisani'}
+                                                        value={editingProduct.brand || 'HOL'}
                                                         onChange={(e) =>
                                                             setEditingProduct({ ...editingProduct, brand: e.target.value })
                                                         }
                                                     >
+                                                        <option value="HOL">HOL</option>
                                                         <option value="Pisani">Pisani</option>
                                                         <option value="Larita">Larita</option>
                                                         <option value="Bamozo">Bamozo</option>
