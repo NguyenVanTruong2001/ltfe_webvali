@@ -2,229 +2,217 @@
   "products": [
     {
       "id": 1,
-      "name": "Vali Khung Nhôm Cao Cấp Horizon Titan",
-      "slug": "vali-khung-nhom-horizon-titan",
-      "sku": "HT-2026-BLK",
-      "brand": "Pisani",
-      "price": 2450000,
-      "originalPrice": 3200000,
+      "name": "Vali cabin vỏ cứng gân chéo",
+      "slug": "vali-cabin-vo-cung-gan-cheo",
+      "sku": "VL-01",
+      "brand": "HOL",
+      "price": 1490000,
+      "originalPrice": 1940000,
       "discountPercent": 23,
       "images": [
-        "https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85",
-        "https://images.unsplash.com/photo-1673505705673-9e2c09d388b8?w=800&auto=format&fit=crop&q=85"
+        "https://cdn.hstatic.net/products/200000117085/xanhduong_cabin5321_1_373151f98e3544618cd5e6fc85cb5dd0.jpg",
+        "https://cdn.hstatic.net/products/200000117085/cam_cabin5321_1_f358656052cc482fa4bb43e8236f106d.jpg",
+        "https://cdn.hstatic.net/products/200000117085/den_cabin5321_1_6fdcf34c8e364eeba3c4efb7bba076e4.jpg",
+        "https://cdn.hstatic.net/products/200000117085/trang_cabin5321_1_48cdad942d0644e08be2ee0d8c2d3172.jpg",
+        "https://cdn.hstatic.net/products/200000117085/xanhmint_cabin5321_1_bb844b0233ed41f28b9572d6f66b7679.jpg"
       ],
       "colors": [
         {
-          "name": "Đen Thạch Anh",
-          "hex": "#1A1A1A"
+          "name": "Xanh dương nhạt",
+          "hex": "#8FC1E8",
+          "image": "https://cdn.hstatic.net/products/200000117085/xanhduong_cabin5321_1_373151f98e3544618cd5e6fc85cb5dd0.jpg"
         },
         {
-          "name": "Bạc Titan",
-          "hex": "#C0C0C0"
+          "name": "Cam san hô",
+          "hex": "#F28B66",
+          "image": "https://cdn.hstatic.net/products/200000117085/cam_cabin5321_1_f358656052cc482fa4bb43e8236f106d.jpg"
         },
         {
-          "name": "Hồng Rose Gold",
-          "hex": "#B76E79"
+          "name": "Đen",
+          "hex": "#1A1A1A",
+          "image": "https://cdn.hstatic.net/products/200000117085/den_cabin5321_1_6fdcf34c8e364eeba3c4efb7bba076e4.jpg"
+        },
+        {
+          "name": "Trắng phối hồng pastel",
+          "hex": "#F6E3E8",
+          "image": "https://cdn.hstatic.net/products/200000117085/trang_cabin5321_1_48cdad942d0644e08be2ee0d8c2d3172.jpg"
+        },
+        {
+          "name": "Xanh mint nhạt",
+          "hex": "#BFE6D8",
+          "image": "https://cdn.hstatic.net/products/200000117085/xanhmint_cabin5321_1_bb844b0233ed41f28b9572d6f66b7679.jpg"
         }
       ],
       "sizes": [
-        "S",
-        "M",
-        "L"
-      ],
-      "inStock": true,
-      "isBestSeller": true,
-      "isNewArrival": false,
-      "category": "suitchase-hard",
-      "rating": 4.9,
-      "reviewCount": 128,
-      "description": "Vali Horizon Titan sở hữu thiết kế sang trọng với bộ khung hợp kim nhôm siêu bền, bề mặt vân nhám chống trầy xước hoàn hảo cùng bộ khóa đôi chuẩn an ninh quốc tế TSA.",
-      "specs": {
-        "material": "100% Nhựa Polycarbonate (PC) nguyên chất + Khung nhôm",
-        "weight": "3.8 kg (Size S) / 4.5 kg (Size M)",
-        "dimensions": "55 x 36 x 23 cm (Size S - Xách tay)",
-        "capacity": "42 Lít",
-        "wheels": "8 Bánh xe xoay 360 độ bọc cao su đệm hơi chống ồn",
-        "lock": "Khóa chốt đôi mã số TSA âm sàn chuẩn Mỹ",
-        "warranty": "10 năm chính hãng toàn cầu"
-      },
-      "reviews": [
-        {
-          "id": "rev-1",
-          "userName": "Nguyễn Văn Minh",
-          "rating": 5,
-          "comment": "Vali chắc chắn, đi công tác Châu Âu mang theo rất ổn. Khóa mở mượt mà.",
-          "date": "2026-02-15"
-        },
-        {
-          "id": "rev-2",
-          "userName": "Trần Thị Thu Thảo",
-          "rating": 5,
-          "comment": "Màu Bạc bên ngoài nhìn sang lắm. Bánh xe kéo êm ru không nghe tiếng động.",
-          "date": "2026-03-01"
-        }
-      ]
-    },
-    {
-      "id": 2,
-      "name": "Vali Nhựa PP Chống Đập EcoFlow Ultralight",
-      "slug": "vali-nhua-pp-ecoflow-ultralight",
-      "sku": "EF-UL-BLU",
-      "brand": "Larita",
-      "price": 1290000,
-      "originalPrice": 1800000,
-      "discountPercent": 28,
-      "images": [
-        "https://images.unsplash.com/photo-1631729311503-6cdcfcf2bc93?w=800&auto=format&fit=crop&q=85",
-        "https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85"
-      ],
-      "colors": [
-        {
-          "name": "Xanh Pastel",
-          "hex": "#AEC6CF"
-        },
-        {
-          "name": "Vàng Chanh",
-          "hex": "#FDFD96"
-        },
-        {
-          "name": "Hồng Phấn",
-          "hex": "#FFB7B2"
-        }
-      ],
-      "sizes": [
-        "S",
-        "M"
+        "S"
       ],
       "inStock": true,
       "isBestSeller": false,
-      "isNewArrival": true,
-      "category": "suitcase-soft",
-      "rating": 4.7,
-      "reviewCount": 45,
-      "description": "Chất liệu Polypropylene (PP) siêu dẻo chịu lực va đập cực tốt, có thể đàn hồi trở lại hình dạng ban đầu ngay cả khi bị đè nén mạnh.",
+      "isNewArrival": false,
+      "category": "travel-bag",
+      "rating": 4.6,
+      "reviewCount": 27,
+      "description": "Vali cabin vỏ cứng dáng gọn, mặt trước dập các đường gân chéo uốn cong. Có cần kéo rút và bốn bánh đôi xoay, phù hợp mang theo khi đi ngắn ngày.",
       "specs": {
-        "material": "100% Nhựa Polypropylene (PP) đàn hồi cao",
-        "weight": "2.4 kg",
-        "dimensions": "54 x 35 x 22 cm",
-        "capacity": "38 Lít",
-        "wheels": "Bánh xe đôi Hinomoto Nhật Bản",
-        "lock": "Khóa kéo chốt số TSA",
-        "warranty": "5 năm"
+        "dimensions": "Cỡ cabin",
+        "wheels": "4 bánh đôi xoay"
+      }
+    },
+    {
+      "id": 2,
+      "name": "Vali cabin vỏ cứng gân ngang",
+      "slug": "vali-cabin-vo-cung-gan-ngang",
+      "sku": "VL-02",
+      "brand": "HOL",
+      "price": 1790000,
+      "originalPrice": 2330000,
+      "discountPercent": 23,
+      "images": [
+        "https://product.hstatic.net/200000117085/product/cam_cabin5520_1_27eb5501ba724221a3e1c28064766560_38d8f7977f2f47f7a377b951d6ad56e4.jpg",
+        "https://product.hstatic.net/200000117085/product/xanhcovit_cabin5520_1_cee890c972074312af457b330a318895_c1b3e69eff3841beaa0be63887250956.jpg",
+        "https://product.hstatic.net/200000117085/product/den_cabin5520_1_bdd72b50221a4999a80419acd2526f99_38cf3f65e292415795f2d82df31c85c8.jpg"
+      ],
+      "colors": [
+        {
+          "name": "Cam",
+          "hex": "#F28C28",
+          "image": "https://product.hstatic.net/200000117085/product/cam_cabin5520_1_27eb5501ba724221a3e1c28064766560_38d8f7977f2f47f7a377b951d6ad56e4.jpg"
+        },
+        {
+          "name": "Xanh cổ vịt",
+          "hex": "#1F7A7A",
+          "image": "https://product.hstatic.net/200000117085/product/xanhcovit_cabin5520_1_cee890c972074312af457b330a318895_c1b3e69eff3841beaa0be63887250956.jpg"
+        },
+        {
+          "name": "Đen",
+          "hex": "#1A1A1A",
+          "image": "https://product.hstatic.net/200000117085/product/den_cabin5520_1_bdd72b50221a4999a80419acd2526f99_38cf3f65e292415795f2d82df31c85c8.jpg"
+        }
+      ],
+      "sizes": [
+        "S"
+      ],
+      "inStock": true,
+      "isBestSeller": false,
+      "isNewArrival": false,
+      "category": "travel-bag",
+      "rating": 4.7,
+      "reviewCount": 34,
+      "description": "Vali cabin vỏ cứng dáng hộp, mặt trước có các đường gân ngang. Có cần kéo rút và bốn bánh đôi xoay.",
+      "specs": {
+        "dimensions": "Cỡ cabin",
+        "wheels": "4 bánh đôi xoay"
       }
     },
     {
       "id": 3,
-      "name": "Vali Vải Dù Cao Cấp Executive Business",
-      "slug": "vali-vai-du-executive-business",
-      "sku": "EX-BUS-03",
-      "brand": "Pisani",
-      "price": 1850000,
-      "originalPrice": 2100000,
-      "discountPercent": 12,
+      "name": "Vali cabin vỏ cứng gân ngang bo viền",
+      "slug": "vali-cabin-vo-cung-gan-ngang-bo-vien",
+      "sku": "VL-03",
+      "brand": "HOL",
+      "price": 1290000,
+      "originalPrice": 1680000,
+      "discountPercent": 23,
       "images": [
-        "https://95stores.pk/cdn/shop/files/8_350dc049-9387-4beb-a4bf-18bfa5cb27d2.png?v=1748430727&width=1200"
+        "https://product.hstatic.net/200000117085/product/do_cabin5520_1_382ebcec1be14bf59b31a2d9b0641303_5e46657f218b4ce582f152623b8e0c1d.jpg",
+        "https://product.hstatic.net/200000117085/product/xanhla_cabin5520_1_743862c432314fadb092d2e3d258855e_1e42bd2a3d4d4672979497ea55320cf8.jpg",
+        "https://product.hstatic.net/200000117085/product/vang_cabin5520_1_aa1e6c7bcfed4d2b9418537aba928527_4a508678c5434ba490022da20ddf21e3.jpg",
+        "https://cdn.hstatic.net/products/200000117085/den_cabin5520_1_6103ebbe114740eca6a7f3f5b4742ec1.jpg"
       ],
       "colors": [
         {
-          "name": "Đen Doanh Nhân",
-          "hex": "#0F0F0F"
+          "name": "Đỏ",
+          "hex": "#D12B2B",
+          "image": "https://product.hstatic.net/200000117085/product/do_cabin5520_1_382ebcec1be14bf59b31a2d9b0641303_5e46657f218b4ce582f152623b8e0c1d.jpg"
         },
         {
-          "name": "Xanh Navy",
-          "hex": "#000080"
+          "name": "Xanh lá đậm",
+          "hex": "#2F6B3F",
+          "image": "https://product.hstatic.net/200000117085/product/xanhla_cabin5520_1_743862c432314fadb092d2e3d258855e_1e42bd2a3d4d4672979497ea55320cf8.jpg"
+        },
+        {
+          "name": "Vàng",
+          "hex": "#F2C230",
+          "image": "https://product.hstatic.net/200000117085/product/vang_cabin5520_1_aa1e6c7bcfed4d2b9418537aba928527_4a508678c5434ba490022da20ddf21e3.jpg"
+        },
+        {
+          "name": "Đen",
+          "hex": "#1A1A1A",
+          "image": "https://cdn.hstatic.net/products/200000117085/den_cabin5520_1_6103ebbe114740eca6a7f3f5b4742ec1.jpg"
         }
       ],
       "sizes": [
-        "S",
-        "M",
-        "L"
+        "S"
       ],
       "inStock": true,
       "isBestSeller": false,
       "isNewArrival": false,
-      "category": "accessory",
-      "rating": 4.6,
-      "reviewCount": 32,
-      "description": "Dành riêng cho doanh nhân bận rộn với ngăn đựng laptop 15.6 inch phía trước lấy nhanh tại an ninh sân bay, chất liệu vải Kodura chống thấm nước tuyệt đối.",
+      "category": "travel-bag",
+      "rating": 4.8,
+      "reviewCount": 41,
+      "description": "Vali cabin vỏ cứng với mặt trước gân ngang dày, cạnh bo nổi và khóa cài bên hông. Có cần kéo rút và bốn bánh đôi xoay.",
       "specs": {
-        "material": "Vải Polyester 1680D phủ chống thấm Water-Resistant",
-        "weight": "3.1 kg",
-        "dimensions": "56 x 38 x 24 cm (Có nới rộng +5cm)",
-        "capacity": "48 Lít (Tối đa 55 Lít)",
-        "wheels": "4 Bánh xe đơn chịu lực cao",
-        "lock": "Khóa kéo gài TSA",
-        "warranty": "3 năm"
+        "dimensions": "Cỡ cabin",
+        "wheels": "4 bánh đôi xoay"
       }
     },
     {
       "id": 4,
-      "name": "Vali Nhựa PC Cổ Điển Bamozo Heritage",
-      "slug": "vali-nhua-pc-co-dien-bamozo-heritage",
-      "sku": "PC-BM-04",
-      "brand": "Bamozo",
-      "price": 1450000,
-      "originalPrice": 1850000,
-      "discountPercent": 22,
+      "name": "Vali cabin vỏ cứng gân ngang phối góc bảo vệ",
+      "slug": "vali-cabin-vo-cung-gan-ngang-phoi-goc-bao-ve",
+      "sku": "VL-04",
+      "brand": "HOL",
+      "price": 1590000,
+      "originalPrice": 2070000,
+      "discountPercent": 23,
       "images": [
-        "https://images.unsplash.com/photo-1670888691438-f4fcc1125e4b?w=800&auto=format&fit=crop&q=85",
-        "https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85"
+        "https://product.hstatic.net/200000117085/product/be_cabin5520_1_12d0334646be4acd9d45489d5d5384d1_91b1a028dbc44afc85ca9c0e109f4d54.jpg",
+        "https://product.hstatic.net/200000117085/product/do_cabin5520_1_0b8a00205cb841878bc2f201e290267e_9b1b0d9532ad4a8ab1103e8cf0981cd1.jpg"
       ],
       "colors": [
         {
-          "name": "Nâu Bò",
-          "hex": "#8B4513"
+          "name": "Be nhạt",
+          "hex": "#EADFC8",
+          "image": "https://product.hstatic.net/200000117085/product/be_cabin5520_1_12d0334646be4acd9d45489d5d5384d1_91b1a028dbc44afc85ca9c0e109f4d54.jpg"
         },
         {
-          "name": "Nâu Đậm",
-          "hex": "#3B2F2F"
+          "name": "Đỏ",
+          "hex": "#D12B2B",
+          "image": "https://product.hstatic.net/200000117085/product/do_cabin5520_1_0b8a00205cb841878bc2f201e290267e_9b1b0d9532ad4a8ab1103e8cf0981cd1.jpg"
         }
       ],
       "sizes": [
-        "S",
-        "M"
+        "S"
       ],
       "inStock": true,
-      "isBestSeller": true,
+      "isBestSeller": false,
       "isNewArrival": true,
       "category": "travel-bag",
-      "rating": 4.8,
-      "reviewCount": 89,
-      "description": "Vali nhựa Polycarbonate phong cách cổ điển phối viền da sang trọng, thích hợp cho chuyến công tác hoặc du lịch ngắn ngày.",
+      "rating": 4.9,
+      "reviewCount": 48,
+      "description": "Vali cabin vỏ cứng có các đường gân ngang và phần góc, chân vali phối màu tối để bảo vệ thân. Có cần kéo rút và bốn bánh đôi xoay.",
       "specs": {
-        "material": "Nhựa Polycarbonate (PC) phối viền da PU cao cấp",
-        "weight": "2.8 kg",
-        "dimensions": "54 x 35 x 22 cm",
-        "capacity": "39 Lít",
-        "wheels": "8 Bánh xe xoay 360 độ chống ồn",
-        "lock": "Khóa số âm TSA chuẩn quốc tế",
-        "warranty": "5 năm"
+        "dimensions": "Cỡ cabin",
+        "wheels": "4 bánh đôi xoay"
       }
     },
     {
       "id": 5,
-      "name": "Vali Nhựa PC Trẻ Em Cute Zoo Express",
-      "slug": "vali-nhua-pc-tre-em-cute-zoo",
-      "sku": "KID-ZOO-05",
-      "brand": "Mr.Vui",
-      "price": 790000,
-      "originalPrice": 950000,
-      "discountPercent": 17,
+      "name": "Vali cabin vỏ cứng họa tiết quả trám",
+      "slug": "vali-cabin-vo-cung-hoa-tiet-qua-tram",
+      "sku": "VL-05",
+      "brand": "HOL",
+      "price": 1890000,
+      "originalPrice": 2460000,
+      "discountPercent": 23,
       "images": [
-        "https://hauptstadtkoffer.de/media/catalog/product/cache/720e36b3cf3ffdbcaef16736b8ca212b/m/a/main_5_8.jpg"
+        "https://product.hstatic.net/200000117085/product/hong_cabin5520_1_40abc6f04aed485ca541580c93919b9d_922fe60d3b554613a1c563c7268b3321.jpg"
       ],
       "colors": [
         {
-          "name": "Vàng Khủng Long",
-          "hex": "#FFD700"
-        },
-        {
-          "name": "Hồng Thỏ Ngọc",
-          "hex": "#FFC0CB"
-        },
-        {
-          "name": "Xanh Chú Voi",
-          "hex": "#87CEEB"
+          "name": "Hồng phấn",
+          "hex": "#F4B6C2",
+          "image": "https://product.hstatic.net/200000117085/product/hong_cabin5520_1_40abc6f04aed485ca541580c93919b9d_922fe60d3b554613a1c563c7268b3321.jpg"
         }
       ],
       "sizes": [
@@ -234,1223 +222,1468 @@
       "isBestSeller": true,
       "isNewArrival": false,
       "category": "travel-bag",
-      "rating": 4.9,
-      "reviewCount": 64,
-      "description": "Vali nhựa PC chuyên dụng cho bé với thiết kế bo tròn an toàn, nhẹ chịu lực tốt, bánh xe phát sáng khi di chuyển.",
+      "rating": 4.5,
+      "reviewCount": 55,
+      "description": "Vali cabin vỏ cứng màu hồng phấn, mặt trước dập nổi họa tiết quả trám. Cần kéo và bánh xe phối tông hồng ánh kim.",
       "specs": {
-        "material": "Nhựa Polycarbonate (PC) + ABS an toàn cho trẻ em",
-        "weight": "1.6 kg",
-        "dimensions": "45 x 30 x 20 cm (Size 18 inch)",
-        "capacity": "22 Lít",
-        "wheels": "4 Bánh xe xoay 360 độ tích hợp đèn LED phát sáng",
-        "lock": "Khóa kéo tiêu chuẩn",
-        "warranty": "2 năm"
+        "dimensions": "Cỡ cabin",
+        "wheels": "4 bánh đôi xoay"
       }
     },
     {
       "id": 6,
-      "name": "Vali Khung Nhôm Chống Trộm AeroShield Pro",
-      "slug": "vali-khung-nhom-aeroshield-pro",
-      "sku": "AERO-PRO-06",
-      "brand": "Pisani",
-      "price": 3190000,
-      "originalPrice": 4200000,
-      "discountPercent": 24,
+      "name": "Vali cabin vỏ cứng gân ngang (mẫu 2)",
+      "slug": "vali-cabin-vo-cung-gan-ngang-mau-2",
+      "sku": "VL-06",
+      "brand": "HOL",
+      "price": 1390000,
+      "originalPrice": 1810000,
+      "discountPercent": 23,
       "images": [
-        "https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85",
-        "https://images.unsplash.com/photo-1673505705673-9e2c09d388b8?w=800&auto=format&fit=crop&q=85"
+        "https://cdn.hstatic.net/products/200000117085/xanhcovit_cabin5520_1_68ca9a6533bc4f04b594a4f18107dc30.jpg",
+        "https://cdn.hstatic.net/products/200000117085/xam_cabin5520_1_4bb698d41b07441d9048208fe86b29c2_f54b4dc3369944b2b7552842de51e3d5.jpg",
+        "https://cdn.hstatic.net/products/200000117085/xanhduong_cabin5520_1_7c3111af8d3f4f7fbd280666aac9c1c3_55a9fc6ce230491c8078fbb168f52ca4.jpg"
       ],
       "colors": [
         {
-          "name": "Xám Titan",
-          "hex": "#5A5A5A"
+          "name": "Xanh cổ vịt",
+          "hex": "#1F7A7A",
+          "image": "https://cdn.hstatic.net/products/200000117085/xanhcovit_cabin5520_1_68ca9a6533bc4f04b594a4f18107dc30.jpg"
         },
         {
-          "name": "Đen Mờ",
-          "hex": "#2B2B2B"
+          "name": "Xám",
+          "hex": "#8A9099",
+          "image": "https://cdn.hstatic.net/products/200000117085/xam_cabin5520_1_4bb698d41b07441d9048208fe86b29c2_f54b4dc3369944b2b7552842de51e3d5.jpg"
+        },
+        {
+          "name": "Xanh dương",
+          "hex": "#2F6FB5",
+          "image": "https://cdn.hstatic.net/products/200000117085/xanhduong_cabin5520_1_7c3111af8d3f4f7fbd280666aac9c1c3_55a9fc6ce230491c8078fbb168f52ca4.jpg"
         }
       ],
       "sizes": [
-        "M",
-        "L"
+        "S"
       ],
       "inStock": true,
       "isBestSeller": false,
-      "isNewArrival": true,
-      "category": "suitchase-hard",
-      "rating": 5,
-      "reviewCount": 19,
-      "description": "Thiết kế khung nhôm nguyên khối không khóa kéo (Zipperless), bộ đôi khóa sập kép TSA viền cao su chống nước xâm nhập tuyệt đối.",
+      "isNewArrival": false,
+      "category": "travel-bag",
+      "rating": 4.6,
+      "reviewCount": 62,
+      "description": "Vali cabin vỏ cứng với mặt trước có các đường gân ngang, thiết kế gọn để mang theo khi đi ngắn ngày. Có cần kéo rút và bốn bánh đôi xoay.",
       "specs": {
-        "material": "100% German Bayer Polycarbonate + Khung nhôm",
-        "weight": "4.2 kg (Size M) / 5.1 kg (Size L)",
-        "dimensions": "67 x 45 x 27 cm (Size M)",
-        "capacity": "68 Lít",
-        "wheels": "8 Bánh xe giảm chấn công nghệ Lisof Nhật",
-        "lock": "Bộ kép 2 khóa sập TSA chuẩn Quốc tế",
-        "warranty": "10 năm 1 đổi 1"
+        "dimensions": "Cỡ cabin",
+        "wheels": "4 bánh đôi xoay"
       }
     },
     {
       "id": 7,
-      "name": "Vali Vải Dù Siêu Nhẹ Larita LiteFlex",
-      "slug": "vali-vai-du-sieu-nhe-larita-liteflex",
-      "sku": "FAB-LR-07",
-      "brand": "Larita",
-      "price": 1190000,
-      "originalPrice": 1550000,
+      "name": "Vali kéo Skyon",
+      "slug": "vali-keo-skyon",
+      "sku": "VL-07",
+      "brand": "HOL",
+      "price": 1690000,
+      "originalPrice": 2200000,
       "discountPercent": 23,
       "images": [
-        "https://95stores.pk/cdn/shop/files/8_350dc049-9387-4beb-a4bf-18bfa5cb27d2.png?v=1748430727&width=1200"
+        "https://product.hstatic.net/200000117085/product/xanhmint_cabin54cm_1_3c0df38488ed4b599df6ee217e3703a8.jpg",
+        "https://product.hstatic.net/200000117085/product/hong_cabin54cm_1_00c20499b1fb4e01b5c1c31195c738af.jpg",
+        "https://product.hstatic.net/200000117085/product/tim_cabin54cm_1_1e4a7adf04d0441bab5540e7e166666d.jpg"
       ],
       "colors": [
         {
-          "name": "Đen Trơn",
-          "hex": "#000000"
+          "name": "Xanh mint",
+          "hex": "#9ADBC0",
+          "image": "https://product.hstatic.net/200000117085/product/xanhmint_cabin54cm_1_3c0df38488ed4b599df6ee217e3703a8.jpg"
         },
         {
-          "name": "Xanh Dương",
-          "hex": "#4682B4"
+          "name": "Hồng",
+          "hex": "#EE8FAE",
+          "image": "https://product.hstatic.net/200000117085/product/hong_cabin54cm_1_00c20499b1fb4e01b5c1c31195c738af.jpg"
+        },
+        {
+          "name": "Tím",
+          "hex": "#7A4FA3",
+          "image": "https://product.hstatic.net/200000117085/product/tim_cabin54cm_1_1e4a7adf04d0441bab5540e7e166666d.jpg"
         }
       ],
       "sizes": [
-        "S",
-        "M",
-        "L"
+        "S"
       ],
       "inStock": true,
-      "isBestSeller": true,
+      "isBestSeller": false,
       "isNewArrival": false,
-      "category": "accessory",
-      "rating": 4.5,
-      "reviewCount": 210,
-      "description": "Vali vải Polyester dày dặn chống bám bụi và trượt nước nhẹ, thiết kế nhiều ngăn ngoài tiện lợi cho chuyến đi gia đình.",
+      "category": "travel-bag",
+      "rating": 4.7,
+      "reviewCount": 69,
+      "description": "Vali kéo Skyon cỡ Cabin 54 cm, có 3 màu: Xanh mint, Hồng, Tím.",
       "specs": {
-        "material": "Vải Polyester 1200D trượt nước",
-        "weight": "2.6 kg",
-        "dimensions": "54 x 35 x 22 cm",
-        "capacity": "40 Lít",
-        "wheels": "8 Bánh xe đôi xoay 360 độ",
-        "lock": "Khóa số TSA tiêu chuẩn",
-        "warranty": "5 năm"
+        "dimensions": "Cabin 54 cm"
       }
     },
     {
       "id": 8,
-      "name": "Vali Vải Cao Cấp Bamozo SoftTouch",
-      "slug": "vali-vai-cao-cap-bamozo-softtouch",
-      "sku": "FAB-BM-08",
-      "brand": "Bamozo",
-      "price": 1280000,
-      "originalPrice": 1650000,
-      "discountPercent": 22,
+      "name": "Vali kéo Tourer",
+      "slug": "vali-keo-tourer",
+      "sku": "VL-08",
+      "brand": "HOL",
+      "price": 1190000,
+      "originalPrice": 1550000,
+      "discountPercent": 23,
       "images": [
-        "https://95stores.pk/cdn/shop/files/8_350dc049-9387-4beb-a4bf-18bfa5cb27d2.png?v=1748430727&width=1200"
+        "https://cdn.hstatic.net/products/200000117085/xanhduong_cabin51cm_1_f1fab1f9e2d642f296839445b9f016bc.jpg",
+        "https://cdn.hstatic.net/products/200000117085/xam_cabin51cm_1_4fab059e033146e88003183b77f9392c.jpg",
+        "https://cdn.hstatic.net/products/200000117085/xanhnhat_cabin51cm_1_0c0b5fbb2a7e4d6ead7dc01c2a02bf7d.jpg",
+        "https://cdn.hstatic.net/products/200000117085/trang_cabin51cm_1_7d7ed36dd7e94b7f9ae484273883c16a.jpg",
+        "https://cdn.hstatic.net/products/200000117085/den_cabin51cm_1_d5752ecfaf844cc6a5c18d4124717343.jpg"
       ],
       "colors": [
         {
-          "name": "Be Sáng",
-          "hex": "#F5F5DC"
+          "name": "Xanh dương",
+          "hex": "#2F6FB5",
+          "image": "https://cdn.hstatic.net/products/200000117085/xanhduong_cabin51cm_1_f1fab1f9e2d642f296839445b9f016bc.jpg"
         },
         {
-          "name": "Xanh Lá Nhạt",
-          "hex": "#77BFA3"
+          "name": "Xám",
+          "hex": "#8A9099",
+          "image": "https://cdn.hstatic.net/products/200000117085/xam_cabin51cm_1_4fab059e033146e88003183b77f9392c.jpg"
+        },
+        {
+          "name": "Xanh nhạt",
+          "hex": "#A9D3EA",
+          "image": "https://cdn.hstatic.net/products/200000117085/xanhnhat_cabin51cm_1_0c0b5fbb2a7e4d6ead7dc01c2a02bf7d.jpg"
+        },
+        {
+          "name": "Trắng",
+          "hex": "#F4F4F4",
+          "image": "https://cdn.hstatic.net/products/200000117085/trang_cabin51cm_1_7d7ed36dd7e94b7f9ae484273883c16a.jpg"
+        },
+        {
+          "name": "Đen",
+          "hex": "#1A1A1A",
+          "image": "https://cdn.hstatic.net/products/200000117085/den_cabin51cm_1_d5752ecfaf844cc6a5c18d4124717343.jpg"
         }
       ],
       "sizes": [
-        "S",
-        "M"
+        "S"
       ],
-      "inStock": false,
+      "inStock": true,
       "isBestSeller": false,
       "isNewArrival": true,
-      "category": "accessory",
-      "rating": 4.6,
-      "reviewCount": 38,
-      "description": "Vali vải Nylon chống thấm nước 2 tầng ngăn chia thông minh, có khóa kéo mở rộng tăng sức chứa tối đa.",
+      "category": "travel-bag",
+      "rating": 4.8,
+      "reviewCount": 76,
+      "description": "Vali kéo Tourer cỡ Cabin 51 cm, có 5 màu: Xanh dương, Xám, Xanh nhạt, Trắng, Đen.",
       "specs": {
-        "material": "Vải Nylon chống thấm nước cao cấp",
-        "weight": "2.8 kg",
-        "dimensions": "55 x 36 x 23 cm",
-        "capacity": "43 Lít",
-        "wheels": "4 Bánh xe đôi xoay đa hướng",
-        "lock": "Khóa kéo đôi TSA",
-        "warranty": "5 năm"
+        "dimensions": "Cabin 51 cm"
       }
     },
     {
       "id": 9,
-      "name": "Vali Khung Nhôm Mr.Vui Titan Guard",
-      "slug": "vali-khung-nhom-mrvui-titan-guard",
-      "sku": "HT-MV-09",
-      "brand": "Mr.Vui",
-      "price": 2450000,
-      "originalPrice": 3200000,
+      "name": "Vali kéo Mountain High",
+      "slug": "vali-keo-mountain-high",
+      "sku": "VL-09",
+      "brand": "HOL",
+      "price": 1490000,
+      "originalPrice": 1940000,
       "discountPercent": 23,
       "images": [
-        "https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85",
-        "https://images.unsplash.com/photo-1673505705673-9e2c09d388b8?w=800&auto=format&fit=crop&q=85"
+        "https://product.hstatic.net/200000117085/product/xanhduong_cabin55cm_1_70b36a90e674487c89977cfdd26ac4ff.jpg",
+        "https://cdn.hstatic.net/products/200000117085/xanhla_cabin55cm_1_bb74c3b114a948ada4a4db1367a85a6b.jpg",
+        "https://cdn.hstatic.net/products/200000117085/xam_cabin55cm_1_aecd1764294d49cebde3cf82dc693e36.jpg",
+        "https://cdn.hstatic.net/products/200000117085/den_cabin55cm_1_9cdc27e522f64a53b9447e41bfaa3a14.jpg"
       ],
       "colors": [
         {
-          "name": "Đen Thạch Anh",
-          "hex": "#1A1A1A"
+          "name": "Xanh dương",
+          "hex": "#2F6FB5",
+          "image": "https://product.hstatic.net/200000117085/product/xanhduong_cabin55cm_1_70b36a90e674487c89977cfdd26ac4ff.jpg"
         },
         {
-          "name": "Bạc Titan",
-          "hex": "#C0C0C0"
+          "name": "Xanh lá",
+          "hex": "#4C9A55",
+          "image": "https://cdn.hstatic.net/products/200000117085/xanhla_cabin55cm_1_bb74c3b114a948ada4a4db1367a85a6b.jpg"
         },
         {
-          "name": "Hồng Titan",
-          "hex": "#B76E79"
+          "name": "Xám",
+          "hex": "#8A9099",
+          "image": "https://cdn.hstatic.net/products/200000117085/xam_cabin55cm_1_aecd1764294d49cebde3cf82dc693e36.jpg"
+        },
+        {
+          "name": "Đen",
+          "hex": "#1A1A1A",
+          "image": "https://cdn.hstatic.net/products/200000117085/den_cabin55cm_1_9cdc27e522f64a53b9447e41bfaa3a14.jpg"
         }
       ],
       "sizes": [
-        "S",
-        "M",
-        "L"
+        "S"
       ],
       "inStock": true,
-      "isBestSeller": true,
+      "isBestSeller": false,
       "isNewArrival": false,
-      "category": "suitchase-hard",
+      "category": "travel-bag",
       "rating": 4.9,
-      "reviewCount": 128,
-      "description": "Vali khung hợp kim nhôm siêu bền của Mr.Vui, bề mặt vân nhám chống trầy xước hoàn hảo cùng bộ khóa đôi chuẩn an ninh quốc tế TSA.",
+      "reviewCount": 83,
+      "description": "Vali kéo Mountain High cỡ Cabin 55 cm, có 4 màu: Xanh dương, Xanh lá, Xám, Đen.",
       "specs": {
-        "material": "100% Nhựa Polycarbonate (PC) nguyên chất + Khung nhôm",
-        "weight": "3.8 kg (Size S) / 4.5 kg (Size M)",
-        "dimensions": "55 x 36 x 23 cm (Size S - Xách tay)",
-        "capacity": "42 Lít",
-        "wheels": "8 Bánh xe xoay 360 độ bọc cao su đệm hơi chống ồn",
-        "lock": "Khóa chốt đôi mã số TSA âm sàn chuẩn Mỹ",
-        "warranty": "10 năm chính hãng toàn cầu"
+        "dimensions": "Cabin 55 cm"
       }
     },
     {
       "id": 10,
-      "name": "Vali Nhựa PP Larita AirFlex",
-      "slug": "vali-nhua-pp-larita-airflex",
-      "sku": "PP-LR-10",
-      "brand": "Larita",
-      "price": 1290000,
-      "originalPrice": 1800000,
-      "discountPercent": 28,
+      "name": "Vali trẻ em AT Kiztopia Upright TSA Hippo",
+      "slug": "vali-tre-em-at-kiztopia-upright-tsa-hippo",
+      "sku": "VL-10",
+      "brand": "HOL",
+      "price": 1090000,
+      "originalPrice": 1420000,
+      "discountPercent": 23,
       "images": [
-        "https://images.unsplash.com/photo-1631729311503-6cdcfcf2bc93?w=800&auto=format&fit=crop&q=85",
-        "https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85"
+        "https://cdn.hstatic.net/products/200000117085/vividpinkscarlet_upright4717_1_5899cf7c923e4c26829c38aefb409534.jpg"
       ],
       "colors": [
         {
-          "name": "Xanh Pastel",
-          "hex": "#AEC6CF"
-        },
-        {
-          "name": "Vàng Chanh",
-          "hex": "#FDFD96"
-        },
-        {
-          "name": "Hồng Phấn",
-          "hex": "#FFB7B2"
+          "name": "Vivid Pink/Scarlet",
+          "hex": "#E94F7A",
+          "image": "https://cdn.hstatic.net/products/200000117085/vividpinkscarlet_upright4717_1_5899cf7c923e4c26829c38aefb409534.jpg"
         }
       ],
       "sizes": [
-        "S",
-        "M"
+        "S"
       ],
       "inStock": true,
-      "isBestSeller": false,
-      "isNewArrival": true,
-      "category": "suitcase-soft",
-      "rating": 4.7,
-      "reviewCount": 45,
-      "description": "Chất liệu Polypropylene (PP) siêu dẻo chịu lực va đập cực tốt, đàn hồi trở lại hình dạng ban đầu ngay cả khi bị đè nén mạnh.",
+      "isBestSeller": true,
+      "isNewArrival": false,
+      "category": "travel-bag",
+      "rating": 4.5,
+      "reviewCount": 90,
+      "description": "Vali trẻ em AT Kiztopia Upright TSA Hippo cỡ Upright 47/17, có 1 màu: Vivid Pink/Scarlet.",
       "specs": {
-        "material": "100% Nhựa Polypropylene (PP) đàn hồi cao",
-        "weight": "2.4 kg",
-        "dimensions": "54 x 35 x 22 cm",
-        "capacity": "38 Lít",
-        "wheels": "Bánh xe đôi Hinomoto Nhật Bản",
-        "lock": "Khóa kéo chốt số TSA",
-        "warranty": "5 năm"
+        "dimensions": "Upright 47/17"
       }
     },
     {
       "id": 11,
-      "name": "Vali Nhựa PP Mr.Vui EcoShield",
-      "slug": "vali-nhua-pp-mrvui-ecoshield",
-      "sku": "PP-MV-11",
-      "brand": "Mr.Vui",
-      "price": 1350000,
-      "originalPrice": 1750000,
+      "name": "Vali trẻ em AT Kiztopia Upright TSA Tiger",
+      "slug": "vali-tre-em-at-kiztopia-upright-tsa-tiger",
+      "sku": "VL-11",
+      "brand": "HOL",
+      "price": 1190000,
+      "originalPrice": 1550000,
       "discountPercent": 23,
       "images": [
-        "https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85",
-        "https://images.unsplash.com/photo-1673505705673-9e2c09d388b8?w=800&auto=format&fit=crop&q=85"
+        "https://cdn.hstatic.net/products/200000117085/navybrightred_upright4717_1_e726656f4fd04f799a35d95108a5d579.jpg"
       ],
       "colors": [
         {
-          "name": "Đen Doanh Nhân",
-          "hex": "#0F0F0F"
-        },
-        {
-          "name": "Xanh Navy",
-          "hex": "#000080"
+          "name": "Navy/Bright Red",
+          "hex": "#24408E",
+          "image": "https://cdn.hstatic.net/products/200000117085/navybrightred_upright4717_1_e726656f4fd04f799a35d95108a5d579.jpg"
         }
       ],
       "sizes": [
-        "S",
-        "M",
-        "L"
+        "S"
       ],
       "inStock": true,
       "isBestSeller": false,
       "isNewArrival": false,
-      "category": "suitcase-soft",
+      "category": "travel-bag",
       "rating": 4.6,
-      "reviewCount": 32,
-      "description": "Vali nhựa PP dẻo chống bể vỡ kết hợp khóa nới rộng tăng sức chứa +5cm, phù hợp cho các chuyến đi dài ngày.",
+      "reviewCount": 97,
+      "description": "Vali trẻ em AT Kiztopia Upright TSA Tiger cỡ Upright 47/17, có 1 màu: Navy/Bright Red.",
       "specs": {
-        "material": "100% Nhựa Polypropylene (PP) chống va đập",
-        "weight": "2.7 kg",
-        "dimensions": "56 x 38 x 24 cm (Có nới rộng +5cm)",
-        "capacity": "46 Lít",
-        "wheels": "8 Bánh xe đôi chịu lực cao",
-        "lock": "Khóa số âm TSA",
-        "warranty": "5 năm"
+        "dimensions": "Upright 47/17"
       }
     },
     {
       "id": 12,
-      "name": "Vali Nhựa PC Bamozo TravelMate",
-      "slug": "vali-nhua-pc-bamozo-travelmate",
-      "sku": "PC-BM-12",
-      "brand": "Bamozo",
-      "price": 1490000,
-      "originalPrice": 1950000,
-      "discountPercent": 24,
+      "name": "Vali kéo Carnival Plus",
+      "slug": "vali-keo-carnival-plus",
+      "sku": "VL-12",
+      "brand": "HOL",
+      "price": 1590000,
+      "originalPrice": 2070000,
+      "discountPercent": 23,
       "images": [
-        "https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85",
-        "https://images.unsplash.com/photo-1673505705673-9e2c09d388b8?w=800&auto=format&fit=crop&q=85"
+        "https://product.hstatic.net/200000117085/product/do_cabin55cm_1_130cc0b3e7074d5ea79b7b3941d4b899.jpg",
+        "https://product.hstatic.net/200000117085/product/xanhla_cabin55cm_1_382bd9b32786472e873dfffc4922c25c.jpg",
+        "https://product.hstatic.net/200000117085/product/den_cabin55cm_1_88fcd958b2cb4190bba5eefef10650ca.jpg",
+        "https://product.hstatic.net/200000117085/product/xanhduong_cabin55cm_1_a31cdc348db847edadeed601ef6edd70.jpg"
       ],
       "colors": [
         {
-          "name": "Nâu Bò",
-          "hex": "#8B4513"
+          "name": "Đỏ",
+          "hex": "#D12B2B",
+          "image": "https://product.hstatic.net/200000117085/product/do_cabin55cm_1_130cc0b3e7074d5ea79b7b3941d4b899.jpg"
         },
         {
-          "name": "Nâu Đậm",
-          "hex": "#3B2F2F"
+          "name": "Xanh lá",
+          "hex": "#4C9A55",
+          "image": "https://product.hstatic.net/200000117085/product/xanhla_cabin55cm_1_382bd9b32786472e873dfffc4922c25c.jpg"
+        },
+        {
+          "name": "Đen",
+          "hex": "#1A1A1A",
+          "image": "https://product.hstatic.net/200000117085/product/den_cabin55cm_1_88fcd958b2cb4190bba5eefef10650ca.jpg"
+        },
+        {
+          "name": "Xanh dương",
+          "hex": "#2F6FB5",
+          "image": "https://product.hstatic.net/200000117085/product/xanhduong_cabin55cm_1_a31cdc348db847edadeed601ef6edd70.jpg"
         }
       ],
       "sizes": [
-        "S",
-        "M"
+        "S"
       ],
       "inStock": true,
-      "isBestSeller": true,
+      "isBestSeller": false,
       "isNewArrival": true,
       "category": "travel-bag",
-      "rating": 4.8,
-      "reviewCount": 89,
-      "description": "Vali nhựa PC nguyên sinh bền bỉ, thiết kế vân sọc chống xước sang trọng, thích hợp cho cả nam và nữ.",
+      "rating": 4.7,
+      "reviewCount": 104,
+      "description": "Vali kéo Carnival Plus cỡ Cabin 55 cm, có 4 màu: Đỏ, Xanh lá, Đen, Xanh dương.",
       "specs": {
-        "material": "100% Nhựa Polycarbonate (PC) nguyên chất",
-        "weight": "2.9 kg",
-        "dimensions": "55 x 36 x 23 cm",
-        "capacity": "40 Lít",
-        "wheels": "8 Bánh xe xoay 360 độ bọc cao su",
-        "lock": "Khóa số âm chuẩn TSA",
-        "warranty": "5 năm"
+        "dimensions": "Cabin 55 cm"
       }
     },
     {
       "id": 13,
-      "name": "Vali Khung Nhôm Nguyên Khối Pisani TitanX",
-      "slug": "vali-khung-nhom-nguyen-khoi-pisani-titanx",
-      "sku": "ALU-PS-13",
-      "brand": "Pisani",
-      "price": 3490000,
-      "originalPrice": 4390000,
-      "discountPercent": 21,
+      "name": "Vali kéo Chroma Active",
+      "slug": "vali-keo-chroma-active",
+      "sku": "VL-13",
+      "brand": "HOL",
+      "price": 1890000,
+      "originalPrice": 2460000,
+      "discountPercent": 23,
       "images": [
-        "https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85",
-        "https://images.unsplash.com/photo-1673505705673-9e2c09d388b8?w=800&auto=format&fit=crop&q=85"
+        "https://product.hstatic.net/200000117085/product/tim_cabin55cm_1_06a47ab36a384d8686c9c5b0e693b852.jpg",
+        "https://product.hstatic.net/200000117085/product/do_cabin55cm_1_73c1e79050044cd4936ec7a61eab62c3.jpg",
+        "https://product.hstatic.net/200000117085/product/den_cabin55cm_1_56fb1970c76c44c6b9b2437b8408c41e.jpg"
       ],
       "colors": [
         {
-          "name": "Bạc Ánh Kim",
-          "hex": "#C0C0C0"
+          "name": "Tím",
+          "hex": "#7A4FA3",
+          "image": "https://product.hstatic.net/200000117085/product/tim_cabin55cm_1_06a47ab36a384d8686c9c5b0e693b852.jpg"
         },
         {
-          "name": "Đen Nhám",
-          "hex": "#1F242A"
+          "name": "Đỏ",
+          "hex": "#D12B2B",
+          "image": "https://product.hstatic.net/200000117085/product/do_cabin55cm_1_73c1e79050044cd4936ec7a61eab62c3.jpg"
+        },
+        {
+          "name": "Đen",
+          "hex": "#1A1A1A",
+          "image": "https://product.hstatic.net/200000117085/product/den_cabin55cm_1_56fb1970c76c44c6b9b2437b8408c41e.jpg"
         }
       ],
       "sizes": [
-        "S",
-        "M",
-        "L"
+        "S"
       ],
       "inStock": true,
-      "isBestSeller": true,
-      "isNewArrival": true,
-      "category": "suitchase-hard",
-      "rating": 4.9,
-      "reviewCount": 74,
-      "description": "Vali khung nhôm nguyên khối cao cấp với 4 góc bọc hợp kim chống móp méo, khóa sập kép TSA an toàn tuyệt đối cho các chuyến bay quốc tế.",
+      "isBestSeller": false,
+      "isNewArrival": false,
+      "category": "travel-bag",
+      "rating": 4.8,
+      "reviewCount": 21,
+      "description": "Vali kéo Chroma Active cỡ Cabin 55 cm, có 3 màu: Tím, Đỏ, Đen.",
       "specs": {
-        "material": "Hợp kim nhôm Aluminum-Magnesium nguyên khối",
-        "weight": "4.1 kg (Size S) / 4.9 kg (Size M)",
-        "dimensions": "55 x 37 x 23 cm",
-        "capacity": "40 Lít",
-        "wheels": "8 Bánh xe đôi xoay 360 độ giảm chấn",
-        "lock": "Khóa sập đôi TSA âm chuẩn Hoa Kỳ",
-        "warranty": "10 năm chính hãng"
+        "dimensions": "Cabin 55 cm"
       }
     },
     {
       "id": 14,
-      "name": "Vali Khung Nhôm Larita Armor Lock",
-      "slug": "vali-khung-nhom-larita-armor-lock",
-      "sku": "ALU-LR-14",
-      "brand": "Larita",
-      "price": 2690000,
-      "originalPrice": 3300000,
-      "discountPercent": 18,
+      "name": "Vali kéo Wendy Hill",
+      "slug": "vali-keo-wendy-hill",
+      "sku": "VL-14",
+      "brand": "HOL",
+      "price": 1390000,
+      "originalPrice": 1810000,
+      "discountPercent": 23,
       "images": [
-        "https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85",
-        "https://images.unsplash.com/photo-1673505705673-9e2c09d388b8?w=800&auto=format&fit=crop&q=85"
+        "https://cdn.hstatic.net/products/200000117085/xanhduong_cabin5321_1_7cfdb84922ea471f95ac770384d5f48c.jpg",
+        "https://cdn.hstatic.net/products/200000117085/xanhden_cabin5321_1_b34b59755bd24ca892c32a71dc387b5f.jpg",
+        "https://cdn.hstatic.net/products/200000117085/nau_cabin5321_1_dd87e9f87430486ca6bfee7d09a2e140.jpg"
       ],
       "colors": [
         {
-          "name": "Xám Chì",
-          "hex": "#5A626A"
+          "name": "Xanh dương",
+          "hex": "#2F6FB5",
+          "image": "https://cdn.hstatic.net/products/200000117085/xanhduong_cabin5321_1_7cfdb84922ea471f95ac770384d5f48c.jpg"
         },
         {
-          "name": "Vàng Champagne",
-          "hex": "#E6C87A"
+          "name": "Xanh đen",
+          "hex": "#1F3347",
+          "image": "https://cdn.hstatic.net/products/200000117085/xanhden_cabin5321_1_b34b59755bd24ca892c32a71dc387b5f.jpg"
+        },
+        {
+          "name": "Nâu",
+          "hex": "#7A5230",
+          "image": "https://cdn.hstatic.net/products/200000117085/nau_cabin5321_1_dd87e9f87430486ca6bfee7d09a2e140.jpg"
         }
       ],
       "sizes": [
-        "S",
-        "M"
+        "S"
       ],
       "inStock": true,
       "isBestSeller": false,
-      "isNewArrival": true,
-      "category": "suitchase-hard",
-      "rating": 4.8,
-      "reviewCount": 41,
-      "description": "Thiết kế vân sọc dọc thanh lịch kết hợp khung nhôm gia cường và gioăng cao su chống nước mưa xâm nhập.",
+      "isNewArrival": false,
+      "category": "travel-bag",
+      "rating": 4.9,
+      "reviewCount": 28,
+      "description": "Vali kéo Wendy Hill cỡ Cabin 53/21, có 3 màu: Xanh dương, Xanh đen, Nâu.",
       "specs": {
-        "material": "Nhựa PC kết hợp khung nhôm định hình",
-        "weight": "3.7 kg",
-        "dimensions": "54 x 36 x 22 cm",
-        "capacity": "39 Lít",
-        "wheels": "Bánh xe đôi bọc cao su non êm ái",
-        "lock": "Khóa khung sập đôi TSA",
-        "warranty": "7 năm"
+        "dimensions": "Cabin 53/21"
       }
     },
     {
       "id": 15,
-      "name": "Vali Khung Nhôm Bamozo Fortress Pro",
-      "slug": "vali-khung-nhom-bamozo-fortress-pro",
-      "sku": "ALU-BM-15",
-      "brand": "Bamozo",
-      "price": 2290000,
-      "originalPrice": 2890000,
-      "discountPercent": 21,
+      "name": "Vali kéo Olympus Active",
+      "slug": "vali-keo-olympus-active",
+      "sku": "VL-15",
+      "brand": "HOL",
+      "price": 1690000,
+      "originalPrice": 2200000,
+      "discountPercent": 23,
       "images": [
-        "https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85",
-        "https://images.unsplash.com/photo-1673505705673-9e2c09d388b8?w=800&auto=format&fit=crop&q=85"
+        "https://product.hstatic.net/200000117085/product/xanhla_cabin55cm_1_611ae7071ceb414b8d93f8859a7f30ce.jpg",
+        "https://product.hstatic.net/200000117085/product/hong_cabin55cm_1_869cff5038e24957a598ef0b883cd611.jpg",
+        "https://product.hstatic.net/200000117085/product/den_cabin55cm_1_2f284c3732ec4d388d2c4c32837dfc08.jpg"
       ],
       "colors": [
         {
-          "name": "Đen Tuyền",
-          "hex": "#141414"
+          "name": "Xanh lá",
+          "hex": "#4C9A55",
+          "image": "https://product.hstatic.net/200000117085/product/xanhla_cabin55cm_1_611ae7071ceb414b8d93f8859a7f30ce.jpg"
         },
         {
-          "name": "Xanh Navy",
-          "hex": "#1F3A60"
+          "name": "Hồng",
+          "hex": "#EE8FAE",
+          "image": "https://product.hstatic.net/200000117085/product/hong_cabin55cm_1_869cff5038e24957a598ef0b883cd611.jpg"
+        },
+        {
+          "name": "Đen",
+          "hex": "#1A1A1A",
+          "image": "https://product.hstatic.net/200000117085/product/den_cabin55cm_1_2f284c3732ec4d388d2c4c32837dfc08.jpg"
         }
       ],
       "sizes": [
-        "S",
-        "M",
-        "L"
+        "S"
       ],
       "inStock": true,
       "isBestSeller": true,
       "isNewArrival": false,
-      "category": "suitchase-hard",
-      "rating": 4.7,
-      "reviewCount": 92,
-      "description": "Trang bị móc treo đồ tiện lợi phía trước và ngăn chia chống sốc thông minh, phù hợp cho cả du lịch và công tác dài ngày.",
+      "category": "travel-bag",
+      "rating": 4.5,
+      "reviewCount": 35,
+      "description": "Vali kéo Olympus Active cỡ Cabin 55 cm, có 3 màu: Xanh lá, Hồng, Đen.",
       "specs": {
-        "material": "Khung hợp kim nhôm + Thân ABS/PC chống xước",
-        "weight": "3.9 kg",
-        "dimensions": "56 x 37 x 23 cm",
-        "capacity": "42 Lít",
-        "wheels": "8 Bánh xe xoay 360 độ chịu tải 40kg",
-        "lock": "Khóa sập TSA không dây kéo",
-        "warranty": "5 năm"
+        "dimensions": "Cabin 55 cm"
       }
     },
     {
       "id": 16,
-      "name": "Vali Khung Nhôm Mr.Vui Sterling Business",
-      "slug": "vali-khung-nhom-mrvui-sterling-business",
-      "sku": "ALU-MV-16",
-      "brand": "Mr.Vui",
-      "price": 2550000,
-      "originalPrice": 3100000,
-      "discountPercent": 18,
+      "name": "Vali kéo Pagosa",
+      "slug": "vali-keo-pagosa",
+      "sku": "VL-16",
+      "brand": "HOL",
+      "price": 1190000,
+      "originalPrice": 1550000,
+      "discountPercent": 23,
       "images": [
-        "https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85",
-        "https://images.unsplash.com/photo-1673505705673-9e2c09d388b8?w=800&auto=format&fit=crop&q=85"
+        "https://cdn.hstatic.net/products/200000117085/xanhnhat_cabin5722_1_a358226bc79b4c31a31ec2c096877b41.jpg",
+        "https://cdn.hstatic.net/products/200000117085/xanhla_cabin5722_1_9ccd3258bdc5482a8d7acb1e4fdad59b.jpg",
+        "https://cdn.hstatic.net/products/200000117085/xanhden_cabin5722_1_a2bfbfb79f534e888f6d2112c27382ec.jpg",
+        "https://cdn.hstatic.net/products/200000117085/vang_cabin5722_1_b5e86b0eef8e489c8e8bcfd6c610d821.jpg",
+        "https://cdn.hstatic.net/products/200000117085/den_cabin5722_1_6d05c838925a484aa69664946e6b17f0.jpg"
       ],
       "colors": [
         {
-          "name": "Bạc Xước",
-          "hex": "#B8C2CC"
+          "name": "Xanh nhạt",
+          "hex": "#A9D3EA",
+          "image": "https://cdn.hstatic.net/products/200000117085/xanhnhat_cabin5722_1_a358226bc79b4c31a31ec2c096877b41.jpg"
         },
         {
-          "name": "Nâu Đồng",
-          "hex": "#7A5230"
+          "name": "Xanh lá",
+          "hex": "#4C9A55",
+          "image": "https://cdn.hstatic.net/products/200000117085/xanhla_cabin5722_1_9ccd3258bdc5482a8d7acb1e4fdad59b.jpg"
+        },
+        {
+          "name": "Xanh đen",
+          "hex": "#1F3347",
+          "image": "https://cdn.hstatic.net/products/200000117085/xanhden_cabin5722_1_a2bfbfb79f534e888f6d2112c27382ec.jpg"
+        },
+        {
+          "name": "Vàng",
+          "hex": "#F2C230",
+          "image": "https://cdn.hstatic.net/products/200000117085/vang_cabin5722_1_b5e86b0eef8e489c8e8bcfd6c610d821.jpg"
+        },
+        {
+          "name": "Đen",
+          "hex": "#1A1A1A",
+          "image": "https://cdn.hstatic.net/products/200000117085/den_cabin5722_1_6d05c838925a484aa69664946e6b17f0.jpg"
         }
       ],
       "sizes": [
-        "M",
-        "L"
+        "S"
       ],
       "inStock": true,
       "isBestSeller": false,
-      "isNewArrival": false,
-      "category": "suitchase-hard",
-      "rating": 4.8,
-      "reviewCount": 53,
-      "description": "Cần kéo hợp kim nhôm 3 nấc chắc chắn, kết cấu khung sập kín khít bảo vệ hành lý tối ưu trước mọi va đập.",
+      "isNewArrival": true,
+      "category": "travel-bag",
+      "rating": 4.6,
+      "reviewCount": 42,
+      "description": "Vali kéo Pagosa cỡ Cabin 57/22, có 5 màu: Xanh nhạt, Xanh lá, Xanh đen, Vàng, Đen.",
       "specs": {
-        "material": "Khung nhôm dày 2.5mm + Vỏ Polycarbonate",
-        "weight": "4.4 kg (Size M)",
-        "dimensions": "66 x 44 x 26 cm",
-        "capacity": "65 Lít",
-        "wheels": "Bánh xe đôi xoay đa hướng êm nhẹ",
-        "lock": "Khóa số TSA tiêu chuẩn quốc tế",
-        "warranty": "5 năm chính hãng"
+        "dimensions": "Cabin 57/22"
       }
     },
     {
       "id": 17,
-      "name": "Vali Khung Nhôm Pisani Vault Edition",
-      "slug": "vali-khung-nhom-pisani-vault-edition",
-      "sku": "ALU-PS-17",
-      "brand": "Pisani",
-      "price": 3890000,
-      "originalPrice": 4600000,
-      "discountPercent": 15,
+      "name": "Vali kéo Hundo V2",
+      "slug": "vali-keo-hundo-v2",
+      "sku": "VL-17",
+      "brand": "HOL",
+      "price": 1490000,
+      "originalPrice": 1940000,
+      "discountPercent": 23,
       "images": [
-        "https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85",
-        "https://images.unsplash.com/photo-1673505705673-9e2c09d388b8?w=800&auto=format&fit=crop&q=85"
+        "https://product.hstatic.net/200000117085/product/xanhcovit_cabin5520_1_89388def32a54143af8ea6a9be158bcd_cfab63f6214246639191c3901913a3f2.jpg",
+        "https://product.hstatic.net/200000117085/product/hong_cabin5520_1_4b1afc3fc41a4d8f81e82a218b5b160c_5be7cc6d564146c6a12582d6713e25c7.jpg",
+        "https://product.hstatic.net/200000117085/product/den_cabin5520_1_d2cab574eb6443be9835fcb221e9e920_0208120f100f447c9091223d78290ba4.jpg",
+        "https://cdn.hstatic.net/products/200000117085/be_cabin5520_1_49ad1860671043fb95943eb0f080e308.jpg",
+        "https://cdn.hstatic.net/products/200000117085/xanhnhat_cabin5520_1_f3bcdc67ae7e4605853dfae2193e8351.jpg"
       ],
       "colors": [
         {
-          "name": "Hồng Vàng",
-          "hex": "#E5A4B4"
+          "name": "Xanh cổ vịt",
+          "hex": "#1F7A7A",
+          "image": "https://product.hstatic.net/200000117085/product/xanhcovit_cabin5520_1_89388def32a54143af8ea6a9be158bcd_cfab63f6214246639191c3901913a3f2.jpg"
         },
         {
-          "name": "Bạc Titan",
-          "hex": "#C5CCD3"
+          "name": "Hồng",
+          "hex": "#EE8FAE",
+          "image": "https://product.hstatic.net/200000117085/product/hong_cabin5520_1_4b1afc3fc41a4d8f81e82a218b5b160c_5be7cc6d564146c6a12582d6713e25c7.jpg"
+        },
+        {
+          "name": "Đen",
+          "hex": "#1A1A1A",
+          "image": "https://product.hstatic.net/200000117085/product/den_cabin5520_1_d2cab574eb6443be9835fcb221e9e920_0208120f100f447c9091223d78290ba4.jpg"
+        },
+        {
+          "name": "Be",
+          "hex": "#E4D3B3",
+          "image": "https://cdn.hstatic.net/products/200000117085/be_cabin5520_1_49ad1860671043fb95943eb0f080e308.jpg"
+        },
+        {
+          "name": "Xanh nhạt",
+          "hex": "#A9D3EA",
+          "image": "https://cdn.hstatic.net/products/200000117085/xanhnhat_cabin5520_1_f3bcdc67ae7e4605853dfae2193e8351.jpg"
         }
       ],
       "sizes": [
-        "S",
-        "M",
-        "L"
+        "S"
       ],
       "inStock": true,
-      "isBestSeller": true,
-      "isNewArrival": true,
-      "category": "suitchase-hard",
-      "rating": 5,
-      "reviewCount": 36,
-      "description": "Phiên bản giới hạn với tay cầm tự hồi giảm chấn và lớp lót lụa kháng khuẩn cao cấp bên trong.",
+      "isBestSeller": false,
+      "isNewArrival": false,
+      "category": "travel-bag",
+      "rating": 4.7,
+      "reviewCount": 49,
+      "description": "Vali kéo Hundo V2 cỡ Cabin 55/20, có 5 màu: Xanh cổ vịt, Hồng, Đen, Be, Xanh nhạt.",
       "specs": {
-        "material": "100% Hợp kim nhôm hàng không siêu bền",
-        "weight": "4.0 kg",
-        "dimensions": "55 x 36 x 23 cm",
-        "capacity": "41 Lít",
-        "wheels": "Bánh xe Hinomoto Nhật Bản siêu êm",
-        "lock": "Khóa chốt đôi TSA cao cấp",
-        "warranty": "10 năm 1 đổi 1"
+        "dimensions": "Cabin 55/20"
       }
     },
     {
       "id": 18,
-      "name": "Vali Nhựa PP Chống Vỡ Larita FlexiLite",
-      "slug": "vali-nhua-pp-chong-vo-larita-flexilite",
-      "sku": "PP-LR-18",
-      "brand": "Larita",
-      "price": 1190000,
-      "originalPrice": 1690000,
-      "discountPercent": 30,
+      "name": "Vali kéo Elm",
+      "slug": "vali-keo-elm",
+      "sku": "VL-18",
+      "brand": "HOL",
+      "price": 1790000,
+      "originalPrice": 2330000,
+      "discountPercent": 23,
       "images": [
-        "https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85",
-        "https://images.unsplash.com/photo-1673505705673-9e2c09d388b8?w=800&auto=format&fit=crop&q=85"
+        "https://cdn.hstatic.net/products/200000117085/xanhmint_cabin53cm_1_618f852aeebc4aa9a3daef6a286e9cb8.jpg",
+        "https://cdn.hstatic.net/products/200000117085/den_cabin53cm_1_6004f3a39c0b45b0a251c64717b096d1.jpg",
+        "https://cdn.hstatic.net/products/200000117085/xanhduong_cabin53cm_1_359ce78289054c70bde759968368b773.jpg"
       ],
       "colors": [
         {
-          "name": "Xanh Bạc Hà",
-          "hex": "#77BFA3"
+          "name": "Xanh mint",
+          "hex": "#9ADBC0",
+          "image": "https://cdn.hstatic.net/products/200000117085/xanhmint_cabin53cm_1_618f852aeebc4aa9a3daef6a286e9cb8.jpg"
         },
         {
-          "name": "Kem Be",
-          "hex": "#EAE0C8"
+          "name": "Đen",
+          "hex": "#1A1A1A",
+          "image": "https://cdn.hstatic.net/products/200000117085/den_cabin53cm_1_6004f3a39c0b45b0a251c64717b096d1.jpg"
         },
         {
-          "name": "Hồng Pastel",
-          "hex": "#F4A6B8"
+          "name": "Xanh dương",
+          "hex": "#2F6FB5",
+          "image": "https://cdn.hstatic.net/products/200000117085/xanhduong_cabin53cm_1_359ce78289054c70bde759968368b773.jpg"
         }
       ],
       "sizes": [
-        "S",
-        "M",
-        "L"
+        "S"
       ],
       "inStock": true,
-      "isBestSeller": true,
-      "isNewArrival": true,
-      "category": "suitcase-soft",
+      "isBestSeller": false,
+      "isNewArrival": false,
+      "category": "travel-bag",
       "rating": 4.8,
-      "reviewCount": 115,
-      "description": "Chất liệu 100% nhựa PP dẻo dai chống bể vỡ tuyệt đối khi quăng quật ký gửi, trọng lượng siêu nhẹ giúp tối ưu hành lý xách tay.",
+      "reviewCount": 56,
+      "description": "Vali kéo Elm cỡ Cabin 53 cm, có 3 màu: Xanh mint, Đen, Xanh dương.",
       "specs": {
-        "material": "100% Nhựa Polypropylene (PP) nguyên sinh chống vỡ",
-        "weight": "2.3 kg (Size S)",
-        "dimensions": "54 x 35 x 22 cm",
-        "capacity": "38 Lít",
-        "wheels": "8 Bánh xe đôi xoay 360 độ",
-        "lock": "Khóa số âm TSA chuẩn quốc tế",
-        "warranty": "5 năm"
+        "dimensions": "Cabin 53 cm"
       }
     },
     {
       "id": 19,
-      "name": "Vali Nhựa PP Pisani AirShell Ultra",
-      "slug": "vali-nhua-pp-pisani-airshell-ultra",
-      "sku": "PP-PS-19",
-      "brand": "Pisani",
-      "price": 1590000,
-      "originalPrice": 2100000,
-      "discountPercent": 24,
+      "name": "Vali kéo Aerostep",
+      "slug": "vali-keo-aerostep",
+      "sku": "VL-19",
+      "brand": "HOL",
+      "price": 1290000,
+      "originalPrice": 1680000,
+      "discountPercent": 23,
       "images": [
-        "https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85",
-        "https://images.unsplash.com/photo-1673505705673-9e2c09d388b8?w=800&auto=format&fit=crop&q=85"
+        "https://product.hstatic.net/200000117085/product/cam_cabin5520_1_6f60489786174862832b1694d21d4210.jpg",
+        "https://product.hstatic.net/200000117085/product/xanhnhat_cabin5520_1_d9255d289619407fa30e4ce2733b4d24.jpg",
+        "https://product.hstatic.net/200000117085/product/xam_cabin5520_1_e2f6227ef02940588c3ee51d3140949e.jpg",
+        "https://product.hstatic.net/200000117085/product/den_cabin5520_1_352711af546c404190194e22dda122bc.jpg",
+        "https://product.hstatic.net/200000117085/product/xanhla_cabin5520_1_e50f697fcd564f2fb1e1fa8dc5cfac21.jpg"
       ],
       "colors": [
         {
-          "name": "Xanh Dương Đậm",
-          "hex": "#224470"
+          "name": "Cam",
+          "hex": "#F28C28",
+          "image": "https://product.hstatic.net/200000117085/product/cam_cabin5520_1_6f60489786174862832b1694d21d4210.jpg"
         },
         {
-          "name": "Vàng Mù Tạt",
-          "hex": "#E5B822"
+          "name": "Xanh nhạt",
+          "hex": "#A9D3EA",
+          "image": "https://product.hstatic.net/200000117085/product/xanhnhat_cabin5520_1_d9255d289619407fa30e4ce2733b4d24.jpg"
+        },
+        {
+          "name": "Xám",
+          "hex": "#8A9099",
+          "image": "https://product.hstatic.net/200000117085/product/xam_cabin5520_1_e2f6227ef02940588c3ee51d3140949e.jpg"
+        },
+        {
+          "name": "Đen",
+          "hex": "#1A1A1A",
+          "image": "https://product.hstatic.net/200000117085/product/den_cabin5520_1_352711af546c404190194e22dda122bc.jpg"
+        },
+        {
+          "name": "Xanh lá",
+          "hex": "#4C9A55",
+          "image": "https://product.hstatic.net/200000117085/product/xanhla_cabin5520_1_e50f697fcd564f2fb1e1fa8dc5cfac21.jpg"
         }
       ],
       "sizes": [
-        "S",
-        "M"
+        "S"
       ],
       "inStock": true,
       "isBestSeller": false,
-      "isNewArrival": true,
-      "category": "suitcase-soft",
-      "rating": 4.7,
-      "reviewCount": 48,
-      "description": "Tích hợp dây kéo đôi chống rạch trộm cùng ngăn mở rộng tăng thêm 25% sức chứa cho những chuyến đi mua sắm.",
+      "isNewArrival": false,
+      "category": "travel-bag",
+      "rating": 4.9,
+      "reviewCount": 63,
+      "description": "Vali kéo Aerostep cỡ Cabin 55/20, có 5 màu: Cam, Xanh nhạt, Xám, Đen, Xanh lá.",
       "specs": {
-        "material": "100% Nhựa PP dẻo chịu lực đàn hồi cao",
-        "weight": "2.5 kg",
-        "dimensions": "55 x 36 x 23 cm (+4cm nới rộng)",
-        "capacity": "43 Lít",
-        "wheels": "Bánh xe đôi bọc cao su giảm âm",
-        "lock": "Khóa TSA âm + Dây kéo đôi chống rạch",
-        "warranty": "7 năm"
+        "dimensions": "Cabin 55/20"
       }
     },
     {
       "id": 20,
-      "name": "Vali Nhựa PP Bamozo Bounce Max",
-      "slug": "vali-nhua-pp-bamozo-bounce-max",
-      "sku": "PP-BM-20",
-      "brand": "Bamozo",
-      "price": 950000,
-      "originalPrice": 1350000,
-      "discountPercent": 30,
+      "name": "Vali kéo Senna V3",
+      "slug": "vali-keo-senna-v3",
+      "sku": "VL-20",
+      "brand": "HOL",
+      "price": 1590000,
+      "originalPrice": 2070000,
+      "discountPercent": 23,
       "images": [
-        "https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85",
-        "https://images.unsplash.com/photo-1673505705673-9e2c09d388b8?w=800&auto=format&fit=crop&q=85"
+        "https://cdn.hstatic.net/products/200000117085/xanhnhat_cabin5520_1_c3b4ca81bf484280a167fa81e805ea81_a4d0c093b6c14995ae03c655029f0d5b.jpg",
+        "https://cdn.hstatic.net/products/200000117085/xam_cabin5520_1_5ebca118cc04434687555e3a026cbbb0_609b3e169bc445c9bbad858f5999dbc8.jpg",
+        "https://cdn.hstatic.net/products/200000117085/xanhla_cabin5520_1_42f43f12bf3746afa6ba52d7c85982a3_9d347a435bef46cd8101efaab5b3dc21.jpg"
       ],
       "colors": [
         {
-          "name": "Đen Carbon",
-          "hex": "#23272D"
+          "name": "Xanh nhạt",
+          "hex": "#A9D3EA",
+          "image": "https://cdn.hstatic.net/products/200000117085/xanhnhat_cabin5520_1_c3b4ca81bf484280a167fa81e805ea81_a4d0c093b6c14995ae03c655029f0d5b.jpg"
         },
         {
-          "name": "Xám Bạc",
-          "hex": "#AEB8C2"
+          "name": "Xám",
+          "hex": "#8A9099",
+          "image": "https://cdn.hstatic.net/products/200000117085/xam_cabin5520_1_5ebca118cc04434687555e3a026cbbb0_609b3e169bc445c9bbad858f5999dbc8.jpg"
+        },
+        {
+          "name": "Xanh lá",
+          "hex": "#4C9A55",
+          "image": "https://cdn.hstatic.net/products/200000117085/xanhla_cabin5520_1_42f43f12bf3746afa6ba52d7c85982a3_9d347a435bef46cd8101efaab5b3dc21.jpg"
         }
       ],
       "sizes": [
-        "S",
-        "M",
-        "L"
+        "S"
       ],
       "inStock": true,
       "isBestSeller": true,
-      "isNewArrival": false,
-      "category": "suitcase-soft",
-      "rating": 4.6,
-      "reviewCount": 162,
-      "description": "Dòng vali nhựa PP quốc dân bền bỉ, bề mặt nhám tổ ong hạn chế tối đa vết trầy xước khi va chạm.",
+      "isNewArrival": true,
+      "category": "travel-bag",
+      "rating": 4.5,
+      "reviewCount": 70,
+      "description": "Vali kéo Senna V3 cỡ Cabin 55/20, có 3 màu: Xanh nhạt, Xám, Xanh lá.",
       "specs": {
-        "material": "Nhựa Polypropylene (PP) nguyên chất",
-        "weight": "2.4 kg",
-        "dimensions": "54 x 35 x 21 cm",
-        "capacity": "37 Lít",
-        "wheels": "4 Bánh xe đôi xoay 360 độ",
-        "lock": "Khóa mã số 3 chữ số bảo mật",
-        "warranty": "3 năm"
+        "dimensions": "Cabin 55/20"
       }
     },
     {
       "id": 21,
-      "name": "Vali Nhựa PP Mr.Vui ToughGuard",
-      "slug": "vali-nhua-pp-mrvui-toughguard",
-      "sku": "PP-MV-21",
-      "brand": "Mr.Vui",
-      "price": 1090000,
-      "originalPrice": 1450000,
-      "discountPercent": 25,
+      "name": "Vali kéo Auckland",
+      "slug": "vali-keo-auckland",
+      "sku": "VL-21",
+      "brand": "HOL",
+      "price": 1890000,
+      "originalPrice": 2460000,
+      "discountPercent": 23,
       "images": [
-        "https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85",
-        "https://images.unsplash.com/photo-1673505705673-9e2c09d388b8?w=800&auto=format&fit=crop&q=85"
+        "https://product.hstatic.net/200000117085/product/vang_cabin53cm_1_2abc8381ea5349bbb64192029c59fbd0.jpg",
+        "https://product.hstatic.net/200000117085/product/xam_cabin53cm_1_3a5202e1eb01412c834b65f75508cd8f.jpg",
+        "https://product.hstatic.net/200000117085/product/xanhnhat_cabin53cm_1_620dcffde54644569f7701721d033649.jpg",
+        "https://product.hstatic.net/200000117085/product/den_cabin53cm_1_841170cedf1944558805d5b330515555.jpg"
       ],
       "colors": [
         {
-          "name": "Xanh Rêu",
-          "hex": "#5D6E47"
+          "name": "Vàng",
+          "hex": "#F2C230",
+          "image": "https://product.hstatic.net/200000117085/product/vang_cabin53cm_1_2abc8381ea5349bbb64192029c59fbd0.jpg"
         },
         {
-          "name": "Nâu Đất",
-          "hex": "#7D512D"
+          "name": "Xám",
+          "hex": "#8A9099",
+          "image": "https://product.hstatic.net/200000117085/product/xam_cabin53cm_1_3a5202e1eb01412c834b65f75508cd8f.jpg"
+        },
+        {
+          "name": "Xanh nhạt",
+          "hex": "#A9D3EA",
+          "image": "https://product.hstatic.net/200000117085/product/xanhnhat_cabin53cm_1_620dcffde54644569f7701721d033649.jpg"
+        },
+        {
+          "name": "Đen",
+          "hex": "#1A1A1A",
+          "image": "https://product.hstatic.net/200000117085/product/den_cabin53cm_1_841170cedf1944558805d5b330515555.jpg"
         }
       ],
       "sizes": [
-        "M",
-        "L"
+        "S"
       ],
       "inStock": true,
       "isBestSeller": false,
       "isNewArrival": false,
-      "category": "suitcase-soft",
-      "rating": 4.5,
-      "reviewCount": 67,
-      "description": "Thiết kế khỏe khoắn với đai chữ X cố định hành lý bên trong và ngăn lưới chống rơi đồ khi mở vali.",
+      "category": "travel-bag",
+      "rating": 4.6,
+      "reviewCount": 77,
+      "description": "Vali kéo Auckland cỡ Cabin 53 cm, có 4 màu: Vàng, Xám, Xanh nhạt, Đen.",
       "specs": {
-        "material": "100% Nhựa PP chịu lực cao",
-        "weight": "3.2 kg (Size M)",
-        "dimensions": "65 x 43 x 26 cm",
-        "capacity": "64 Lít",
-        "wheels": "Bánh xe đôi xoay đa hướng",
-        "lock": "Khóa số âm TSA",
-        "warranty": "4 năm chính hãng"
+        "dimensions": "Cabin 53 cm"
       }
     },
     {
       "id": 22,
-      "name": "Vali Nhựa PP Larita Pastel Cloud",
-      "slug": "vali-nhua-pp-larita-pastel-cloud",
-      "sku": "PP-LR-22",
-      "brand": "Larita",
+      "name": "Vali kéo Phenom",
+      "slug": "vali-keo-phenom",
+      "sku": "VL-22",
+      "brand": "HOL",
       "price": 1390000,
-      "originalPrice": 1850000,
-      "discountPercent": 25,
+      "originalPrice": 1810000,
+      "discountPercent": 23,
       "images": [
-        "https://images.unsplash.com/photo-1631729311503-6cdcfcf2bc93?w=800&auto=format&fit=crop&q=85",
-        "https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85"
+        "https://cdn.hstatic.net/products/200000117085/xanhduong_cabin5321_1_373151f98e3544618cd5e6fc85cb5dd0.jpg",
+        "https://cdn.hstatic.net/products/200000117085/cam_cabin5321_1_f358656052cc482fa4bb43e8236f106d.jpg",
+        "https://cdn.hstatic.net/products/200000117085/den_cabin5321_1_6fdcf34c8e364eeba3c4efb7bba076e4.jpg",
+        "https://cdn.hstatic.net/products/200000117085/trang_cabin5321_1_48cdad942d0644e08be2ee0d8c2d3172.jpg",
+        "https://cdn.hstatic.net/products/200000117085/xanhmint_cabin5321_1_bb844b0233ed41f28b9572d6f66b7679.jpg"
       ],
       "colors": [
         {
-          "name": "Kem Sữa",
-          "hex": "#EFE6D2"
+          "name": "Xanh dương",
+          "hex": "#2F6FB5",
+          "image": "https://cdn.hstatic.net/products/200000117085/xanhduong_cabin5321_1_373151f98e3544618cd5e6fc85cb5dd0.jpg"
         },
         {
-          "name": "Hồng Đào",
-          "hex": "#F39EB2"
+          "name": "Cam",
+          "hex": "#F28C28",
+          "image": "https://cdn.hstatic.net/products/200000117085/cam_cabin5321_1_f358656052cc482fa4bb43e8236f106d.jpg"
+        },
+        {
+          "name": "Đen",
+          "hex": "#1A1A1A",
+          "image": "https://cdn.hstatic.net/products/200000117085/den_cabin5321_1_6fdcf34c8e364eeba3c4efb7bba076e4.jpg"
+        },
+        {
+          "name": "Trắng",
+          "hex": "#F4F4F4",
+          "image": "https://cdn.hstatic.net/products/200000117085/trang_cabin5321_1_48cdad942d0644e08be2ee0d8c2d3172.jpg"
+        },
+        {
+          "name": "Xanh mint",
+          "hex": "#9ADBC0",
+          "image": "https://cdn.hstatic.net/products/200000117085/xanhmint_cabin5321_1_bb844b0233ed41f28b9572d6f66b7679.jpg"
         }
       ],
       "sizes": [
-        "S",
-        "M"
+        "S"
       ],
       "inStock": true,
-      "isBestSeller": true,
-      "isNewArrival": true,
-      "category": "suitcase-soft",
-      "rating": 4.9,
-      "reviewCount": 83,
-      "description": "Bảng màu pastel thời thượng, tích hợp giá đỡ ly nước phía sau và cổng sạc USB tiện dụng cho giới trẻ.",
+      "isBestSeller": false,
+      "isNewArrival": false,
+      "category": "travel-bag",
+      "rating": 4.7,
+      "reviewCount": 84,
+      "description": "Vali kéo Phenom cỡ Cabin 53/21, có 5 màu: Xanh dương, Cam, Đen, Trắng, Xanh mint.",
       "specs": {
-        "material": "100% Nhựa Polypropylene (PP) siêu nhẹ",
-        "weight": "2.5 kg",
-        "dimensions": "55 x 35 x 22 cm",
-        "capacity": "39 Lít",
-        "wheels": "8 Bánh xe xoay 360 độ chống ồn",
-        "lock": "Khóa số âm chuẩn TSA",
-        "warranty": "5 năm"
+        "dimensions": "Cabin 53/21"
       }
     },
     {
       "id": 23,
-      "name": "Vali Nhựa PC Bóng Gương Pisani Lumina",
-      "slug": "vali-nhua-pc-bong-guong-pisani-lumina",
-      "sku": "PC-PS-23",
-      "brand": "Pisani",
-      "price": 1990000,
-      "originalPrice": 2590000,
+      "name": "Vali kéo Metric",
+      "slug": "vali-keo-metric",
+      "sku": "VL-23",
+      "brand": "HOL",
+      "price": 1690000,
+      "originalPrice": 2200000,
       "discountPercent": 23,
       "images": [
-        "https://images.unsplash.com/photo-1670888691438-f4fcc1125e4b?w=800&auto=format&fit=crop&q=85",
-        "https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85"
+        "https://cdn.hstatic.net/products/200000117085/xanhduong_cabin53cm_1_6c40504678ff4822949383f415252242.jpg",
+        "https://cdn.hstatic.net/products/200000117085/xam_cabin53cm_1_7e512f35d8d94bb19842f3db3c4d9ce5.jpg",
+        "https://cdn.hstatic.net/products/200000117085/xanhla_cabin53cm_1_e84515aac7324a0586f1d8b8b0195b1b.jpg"
       ],
       "colors": [
         {
-          "name": "Xanh Dương Ánh Kim",
-          "hex": "#264973"
+          "name": "Xanh dương",
+          "hex": "#2F6FB5",
+          "image": "https://cdn.hstatic.net/products/200000117085/xanhduong_cabin53cm_1_6c40504678ff4822949383f415252242.jpg"
         },
         {
-          "name": "Hồng Ánh Ngọc",
-          "hex": "#EEA4B5"
+          "name": "Xám",
+          "hex": "#8A9099",
+          "image": "https://cdn.hstatic.net/products/200000117085/xam_cabin53cm_1_7e512f35d8d94bb19842f3db3c4d9ce5.jpg"
+        },
+        {
+          "name": "Xanh lá",
+          "hex": "#4C9A55",
+          "image": "https://cdn.hstatic.net/products/200000117085/xanhla_cabin53cm_1_e84515aac7324a0586f1d8b8b0195b1b.jpg"
         }
       ],
       "sizes": [
-        "S",
-        "M",
-        "L"
+        "S"
       ],
       "inStock": true,
-      "isBestSeller": true,
-      "isNewArrival": true,
+      "isBestSeller": false,
+      "isNewArrival": false,
       "category": "travel-bag",
-      "rating": 4.9,
-      "reviewCount": 95,
-      "description": "Chế tác từ 100% nhựa Polycarbonate (PC) nguyên chất phủ lớp chống tia UV giữ màu sắc luôn sáng bóng như mới.",
+      "rating": 4.8,
+      "reviewCount": 91,
+      "description": "Vali kéo Metric cỡ Cabin 53 cm, có 3 màu: Xanh dương, Xám, Xanh lá.",
       "specs": {
-        "material": "100% Nhựa Polycarbonate (PC) Bayer Đức",
-        "weight": "2.9 kg",
-        "dimensions": "55 x 36 x 23 cm",
-        "capacity": "40 Lít",
-        "wheels": "Bánh xe đôi Hinomoto êm ái",
-        "lock": "Khóa số âm chuẩn TSA",
-        "warranty": "10 năm"
+        "dimensions": "Cabin 53 cm"
       }
     },
     {
       "id": 24,
-      "name": "Vali Nhựa PC Larita CrystalWave",
-      "slug": "vali-nhua-pc-larita-crystalwave",
-      "sku": "PC-LR-24",
-      "brand": "Larita",
-      "price": 1650000,
-      "originalPrice": 2150000,
+      "name": "Vali kéo Ellen V2",
+      "slug": "vali-keo-ellen-v2",
+      "sku": "VL-24",
+      "brand": "HOL",
+      "price": 1190000,
+      "originalPrice": 1550000,
       "discountPercent": 23,
       "images": [
-        "https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85",
-        "https://images.unsplash.com/photo-1673505705673-9e2c09d388b8?w=800&auto=format&fit=crop&q=85"
+        "https://cdn.hstatic.net/products/200000117085/xanhnhat_cabin5520_1_5b84be2c4af64eb69c1fd64ffdf11e62_420e5a488350449ab8d275158a336b57.jpg",
+        "https://cdn.hstatic.net/products/200000117085/nau_cabin5520_1_41d053e0350549b99b54d037f05889c2_635a6eae83eb468f82b804d53c9717b3.jpg",
+        "https://cdn.hstatic.net/products/200000117085/xanhla_cabin5520_1_69b6a2161324478c8319c5d89f0b975c.jpg",
+        "https://cdn.hstatic.net/products/200000117085/xam_cabin5520_1_758540de2c5e467997cc1752cced475e.jpg"
       ],
       "colors": [
         {
-          "name": "Bạc Ngọc Trai",
-          "hex": "#C2CBD4"
+          "name": "Xanh nhạt",
+          "hex": "#A9D3EA",
+          "image": "https://cdn.hstatic.net/products/200000117085/xanhnhat_cabin5520_1_5b84be2c4af64eb69c1fd64ffdf11e62_420e5a488350449ab8d275158a336b57.jpg"
         },
         {
-          "name": "Vàng Nắng",
-          "hex": "#F3C638"
+          "name": "Nâu",
+          "hex": "#7A5230",
+          "image": "https://cdn.hstatic.net/products/200000117085/nau_cabin5520_1_41d053e0350549b99b54d037f05889c2_635a6eae83eb468f82b804d53c9717b3.jpg"
+        },
+        {
+          "name": "Xanh lá",
+          "hex": "#4C9A55",
+          "image": "https://cdn.hstatic.net/products/200000117085/xanhla_cabin5520_1_69b6a2161324478c8319c5d89f0b975c.jpg"
+        },
+        {
+          "name": "Xám",
+          "hex": "#8A9099",
+          "image": "https://cdn.hstatic.net/products/200000117085/xam_cabin5520_1_758540de2c5e467997cc1752cced475e.jpg"
         }
       ],
       "sizes": [
-        "S",
-        "M"
+        "S"
       ],
       "inStock": true,
       "isBestSeller": false,
       "isNewArrival": true,
       "category": "travel-bag",
-      "rating": 4.7,
-      "reviewCount": 54,
-      "description": "Họa tiết sóng nước 3D độc đáo trên nền nhựa PC dẻo dai, chịu nhiệt và chịu lực ép cực tốt trong khoang hành lý.",
+      "rating": 4.9,
+      "reviewCount": 98,
+      "description": "Vali kéo Ellen V2 cỡ Cabin 55/20, có 4 màu: Xanh nhạt, Nâu, Xanh lá, Xám.",
       "specs": {
-        "material": "100% Nhựa Polycarbonate (PC) cao cấp",
-        "weight": "2.8 kg",
-        "dimensions": "54 x 35 x 22 cm",
-        "capacity": "38 Lít",
-        "wheels": "8 Bánh xe xoay 360 độ bọc cao su",
-        "lock": "Khóa âm TSA chuẩn an ninh Mỹ",
-        "warranty": "7 năm"
+        "dimensions": "Cabin 55/20"
       }
     },
     {
       "id": 25,
-      "name": "Vali Nhựa PC Bamozo UrbanGlide",
-      "slug": "vali-nhua-pc-bamozo-urbanglide",
-      "sku": "PC-BM-25",
-      "brand": "Bamozo",
-      "price": 1390000,
-      "originalPrice": 1790000,
-      "discountPercent": 22,
+      "name": "Vali kéo Lethbridge",
+      "slug": "vali-keo-lethbridge",
+      "sku": "VL-25",
+      "brand": "HOL",
+      "price": 1490000,
+      "originalPrice": 1940000,
+      "discountPercent": 23,
       "images": [
-        "https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85",
-        "https://images.unsplash.com/photo-1673505705673-9e2c09d388b8?w=800&auto=format&fit=crop&q=85"
+        "https://cdn.hstatic.net/products/200000117085/nau_cabin5622_1_c59932b3c81e4fde82dbc48c6b316e99.jpg",
+        "https://cdn.hstatic.net/products/200000117085/xanhduong_cabin5622_1_d4c435eda6114ed58e348db933560235.jpg",
+        "https://cdn.hstatic.net/products/200000117085/den_cabin5622_1_b8899406c0c24ef58cd06c7bf2196701.jpg"
       ],
       "colors": [
         {
-          "name": "Đen Bóng",
-          "hex": "#1C2026"
+          "name": "Nâu",
+          "hex": "#7A5230",
+          "image": "https://cdn.hstatic.net/products/200000117085/nau_cabin5622_1_c59932b3c81e4fde82dbc48c6b316e99.jpg"
         },
         {
-          "name": "Xanh Lá Olive",
-          "hex": "#637345"
+          "name": "Xanh dương",
+          "hex": "#2F6FB5",
+          "image": "https://cdn.hstatic.net/products/200000117085/xanhduong_cabin5622_1_d4c435eda6114ed58e348db933560235.jpg"
+        },
+        {
+          "name": "Đen",
+          "hex": "#1A1A1A",
+          "image": "https://cdn.hstatic.net/products/200000117085/den_cabin5622_1_b8899406c0c24ef58cd06c7bf2196701.jpg"
         }
       ],
       "sizes": [
-        "S",
-        "M",
-        "L"
+        "S"
       ],
       "inStock": true,
       "isBestSeller": true,
       "isNewArrival": false,
       "category": "travel-bag",
-      "rating": 4.8,
-      "reviewCount": 109,
-      "description": "Tích hợp ngăn mở trước đựng laptop 15.6 inch tiện lợi cho dân công sở và người thường xuyên di chuyển bằng máy bay.",
+      "rating": 4.5,
+      "reviewCount": 105,
+      "description": "Vali kéo Lethbridge cỡ Cabin 56/22, có 3 màu: Nâu, Xanh dương, Đen.",
       "specs": {
-        "material": "Nhựa Polycarbonate (PC) 3 lớp chống va đập",
-        "weight": "3.1 kg",
-        "dimensions": "55 x 37 x 24 cm",
-        "capacity": "42 Lít",
-        "wheels": "Bánh xe đôi xoay 360 độ siêu mượt",
-        "lock": "Khóa đôi TSA bảo vệ cả 2 ngăn",
-        "warranty": "5 năm"
+        "dimensions": "Cabin 56/22"
       }
     },
     {
       "id": 26,
-      "name": "Vali Nhựa PC Mr.Vui Horizon Gloss",
-      "slug": "vali-nhua-pc-mrvui-horizon-gloss",
-      "sku": "PC-MV-26",
-      "brand": "Mr.Vui",
-      "price": 1490000,
-      "originalPrice": 1890000,
-      "discountPercent": 21,
+      "name": "Vali kéo Edinburgh II",
+      "slug": "vali-keo-edinburgh-ii",
+      "sku": "VL-26",
+      "brand": "HOL",
+      "price": 1790000,
+      "originalPrice": 2330000,
+      "discountPercent": 23,
       "images": [
-        "https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85",
-        "https://images.unsplash.com/photo-1673505705673-9e2c09d388b8?w=800&auto=format&fit=crop&q=85"
+        "https://cdn.hstatic.net/products/200000117085/do_cabin5321_1_8eeb754d63b94e989ba845a6db6adb15.jpg",
+        "https://cdn.hstatic.net/products/200000117085/nau_cabin5321_1_2a1fabf885954572984915db954e0442.jpg",
+        "https://cdn.hstatic.net/products/200000117085/den_cabin5321_1_19d4c6d2b3614cf38baecd67de755d1c.jpg",
+        "https://cdn.hstatic.net/products/200000117085/xanhduong_cabin5321_1_275de62282cc4436b5109c73730af27d.jpg",
+        "https://cdn.hstatic.net/products/200000117085/xanhla_cabin5321_1_382413a81f0f4224a5afbaa57111d8a3.jpg",
+        "https://cdn.hstatic.net/products/200000117085/hong_cabin5321_1_30baee91c59e49deac0963fa3d774471.jpg"
       ],
       "colors": [
         {
-          "name": "Nâu Cà Phê",
-          "hex": "#6F4828"
+          "name": "Đỏ",
+          "hex": "#D12B2B",
+          "image": "https://cdn.hstatic.net/products/200000117085/do_cabin5321_1_8eeb754d63b94e989ba845a6db6adb15.jpg"
         },
         {
-          "name": "Đỏ Đô",
-          "hex": "#8F2430"
+          "name": "Nâu",
+          "hex": "#7A5230",
+          "image": "https://cdn.hstatic.net/products/200000117085/nau_cabin5321_1_2a1fabf885954572984915db954e0442.jpg"
+        },
+        {
+          "name": "Đen",
+          "hex": "#1A1A1A",
+          "image": "https://cdn.hstatic.net/products/200000117085/den_cabin5321_1_19d4c6d2b3614cf38baecd67de755d1c.jpg"
+        },
+        {
+          "name": "Xanh dương",
+          "hex": "#2F6FB5",
+          "image": "https://cdn.hstatic.net/products/200000117085/xanhduong_cabin5321_1_275de62282cc4436b5109c73730af27d.jpg"
+        },
+        {
+          "name": "Xanh lá",
+          "hex": "#4C9A55",
+          "image": "https://cdn.hstatic.net/products/200000117085/xanhla_cabin5321_1_382413a81f0f4224a5afbaa57111d8a3.jpg"
+        },
+        {
+          "name": "Hồng",
+          "hex": "#EE8FAE",
+          "image": "https://cdn.hstatic.net/products/200000117085/hong_cabin5321_1_30baee91c59e49deac0963fa3d774471.jpg"
         }
       ],
       "sizes": [
-        "M",
-        "L"
+        "S"
       ],
       "inStock": true,
       "isBestSeller": false,
       "isNewArrival": false,
       "category": "travel-bag",
       "rating": 4.6,
-      "reviewCount": 47,
-      "description": "Vỏ nhựa PC nguyên sinh bền màu, nội thất chia 2 khoang lớn kèm túi chống thấm đựng đồ ướt riêng biệt.",
+      "reviewCount": 22,
+      "description": "Vali kéo Edinburgh II cỡ Cabin 53/21, có 6 màu: Đỏ, Nâu, Đen, Xanh dương, Xanh lá, Hồng.",
       "specs": {
-        "material": "100% Nhựa Polycarbonate (PC)",
-        "weight": "3.5 kg (Size M)",
-        "dimensions": "66 x 44 x 27 cm",
-        "capacity": "67 Lít",
-        "wheels": "8 Bánh xe giảm âm chịu tải cao",
-        "lock": "Khóa số âm TSA",
-        "warranty": "5 năm"
+        "dimensions": "Cabin 53/21"
       }
     },
     {
       "id": 27,
-      "name": "Vali Nhựa PC Pisani AeroPrism",
-      "slug": "vali-nhua-pc-pisani-aeroprism",
-      "sku": "PC-PS-27",
-      "brand": "Pisani",
-      "price": 2190000,
-      "originalPrice": 2750000,
-      "discountPercent": 20,
+      "name": "Vali kéo Skytrac",
+      "slug": "vali-keo-skytrac",
+      "sku": "VL-27",
+      "brand": "HOL",
+      "price": 1290000,
+      "originalPrice": 1680000,
+      "discountPercent": 23,
       "images": [
-        "https://images.unsplash.com/photo-1568571959361-3bffbad07499?w=800&auto=format&fit=crop&q=85",
-        "https://images.unsplash.com/photo-1673505705673-9e2c09d388b8?w=800&auto=format&fit=crop&q=85"
+        "https://cdn.hstatic.net/products/200000117085/xam_cabin5520_1_8b8265044a9a4887b99e005a7fad30f2_d5783c1090c74141a151896311f57e57.jpg",
+        "https://cdn.hstatic.net/products/200000117085/den_cabin5520_1_e3b7b678194a494dbb62e6528cd49cb4_8ddceb28a58c4f938b0ecf20ad3113b7.jpg",
+        "https://cdn.hstatic.net/products/200000117085/xanhduong_cabin5520_1_526f4781f6064a3c85d7192578d3ecd7_c711d7b55f664ad38aa8c8338a03d465.jpg",
+        "https://cdn.hstatic.net/products/200000117085/nau_cabin5520_1_1412edd3efef460cb81a9810cebad80d.jpg"
       ],
       "colors": [
         {
-          "name": "Be Kem",
-          "hex": "#E9DEC4"
+          "name": "Xám",
+          "hex": "#8A9099",
+          "image": "https://cdn.hstatic.net/products/200000117085/xam_cabin5520_1_8b8265044a9a4887b99e005a7fad30f2_d5783c1090c74141a151896311f57e57.jpg"
         },
         {
-          "name": "Xanh Dương",
-          "hex": "#284B78"
+          "name": "Đen",
+          "hex": "#1A1A1A",
+          "image": "https://cdn.hstatic.net/products/200000117085/den_cabin5520_1_e3b7b678194a494dbb62e6528cd49cb4_8ddceb28a58c4f938b0ecf20ad3113b7.jpg"
+        },
+        {
+          "name": "Xanh dương",
+          "hex": "#2F6FB5",
+          "image": "https://cdn.hstatic.net/products/200000117085/xanhduong_cabin5520_1_526f4781f6064a3c85d7192578d3ecd7_c711d7b55f664ad38aa8c8338a03d465.jpg"
+        },
+        {
+          "name": "Nâu",
+          "hex": "#7A5230",
+          "image": "https://cdn.hstatic.net/products/200000117085/nau_cabin5520_1_1412edd3efef460cb81a9810cebad80d.jpg"
         }
       ],
       "sizes": [
-        "S",
-        "M",
-        "L"
+        "S"
       ],
       "inStock": true,
-      "isBestSeller": true,
-      "isNewArrival": true,
+      "isBestSeller": false,
+      "isNewArrival": false,
       "category": "travel-bag",
-      "rating": 4.9,
-      "reviewCount": 61,
-      "description": "Bề mặt cắt vát kim cương sang trọng từ nhựa PC cao cấp, chống bám vân tay và chịu lực nén lên đến 100kg.",
+      "rating": 4.7,
+      "reviewCount": 29,
+      "description": "Vali kéo Skytrac cỡ Cabin 55/20, có 4 màu: Xám, Đen, Xanh dương, Nâu.",
       "specs": {
-        "material": "100% Polycarbonate (PC) nguyên sinh",
-        "weight": "2.9 kg",
-        "dimensions": "55 x 36 x 23 cm",
-        "capacity": "41 Lít",
-        "wheels": "Bánh xe đôi xoay 360 độ siêu êm",
-        "lock": "Khóa âm TSA + Khóa kéo đôi chống trộm",
-        "warranty": "10 năm"
+        "dimensions": "Cabin 55/20"
       }
     },
     {
       "id": 28,
-      "name": "Vali Vải Dù Siêu Nhẹ Pisani Voyager",
-      "slug": "vali-vai-du-sieu-nhe-pisani-voyager",
-      "sku": "FAB-PS-28",
-      "brand": "Pisani",
-      "price": 1790000,
-      "originalPrice": 2290000,
-      "discountPercent": 22,
+      "name": "Vali kéo Diazip",
+      "slug": "vali-keo-diazip",
+      "sku": "VL-28",
+      "brand": "HOL",
+      "price": 1590000,
+      "originalPrice": 2070000,
+      "discountPercent": 23,
       "images": [
-        "https://95stores.pk/cdn/shop/files/8_350dc049-9387-4beb-a4bf-18bfa5cb27d2.png?v=1748430727&width=1200"
+        "https://cdn.hstatic.net/products/200000117085/xanhduong_cabin5520_1_58fd0bd5921c4f838d69cde7e59df8d1_26ef6ac7c9f34e9eb7049bb65cbdf843.jpg",
+        "https://cdn.hstatic.net/products/200000117085/be_cabin5520_1_de76f2c287574a469cc6b8a82315312b_d9f2fd1a9f1448d48f831e16b7472590.jpg",
+        "https://cdn.hstatic.net/products/200000117085/nau_cabin5520_1_8460e0ba90d04e8193ffbdd32306521e_3c66a3e76dd54cdb8c1a108112e29daa.jpg",
+        "https://cdn.hstatic.net/products/200000117085/xanhla_cabin5520_1_0c8e1e84587e4cc699f234a12361a067_047df150c82947a88a914fc0a0f95970.jpg",
+        "https://cdn.hstatic.net/products/200000117085/vang_cabin5520_1_824deda0d7334cf9baa4e38d3f7d4c46_81ac93876539489e839a52b9df0fe3a4.jpg",
+        "https://cdn.hstatic.net/products/200000117085/den_cabin5520_1_e34226d0f1c149efbfa3ca46bfd5dad9_3cd40856c2cd4a27bd1c2905eca08d3a.jpg"
       ],
       "colors": [
         {
-          "name": "Đen Than",
-          "hex": "#1E2228"
+          "name": "Xanh dương",
+          "hex": "#2F6FB5",
+          "image": "https://cdn.hstatic.net/products/200000117085/xanhduong_cabin5520_1_58fd0bd5921c4f838d69cde7e59df8d1_26ef6ac7c9f34e9eb7049bb65cbdf843.jpg"
         },
         {
-          "name": "Xanh Navy",
-          "hex": "#223B60"
+          "name": "Be",
+          "hex": "#E4D3B3",
+          "image": "https://cdn.hstatic.net/products/200000117085/be_cabin5520_1_de76f2c287574a469cc6b8a82315312b_d9f2fd1a9f1448d48f831e16b7472590.jpg"
+        },
+        {
+          "name": "Nâu",
+          "hex": "#7A5230",
+          "image": "https://cdn.hstatic.net/products/200000117085/nau_cabin5520_1_8460e0ba90d04e8193ffbdd32306521e_3c66a3e76dd54cdb8c1a108112e29daa.jpg"
+        },
+        {
+          "name": "Xanh lá",
+          "hex": "#4C9A55",
+          "image": "https://cdn.hstatic.net/products/200000117085/xanhla_cabin5520_1_0c8e1e84587e4cc699f234a12361a067_047df150c82947a88a914fc0a0f95970.jpg"
+        },
+        {
+          "name": "Vàng",
+          "hex": "#F2C230",
+          "image": "https://cdn.hstatic.net/products/200000117085/vang_cabin5520_1_824deda0d7334cf9baa4e38d3f7d4c46_81ac93876539489e839a52b9df0fe3a4.jpg"
+        },
+        {
+          "name": "Đen",
+          "hex": "#1A1A1A",
+          "image": "https://cdn.hstatic.net/products/200000117085/den_cabin5520_1_e34226d0f1c149efbfa3ca46bfd5dad9_3cd40856c2cd4a27bd1c2905eca08d3a.jpg"
         }
       ],
       "sizes": [
-        "S",
-        "M",
-        "L"
+        "S"
       ],
       "inStock": true,
-      "isBestSeller": true,
-      "isNewArrival": false,
-      "category": "accessory",
+      "isBestSeller": false,
+      "isNewArrival": true,
+      "category": "travel-bag",
       "rating": 4.8,
-      "reviewCount": 78,
-      "description": "Vali vải Polyester 1680D trượt nước tối ưu, có khóa kéo nới rộng tăng 25% thể tích và 2 ngăn phụ mặt trước tiện lợi.",
+      "reviewCount": 36,
+      "description": "Vali kéo Diazip cỡ Cabin 55/20, có 6 màu: Xanh dương, Be, Nâu, Xanh lá, Vàng, Đen.",
       "specs": {
-        "material": "Vải Polyester 1680D phủ chống thấm trượt nước",
-        "weight": "2.7 kg",
-        "dimensions": "55 x 37 x 24 cm (+5cm nới rộng)",
-        "capacity": "46 Lít",
-        "wheels": "8 Bánh xe đôi xoay 360 độ",
-        "lock": "Khóa số TSA tiêu chuẩn quốc tế",
-        "warranty": "5 năm"
+        "dimensions": "Cabin 55/20"
       }
     },
     {
       "id": 29,
-      "name": "Vali Vải Canvas Cao Cấp Larita Metro",
-      "slug": "vali-vai-canvas-cao-cap-larita-metro",
-      "sku": "FAB-LR-29",
-      "brand": "Larita",
-      "price": 1450000,
-      "originalPrice": 1890000,
+      "name": "Vali trẻ em Sammies Dreams – Deer",
+      "slug": "vali-tre-em-sammies-dreams-deer",
+      "sku": "VL-29",
+      "brand": "HOL",
+      "price": 990000,
+      "originalPrice": 1290000,
       "discountPercent": 23,
       "images": [
-        "https://95stores.pk/cdn/shop/files/8_350dc049-9387-4beb-a4bf-18bfa5cb27d2.png?v=1748430727&width=1200"
+        "https://cdn.hstatic.net/products/200000117085/hong_cabin4917_1_7c4c3083a1a54b849158790c57f941a4_d81ffba5e84f4bf8956b425ed7dc8a91.jpg"
       ],
       "colors": [
         {
-          "name": "Xám Ghi",
-          "hex": "#8A949E"
-        },
-        {
-          "name": "Nâu Retro",
-          "hex": "#7B502B"
+          "name": "Hồng",
+          "hex": "#EE8FAE",
+          "image": "https://cdn.hstatic.net/products/200000117085/hong_cabin4917_1_7c4c3083a1a54b849158790c57f941a4_d81ffba5e84f4bf8956b425ed7dc8a91.jpg"
         }
       ],
       "sizes": [
-        "S",
-        "M"
+        "S"
       ],
       "inStock": true,
       "isBestSeller": false,
-      "isNewArrival": true,
-      "category": "accessory",
-      "rating": 4.7,
-      "reviewCount": 42,
-      "description": "Phong cách tối giản châu Âu với chất liệu vải Canvas dệt mật độ cao chống bám bụi, không lo nứt vỡ khi ký gửi.",
+      "isNewArrival": false,
+      "category": "travel-bag",
+      "rating": 4.9,
+      "reviewCount": 43,
+      "description": "Vali trẻ em Sammies Dreams – Deer cỡ Cabin 49/17, có 1 màu: Hồng.",
       "specs": {
-        "material": "Vải Canvas Polyester dệt dày chống rách",
-        "weight": "2.6 kg",
-        "dimensions": "54 x 36 x 23 cm",
-        "capacity": "42 Lít",
-        "wheels": "4 Bánh xe đôi xoay đa hướng",
-        "lock": "Khóa số âm TSA",
-        "warranty": "5 năm"
+        "dimensions": "Cabin 49/17"
       }
     },
     {
       "id": 30,
-      "name": "Vali Vải Dù Mr.Vui Classic Tour",
-      "slug": "vali-vai-du-mrvui-classic-tour",
-      "sku": "FAB-MV-30",
-      "brand": "Mr.Vui",
-      "price": 890000,
-      "originalPrice": 1190000,
-      "discountPercent": 25,
+      "name": "Vali trẻ em Sammies Dreams – Red Panda",
+      "slug": "vali-tre-em-sammies-dreams-red-panda",
+      "sku": "VL-30",
+      "brand": "HOL",
+      "price": 1090000,
+      "originalPrice": 1420000,
+      "discountPercent": 23,
       "images": [
-        "https://95stores.pk/cdn/shop/files/8_350dc049-9387-4beb-a4bf-18bfa5cb27d2.png?v=1748430727&width=1200"
+        "https://cdn.hstatic.net/products/200000117085/xanhnhat_cabin4917_1_fe316d81a1934aab9128eadfd681a057.jpg"
       ],
       "colors": [
         {
-          "name": "Đen",
-          "hex": "#1B1B1B"
-        },
-        {
-          "name": "Xanh Rêu",
-          "hex": "#5D6E48"
+          "name": "Xanh nhạt",
+          "hex": "#A9D3EA",
+          "image": "https://cdn.hstatic.net/products/200000117085/xanhnhat_cabin4917_1_fe316d81a1934aab9128eadfd681a057.jpg"
         }
       ],
       "sizes": [
-        "S",
-        "M",
-        "L"
+        "S"
       ],
       "inStock": true,
       "isBestSeller": true,
       "isNewArrival": false,
-      "category": "accessory",
-      "rating": 4.6,
-      "reviewCount": 134,
-      "description": "Vali vải truyền thống bền bỉ với khung định hình EVA chắc chắn, nhiều ngăn phụ tiện sắp xếp giấy tờ và phụ kiện.",
+      "category": "travel-bag",
+      "rating": 4.5,
+      "reviewCount": 50,
+      "description": "Vali trẻ em Sammies Dreams – Red Panda cỡ Cabin 49/17, có 1 màu: Xanh nhạt.",
       "specs": {
-        "material": "Vải bố Polyester 900D trượt nước",
-        "weight": "2.5 kg",
-        "dimensions": "54 x 35 x 22 cm",
-        "capacity": "40 Lít",
-        "wheels": "4 Bánh xe xoay 360 độ chịu lực",
-        "lock": "Khóa mã số 3 số",
-        "warranty": "3 năm chính hãng"
+        "dimensions": "Cabin 49/17"
       }
     },
     {
       "id": 31,
-      "name": "Vali Vải Chống Thấm Bamozo Nomad",
-      "slug": "vali-vai-chong-tham-bamozo-nomad",
-      "sku": "FAB-BM-31",
-      "brand": "Bamozo",
-      "price": 1250000,
-      "originalPrice": 1650000,
-      "discountPercent": 24,
+      "name": "Vali trẻ em Sammies Dreams – Kylo",
+      "slug": "vali-tre-em-sammies-dreams-kylo",
+      "sku": "VL-31",
+      "brand": "HOL",
+      "price": 1190000,
+      "originalPrice": 1550000,
+      "discountPercent": 23,
       "images": [
-        "https://95stores.pk/cdn/shop/files/8_350dc049-9387-4beb-a4bf-18bfa5cb27d2.png?v=1748430727&width=1200"
+        "https://cdn.hstatic.net/products/200000117085/xanhnhat_cabin4917_1_abf3530b8f6648218605da886549854a.jpg"
       ],
       "colors": [
         {
-          "name": "Be Sáng",
-          "hex": "#E6DBC2"
-        },
-        {
-          "name": "Xanh Dương",
-          "hex": "#284A75"
+          "name": "Xanh nhạt",
+          "hex": "#A9D3EA",
+          "image": "https://cdn.hstatic.net/products/200000117085/xanhnhat_cabin4917_1_abf3530b8f6648218605da886549854a.jpg"
         }
       ],
       "sizes": [
-        "M",
-        "L"
+        "S"
       ],
       "inStock": true,
       "isBestSeller": false,
-      "isNewArrival": true,
-      "category": "accessory",
-      "rating": 4.8,
-      "reviewCount": 51,
-      "description": "Sức chứa vượt trội nhờ khả năng co giãn linh hoạt của chất liệu vải Nylon Ballistic siêu bền, kèm ngăn mở rộng 5cm.",
+      "isNewArrival": false,
+      "category": "travel-bag",
+      "rating": 4.6,
+      "reviewCount": 57,
+      "description": "Vali trẻ em Sammies Dreams – Kylo cỡ Cabin 49/17, có 1 màu: Xanh nhạt.",
       "specs": {
-        "material": "Vải Nylon Ballistic chống thấm nước",
-        "weight": "3.3 kg (Size M)",
-        "dimensions": "66 x 43 x 27 cm (+5cm nới rộng)",
-        "capacity": "72 Lít",
-        "wheels": "8 Bánh xe đôi giảm chấn",
-        "lock": "Khóa số âm TSA",
-        "warranty": "5 năm"
+        "dimensions": "Cabin 49/17"
       }
     },
     {
       "id": 32,
-      "name": "Vali Vải Doanh Nhân Pisani Executive Pro",
-      "slug": "vali-vai-doanh-nhan-pisani-executive-pro",
-      "sku": "FAB-PS-32",
-      "brand": "Pisani",
-      "price": 2390000,
-      "originalPrice": 2950000,
-      "discountPercent": 19,
+      "name": "Vali kéo Motion",
+      "slug": "vali-keo-motion",
+      "sku": "VL-32",
+      "brand": "HOL",
+      "price": 1190000,
+      "originalPrice": 1550000,
+      "discountPercent": 23,
       "images": [
-        "https://95stores.pk/cdn/shop/files/8_350dc049-9387-4beb-a4bf-18bfa5cb27d2.png?v=1748430727&width=1200"
+        "https://product.hstatic.net/200000117085/product/vang_cabin54cm_1_b66a20aa936f42319e280d77a3cc78cb.jpg",
+        "https://product.hstatic.net/200000117085/product/xanhduong_cabin54cm_1_2d62e86e5f9947ce9b65c3a8bc8a928c.jpg",
+        "https://cdn.hstatic.net/products/200000117085/xanhla_cabin54cm_1_8e29e2d4ba8e40578d27a7856b05d3e9.jpg",
+        "https://cdn.hstatic.net/products/200000117085/hong_cabin54cm_1_431cf0af7e2641bd8727566cb72b869a.jpg"
       ],
       "colors": [
         {
-          "name": "Đen Tuyền",
-          "hex": "#121518"
+          "name": "Vàng",
+          "hex": "#F2C230",
+          "image": "https://product.hstatic.net/200000117085/product/vang_cabin54cm_1_b66a20aa936f42319e280d77a3cc78cb.jpg"
         },
         {
-          "name": "Xám Đậm",
-          "hex": "#4B525A"
+          "name": "Xanh dương",
+          "hex": "#2F6FB5",
+          "image": "https://product.hstatic.net/200000117085/product/xanhduong_cabin54cm_1_2d62e86e5f9947ce9b65c3a8bc8a928c.jpg"
+        },
+        {
+          "name": "Xanh lá",
+          "hex": "#4C9A55",
+          "image": "https://cdn.hstatic.net/products/200000117085/xanhla_cabin54cm_1_8e29e2d4ba8e40578d27a7856b05d3e9.jpg"
+        },
+        {
+          "name": "Hồng",
+          "hex": "#EE8FAE",
+          "image": "https://cdn.hstatic.net/products/200000117085/hong_cabin54cm_1_431cf0af7e2641bd8727566cb72b869a.jpg"
         }
       ],
       "sizes": [
-        "S",
-        "M"
+        "S"
+      ],
+      "inStock": true,
+      "isBestSeller": false,
+      "isNewArrival": true,
+      "category": "travel-bag",
+      "rating": 4.7,
+      "reviewCount": 64,
+      "description": "Vali kéo Motion cỡ Cabin 54 cm, có 4 màu: Vàng, Xanh dương, Xanh lá, Hồng.",
+      "specs": {
+        "dimensions": "Cabin 54 cm"
+      }
+    },
+    {
+      "id": 33,
+      "name": "Vali trẻ em Sammies Dreams – Starr",
+      "slug": "vali-tre-em-sammies-dreams-starr",
+      "sku": "VL-33",
+      "brand": "HOL",
+      "price": 990000,
+      "originalPrice": 1290000,
+      "discountPercent": 23,
+      "images": [
+        "https://cdn.hstatic.net/products/200000117085/nau_cabin4917_1_150f2ebf999d4cc9896494fe568f56b7.jpg"
+      ],
+      "colors": [
+        {
+          "name": "Nâu",
+          "hex": "#7A5230",
+          "image": "https://cdn.hstatic.net/products/200000117085/nau_cabin4917_1_150f2ebf999d4cc9896494fe568f56b7.jpg"
+        }
+      ],
+      "sizes": [
+        "S"
+      ],
+      "inStock": true,
+      "isBestSeller": false,
+      "isNewArrival": false,
+      "category": "travel-bag",
+      "rating": 4.8,
+      "reviewCount": 71,
+      "description": "Vali trẻ em Sammies Dreams – Starr cỡ Cabin 49/17, có 1 màu: Nâu.",
+      "specs": {
+        "dimensions": "Cabin 49/17"
+      }
+    },
+    {
+      "id": 34,
+      "name": "Vali kéo Securitech Patrol",
+      "slug": "vali-keo-securitech-patrol",
+      "sku": "VL-34",
+      "brand": "HOL",
+      "price": 1790000,
+      "originalPrice": 2330000,
+      "discountPercent": 23,
+      "images": [
+        "https://cdn.hstatic.net/products/200000117085/xam_cabin5522_1_d2a847700e984b0f847962c6f08bb960.jpg",
+        "https://cdn.hstatic.net/products/200000117085/xanhduong_cabin5522_1_04be29e15e1249b1bc05d189defecb33.jpg"
+      ],
+      "colors": [
+        {
+          "name": "Xám",
+          "hex": "#8A9099",
+          "image": "https://cdn.hstatic.net/products/200000117085/xam_cabin5522_1_d2a847700e984b0f847962c6f08bb960.jpg"
+        },
+        {
+          "name": "Xanh dương",
+          "hex": "#2F6FB5",
+          "image": "https://cdn.hstatic.net/products/200000117085/xanhduong_cabin5522_1_04be29e15e1249b1bc05d189defecb33.jpg"
+        }
+      ],
+      "sizes": [
+        "S"
+      ],
+      "inStock": true,
+      "isBestSeller": false,
+      "isNewArrival": false,
+      "category": "travel-bag",
+      "rating": 4.9,
+      "reviewCount": 78,
+      "description": "Vali kéo Securitech Patrol cỡ Cabin 55/22, có 2 màu: Xám, Xanh dương.",
+      "specs": {
+        "dimensions": "Cabin 55/22"
+      }
+    },
+    {
+      "id": 35,
+      "name": "Vali kéo La Follette",
+      "slug": "vali-keo-la-follette",
+      "sku": "VL-35",
+      "brand": "HOL",
+      "price": 1290000,
+      "originalPrice": 1680000,
+      "discountPercent": 23,
+      "images": [
+        "https://cdn.hstatic.net/products/200000117085/xanhduong_cabin5220_1_0ec13e4d171c474ca297503502c99532.jpg",
+        "https://cdn.hstatic.net/products/200000117085/xam_cabin5220_1_98c9ca8c4b2844458d8bddb8504ef500.jpg",
+        "https://cdn.hstatic.net/products/200000117085/den_cabin5220_1_e6c74d8f0750464eb52beb6f87573c4a.jpg"
+      ],
+      "colors": [
+        {
+          "name": "Xanh dương",
+          "hex": "#2F6FB5",
+          "image": "https://cdn.hstatic.net/products/200000117085/xanhduong_cabin5220_1_0ec13e4d171c474ca297503502c99532.jpg"
+        },
+        {
+          "name": "Xám",
+          "hex": "#8A9099",
+          "image": "https://cdn.hstatic.net/products/200000117085/xam_cabin5220_1_98c9ca8c4b2844458d8bddb8504ef500.jpg"
+        },
+        {
+          "name": "Đen",
+          "hex": "#1A1A1A",
+          "image": "https://cdn.hstatic.net/products/200000117085/den_cabin5220_1_e6c74d8f0750464eb52beb6f87573c4a.jpg"
+        }
+      ],
+      "sizes": [
+        "S"
       ],
       "inStock": true,
       "isBestSeller": true,
-      "isNewArrival": true,
-      "category": "accessory",
-      "rating": 4.9,
-      "reviewCount": 64,
-      "description": "Tích hợp ngăn chống sốc chuyên biệt cho laptop 16 inch và iPad ở mặt trước, vải Cordura siêu bền chuyên dụng cho doanh nhân.",
+      "isNewArrival": false,
+      "category": "travel-bag",
+      "rating": 4.5,
+      "reviewCount": 85,
+      "description": "Vali kéo La Follette cỡ Cabin 52/20, có 3 màu: Xanh dương, Xám, Đen.",
       "specs": {
-        "material": "Vải Cordura 1680D chống mài mòn và trượt nước",
-        "weight": "3.0 kg",
-        "dimensions": "55 x 37 x 23 cm",
-        "capacity": "44 Lít",
-        "wheels": "Bánh xe đôi Hinomoto Nhật Bản",
-        "lock": "Khóa đôi TSA bảo vệ cả ngăn laptop",
-        "warranty": "7 năm chính hãng"
+        "dimensions": "Cabin 52/20"
+      }
+    },
+    {
+      "id": 36,
+      "name": "Vali kéo Little Curio 47/16 AM",
+      "slug": "vali-keo-little-curio-47-16-am",
+      "sku": "VL-36",
+      "brand": "HOL",
+      "price": 1590000,
+      "originalPrice": 2070000,
+      "discountPercent": 23,
+      "images": [
+        "https://product.hstatic.net/200000117085/product/vang_cabin4716_1_dee1f3fd2d0c474f90232d512f4846c6.jpg",
+        "https://cdn.hstatic.net/products/200000117085/xanhduong_cabin4716_1_b5cff5dde9f244759086af7281f74020.jpg",
+        "https://product.hstatic.net/200000117085/product/hong_cabin4716_1_07bf68d2ef4a4d94aedfd01f5aada932.jpg",
+        "https://cdn.hstatic.net/products/200000117085/xanhnhat_cabin4716_1_f013712f6b1c4e6584e6eb7887c4e938.jpg"
+      ],
+      "colors": [
+        {
+          "name": "Vàng",
+          "hex": "#F2C230",
+          "image": "https://product.hstatic.net/200000117085/product/vang_cabin4716_1_dee1f3fd2d0c474f90232d512f4846c6.jpg"
+        },
+        {
+          "name": "Xanh dương",
+          "hex": "#2F6FB5",
+          "image": "https://cdn.hstatic.net/products/200000117085/xanhduong_cabin4716_1_b5cff5dde9f244759086af7281f74020.jpg"
+        },
+        {
+          "name": "Hồng",
+          "hex": "#EE8FAE",
+          "image": "https://product.hstatic.net/200000117085/product/hong_cabin4716_1_07bf68d2ef4a4d94aedfd01f5aada932.jpg"
+        },
+        {
+          "name": "Xanh nhạt",
+          "hex": "#A9D3EA",
+          "image": "https://cdn.hstatic.net/products/200000117085/xanhnhat_cabin4716_1_f013712f6b1c4e6584e6eb7887c4e938.jpg"
+        }
+      ],
+      "sizes": [
+        "S"
+      ],
+      "inStock": true,
+      "isBestSeller": false,
+      "isNewArrival": true,
+      "category": "travel-bag",
+      "rating": 4.6,
+      "reviewCount": 92,
+      "description": "Vali kéo Little Curio 47/16 AM cỡ Cabin 47/16, có 4 màu: Vàng, Xanh dương, Hồng, Xanh nhạt.",
+      "specs": {
+        "dimensions": "Cabin 47/16"
       }
     }
   ]

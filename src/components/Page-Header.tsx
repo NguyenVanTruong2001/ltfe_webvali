@@ -234,23 +234,8 @@ export default function PageHeader({ current }: { current?: string }) {
                                             <p className="megaTitle">Chọn thương hiệu</p>
                                             <ul>
                                                 <li>
-                                                    <Link to="/products?brand=pisani" onClick={closeMegaMenu}>
-                                                        Pisani
-                                                    </Link>
-                                                </li>
-                                                <li>
-                                                    <Link to="/products?brand=larita" onClick={closeMegaMenu}>
-                                                        Larita
-                                                    </Link>
-                                                </li>
-                                                <li>
-                                                    <Link to="/products?brand=bamozo" onClick={closeMegaMenu}>
-                                                        Bamozo
-                                                    </Link>
-                                                </li>
-                                                <li>
-                                                    <Link to="/products?brand=mrvui" onClick={closeMegaMenu}>
-                                                        Mr.Vui
+                                                    <Link to="/products?brand=hol" onClick={closeMegaMenu}>
+                                                        HOL
                                                     </Link>
                                                 </li>
                                             </ul>

@@ -9,7 +9,7 @@ import {
     selectCompareIds,
     selectCompareNotice,
 } from "../../store/compareSlice.ts";
-import {Products} from "../../dataset/Products.tsx";
+import {useProducts} from "../../hooks/useProducts.ts";
 import { formatPrice } from "../../lib/productList/format.ts";
 
 export default function CompareBar() {
@@ -17,6 +17,7 @@ export default function CompareBar() {
     const dispatch = useAppDispatch();
     const compareIds = useAppSelector(selectCompareIds);
     const notice = useAppSelector(selectCompareNotice);
+    const {products} = useProducts();
 
     useEffect(() => {
         if (!notice) return;
@@ -29,7 +30,7 @@ export default function CompareBar() {
     }
 
     const selectedProducts = compareIds
-        .map((id) => Products.find((p) => p.id === id))
+        .map((id) => products.find((p) => p.id === id))
         .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
     return (

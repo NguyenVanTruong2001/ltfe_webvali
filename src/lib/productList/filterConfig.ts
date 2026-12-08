@@ -103,10 +103,7 @@ export const FILTER_GROUPS: FilterGroup[] = [
         title: 'Thương hiệu',
         input: 'checkbox',
         options: [
-            {value: 'pisani', label: 'Pisani', test: (p) => p.brand === 'Pisani'},
-            {value: 'larita', label: 'Larita', test: (p) => p.brand === 'Larita'},
-            {value: 'bamozo', label: 'Bamozo', test: (p) => p.brand === 'Bamozo'},
-            {value: 'mrvui', label: 'Mr.Vui', test: (p) => p.brand === 'Mr.Vui'},
+            {value: 'hol', label: 'HOL', test: (p) => p.brand === 'HOL'},
         ],
     },
     {
