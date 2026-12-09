@@ -3,6 +3,8 @@ import {reviewEligibility} from '../lib/orders/eligibility.ts'
 import type {ReviewEligibility} from '../lib/orders/eligibility.ts'
 import {SEED_ORDERS} from '../lib/orders/seed.ts'
 import {ordersApi} from '../services/ordersApi.ts'
+import {adjustProductsStock} from '../services/productService.ts'
+import {syncUpdatedProducts} from './productsSlice.ts'
 import type {OrderInterface} from '../dataset/Orders.tsx'
 
 export interface OrdersState {
@@ -15,13 +17,51 @@ export const fetchOrders = createAsyncThunk('orders/fetchOrders', async () => {
     return await ordersApi.fetchOrders()
 })
 
-export const createOrderAsync = createAsyncThunk('orders/createOrder', async (order: OrderInterface) => {
-    return await ordersApi.createOrder(order)
-})
+export const createOrderAsync = createAsyncThunk(
+    'orders/createOrder',
+    async (order: OrderInterface, {dispatch}) => {
+        const adjustments = order.items.map((item) => ({
+            productId: Number(item.productId),
+            delta: -Math.abs(item.quantity),
+        }))
 
-export const cancelOrderAsync = createAsyncThunk('orders/cancelOrder', async (code: string) => {
-    return await ordersApi.cancelOrder(code)
-})
+        const updatedProducts = await adjustProductsStock(adjustments)
+        if (updatedProducts.length > 0) {
+            dispatch(syncUpdatedProducts(updatedProducts))
+        }
+
+        try {
+            return await ordersApi.createOrder(order)
+        } catch (err) {
+
+            const rollback = adjustments.map((a) => ({productId: a.productId, delta: -a.delta}))
+            const restored = await adjustProductsStock(rollback).catch(() => [])
+            if (restored.length > 0) {
+                dispatch(syncUpdatedProducts(restored))
+            }
+            throw err
+        }
+    },
+)
+
+export const cancelOrderAsync = createAsyncThunk(
+    'orders/cancelOrder',
+    async (code: string, {dispatch}) => {
+        const cancelledOrder = await ordersApi.cancelOrder(code)
+
+        const adjustments = cancelledOrder.items.map((item) => ({
+            productId: Number(item.productId),
+            delta: Math.abs(item.quantity),
+        }))
+
+        const updatedProducts = await adjustProductsStock(adjustments)
+        if (updatedProducts.length > 0) {
+            dispatch(syncUpdatedProducts(updatedProducts))
+        }
+
+        return cancelledOrder
+    },
+)
 
 const ordersSlice = createSlice({
     name: 'orders',
