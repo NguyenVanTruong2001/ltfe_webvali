@@ -13,6 +13,7 @@ import {isPurchasable, lineTotal, variantLabel} from "../../lib/cart/pricing.ts"
 import type {OrderInterface, PaymentMethod, ShippingMethod} from "../../dataset/Orders.tsx";
 import {generateOrderCode} from "../../lib/orders/code.ts";
 import {VIETNAM_LOCATIONS} from "../../lib/checkout/locations.ts";
+import {getSession} from "../account/session.ts";
 
 const EXPRESS_SURCHARGE = 30000;
 
@@ -21,15 +22,16 @@ export default function CheckoutPage() {
     const dispatch = useAppDispatch();
     const orders = useAppSelector(selectOrders);
     const {entries, totals, voucherCode} = useCartEntries();
+    const session = useMemo(() => getSession(), []);
 
     const purchasableEntries = useMemo(
         () => entries.filter(isPurchasable),
         [entries]
     );
 
-    const [fullName, setFullName] = useState("");
-    const [phone, setPhone] = useState("");
-    const [email, setEmail] = useState("");
+    const [fullName, setFullName] = useState(session?.user.fullname ?? "");
+    const [phone, setPhone] = useState(session?.user.telephone ?? "");
+    const [email, setEmail] = useState(session?.user.email ?? "");
     const [province, setProvince] = useState("");
     const [district, setDistrict] = useState("");
     const [ward, setWard] = useState("");
@@ -69,9 +71,11 @@ export default function CheckoutPage() {
         setIsSubmitting(true);
         setSubmitError(null);
 
+        const currentSession = getSession();
         const code = generateOrderCode(orders.map((order) => order.code));
         const newOrder: OrderInterface = {
             code,
+            userId: currentSession?.user.id,
             placedAt: new Date().toISOString(),
             status: "pending",
             items: purchasableEntries.map((entry) => ({
