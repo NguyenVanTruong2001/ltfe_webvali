@@ -1,4 +1,5 @@
 import {createAsyncThunk, createSlice} from '@reduxjs/toolkit'
+import type {PayloadAction} from '@reduxjs/toolkit'
 import {fetchProducts} from '../services/productService.ts'
 import type {ProductInterface} from '../dataset/Products.tsx'
 
@@ -21,7 +22,16 @@ export const loadProducts = createAsyncThunk<ProductInterface[], void, {state: {
 const productsSlice = createSlice({
     name: 'products',
     initialState,
-    reducers: {},
+    reducers: {
+        syncUpdatedProducts(state, action: PayloadAction<ProductInterface[]>) {
+            for (const updated of action.payload) {
+                const idx = state.items.findIndex((p) => Number(p.id) === Number(updated.id))
+                if (idx !== -1) {
+                    state.items[idx] = updated
+                }
+            }
+        },
+    },
     extraReducers: (builder) => {
         builder
             .addCase(loadProducts.pending, (state) => {
@@ -39,6 +49,7 @@ const productsSlice = createSlice({
     },
 })
 
+export const {syncUpdatedProducts} = productsSlice.actions
 export default productsSlice.reducer
 
 type WithProducts = {products: ProductsState}
