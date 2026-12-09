@@ -1,16 +1,17 @@
 import AdminPageHeader from "./AdminPage-Header.tsx";
 import {useState} from "react";
 import {formatPrice} from "../../lib/productList/format.ts";
-import {OrdersData, type OrderInterface} from "../../dataset/Orders.tsx";
+import {type OrderInterface, OrdersData, type OrderStatus} from "../../dataset/Orders.tsx";
 import {formatOrderDate} from "../../lib/orders/history.ts";
 import {ORDER_STATUS_MAP} from "./DashboardCharts.tsx";
 
 export default function OrderManagement() {
+    const [orders, setOrders] = useState(OrdersData);
     const [searchTerm, setSearchTerm] = useState('');
     const [statusFilter, setStatusFilter] = useState('all');
     const [selectedOrder, setSelectedOrder] = useState<OrderInterface>(null);
 
-    const filteredOrders = OrdersData.filter((o: OrderInterface) => {
+    const filteredOrders = orders.filter((o: OrderInterface) => {
         const matchStatus = statusFilter === 'all' || o.status === statusFilter;
         const matchQuery =
             o.code.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -18,6 +19,34 @@ export default function OrderManagement() {
             (o.customer?.phone ?? "").includes(searchTerm);
         return matchStatus && matchQuery;
     });
+    const updateOrderStatus = (orderCode: string, status: OrderStatus) => {
+        const deliveredAt = new Date().toISOString()
+        setOrders((prev) => {
+            return prev.map((o) => {
+                if (o.code !== orderCode) return o;
+                return {
+                    ...o,
+                    status: status,
+                    deliveredAt:
+                        status === "delivered"
+                            ? o.deliveredAt ?? deliveredAt
+                            : (status === "cancelled" ? o.deliveredAt : ""),
+                };
+            });
+        });
+
+        setSelectedOrder((prev) => {
+            if (!prev || prev.code !== orderCode) return prev;
+            return {
+                ...prev,
+                status: status,
+                deliveredAt:
+                    status === "delivered"
+                        ? prev.deliveredAt ?? deliveredAt
+                        : (status === "cancelled" ? prev.deliveredAt : ""),
+            };
+        });
+    };
 
     return (
         <>
@@ -110,6 +139,7 @@ export default function OrderManagement() {
                                                 className="sortSelect"
                                                 style={{ height: 36, fontSize: 13 }}
                                                 value={order.status}
+                                                onChange={(e) => updateOrderStatus(order.code, e.target.value as OrderStatus)}
                                             >
                                                 <option value="pending">Chờ xác nhận</option>
                                                 <option value="shipping">Đang giao hàng</option>
