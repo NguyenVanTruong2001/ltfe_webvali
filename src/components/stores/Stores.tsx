@@ -20,7 +20,7 @@ export default function Stores() {
     const filteredStores = useMemo(() => {
         const normalizedKeyword = normalize(keyword.trim());
 
-        return StoresData.filter((store: any) => {
+        return StoresData.filter((store) => {
             const matchedCity = !selectedCity || store.cityCode === selectedCity;
             const searchableContent = `${store.name} ${store.cityName} ${store.address}`;
             const matchedKeyword = !normalizedKeyword || normalize(searchableContent).includes(normalizedKeyword);
@@ -74,7 +74,7 @@ export default function Stores() {
                     </div>
                     {filteredStores.length > 0 ? (
                     <ul className="storeList" id="storeList">
-                        {filteredStores.map((store: any) => (
+                        {filteredStores.map((store) => (
                         <li key={store.id} className="storeCard" data-city={store.cityCode}>
                             <h2 className="storeName">{store.name}</h2>
                             <p className="storeCity">{store.cityName}</p>

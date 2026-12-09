@@ -117,7 +117,7 @@ export const Register: React.FC<RegisterProps> = ({onNav, onAuthSuccess}) => {
         return true;
     };
 
-    const handleSubmit = (event: React.SubmitEvent<HTMLFormElement>) => {
+    const handleSubmit = async (event: React.SubmitEvent<HTMLFormElement>) => {
         event.preventDefault();
         if (isLoading) return;
 
@@ -145,29 +145,27 @@ export const Register: React.FC<RegisterProps> = ({onNav, onAuthSuccess}) => {
 
         setIsLoading(true);
 
-        setTimeout(() => {
-            const result = register({
-                fullname,
-                email,
-                phone,
-                password,
-                remember: true,
-            });
+        const result = await register({
+            fullname,
+            email,
+            phone,
+            password,
+            remember: true,
+        });
 
-            if (!result.isSuccess || !result.session || !result.redirection) {
-                setIsLoading(false);
-                setFormStatus(result.message || "Đăng ký không thành công. Vui lòng thử lại.");
-                return;
-            }
+        if (!result.isSuccess || !result.session || !result.redirection) {
+            setIsLoading(false);
+            setFormStatus(result.message || "Đăng ký không thành công. Vui lòng thử lại.");
+            return;
+        }
 
-            onAuthSuccess?.(result);
+        onAuthSuccess?.(result);
 
-            if (onNav) {
-                onNav(result.redirection, result.session);
-            } else {
-                window.location.assign(result.redirection);
-            }
-        }, 1000);
+        if (onNav) {
+            onNav(result.redirection, result.session);
+        } else {
+            window.location.assign(result.redirection);
+        }
     };
 
     return (

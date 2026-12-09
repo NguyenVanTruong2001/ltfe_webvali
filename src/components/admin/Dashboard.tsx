@@ -1,13 +1,19 @@
 import AdminPageHeader from "./AdminPage-Header.tsx";
-import {useMemo, useState} from "react";
+import {useEffect, useMemo, useState} from "react";
 import {useProducts} from "../../hooks/useProducts.ts";
-import {UsersData} from "../../dataset/Users.tsx";
+import type {UsersInterface} from "../../dataset/Users.tsx";
+import {usersApi} from "../../services/usersApi.ts";
 import {OrdersData, type OrderStatus} from "../../dataset/Orders.tsx";
 import {formatPrice} from "../../lib/productList/format.ts";
 import {DashboardCharts, type ReviewInterface} from "./DashboardCharts.tsx";
 
 export default function AdminPage() {
-    const [users, ] = useState(UsersData);
+    const [users, setUsers] = useState<UsersInterface[]>([]);
+    useEffect(() => {
+        const controller = new AbortController();
+        usersApi.fetchUsers(controller.signal).then(setUsers).catch(() => {});
+        return () => controller.abort();
+    }, []);
     const [orders, setOrders] = useState(OrdersData);
     const {products} = useProducts();
     const reviews = useMemo<ReviewInterface[]>(() => {

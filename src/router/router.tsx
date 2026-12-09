@@ -25,6 +25,7 @@ import AboutUs from "../components/aboutus/AboutUs.tsx";
 import Stores from "../components/stores/Stores.tsx";
 import Register from "../components/account/Register.tsx";
 import LogIn from "../components/account/LogIn.tsx";
+import AccountPage from "../components/account/AccountPage.tsx";
 import AdminDashboard from "../components/admin/Dashboard.tsx";
 import ProtectedRoute from "./ProtectedRoute.tsx";
 import ProductManagement from "../components/admin/ProductManagement.tsx";
@@ -43,6 +44,14 @@ export const router = createBrowserRouter([
             { path: "news", element: <News /> },
             { path: "register", element: <Register /> },
             { path: "login", element: <LogIn /> },
+            {
+                path: "account",
+                element: (
+                    <ProtectedRoute allowedRoles={["User", "Admin"]}>
+                        <AccountPage />
+                    </ProtectedRoute>
+                ),
+            },
             {
                 path: "admin/dashboard",
                 element: (

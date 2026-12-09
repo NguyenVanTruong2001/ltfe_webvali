@@ -1,4 +1,6 @@
-export default function NewsItem({News}: {News: any}) {
+import type {NewsInterface} from "../../dataset/News.tsx";
+
+export default function NewsItem({News}: {News: NewsInterface}) {
     return (
         <>
             <li className="newsCard" data-topic="size">

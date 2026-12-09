@@ -1,34 +1,40 @@
 import AdminPageHeader from "./AdminPage-Header.tsx";
 import {type Role, type UsersInterface} from "../../dataset/Users.tsx";
-import React, {useState} from "react";
-import {getSession, REGISTER_STORAGE} from "../account/session.ts";
-import {getAllUsers} from "../account/authentication.ts";
+import React, {useEffect, useState} from "react";
+import {getSession} from "../account/session.ts";
+import {usersApi} from "../../services/usersApi.ts";
 
 export default function UserManagement() {
     const currentUserId = getSession()?.user.id;
-    const [selectedUser, setSelectedUser] = useState<UsersInterface>(null);
+    const [selectedUser, setSelectedUser] = useState<UsersInterface | null>(null);
     const [searchTerm, setSearchTerm] = useState("");
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [users, setUsers] = useState(() => {
+    const [users, setUsers] = useState<UsersInterface[]>([]);
+    const [error, setError] = useState("");
+
+    useEffect(() => {
+        const controller = new AbortController();
+        usersApi.fetchUsers(controller.signal)
+            .then(setUsers)
+            .catch((err) => {
+                if (!controller.signal.aborted && err?.code !== "ERR_CANCELED")
+                    setError("Không tải được danh sách người dùng. Hãy chạy `npm run api`.");
+            });
+        return () => controller.abort();
+    }, []);
+
+    const runApi = async (action: () => Promise<void>): Promise<boolean> => {
         try {
-            const saveUser = sessionStorage.getItem(REGISTER_STORAGE);
-            if (saveUser) {
-                const parsed = JSON.parse(saveUser);
-                if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-            }
-        } catch {}
-        return getAllUsers();
-    });
-    const syncUsers = (updater: (prev: UsersInterface[]) => UsersInterface[]) => {
-        setUsers((prev) => {
-            const next = updater(prev);
-            try {
-                sessionStorage.setItem(REGISTER_STORAGE, JSON.stringify(next));
-            } catch {}
-            return next;
-        });
+            setError("");
+            await action();
+            return true;
+        } catch {
+            setError("Thao tác thất bại. Hãy kiểm tra json-server (`npm run api`).");
+            return false;
+        }
     };
-    const [editingUser, setEditingUser] = useState<Partial<UsersInterface>>(null);
+
+    const [editingUser, setEditingUser] = useState<Partial<UsersInterface> | null>(null);
     const filteredUsers = users.filter(
         (u) =>
             u.fullname.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -52,7 +58,7 @@ export default function UserManagement() {
         setIsModalOpen(true);
     };
 
-    const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
+    const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
         if (!editingUser) return;
 
@@ -65,19 +71,20 @@ export default function UserManagement() {
         if (!trimmedFullname || !trimmedEmail || !trimmedTelephone) return;
 
         if (editingUser.id !== undefined) {
-            syncUsers((prev) =>
-                prev.map((u) => {
-                    if (u.id !== editingUser.id) return u;
-                    return {
-                        ...u,
-                        fullname: trimmedFullname,
-                        email: trimmedEmail,
-                        telephone: trimmedTelephone,
-                        password: trimmedPassword.trim() ? trimmedPassword : u.password,
-                        role: u.id === currentUserId ? u.role : role,
-                    };
-                })
-            );
+            const target = users.find((u) => u.id === editingUser.id);
+            if (!target) return;
+            const patch = {
+                fullname: trimmedFullname,
+                email: trimmedEmail,
+                telephone: trimmedTelephone,
+                password: trimmedPassword.trim() ? trimmedPassword : target.password,
+                role: target.id === currentUserId ? target.role : role,
+            };
+            const ok = await runApi(async () => {
+                const saved = await usersApi.updateUser(target.id, patch);
+                setUsers((prev) => prev.map((u) => (u.id === saved.id ? saved : u)));
+            });
+            if (!ok) return;
 
             if (selectedUser?.id === editingUser.id) {
                 setSelectedUser((prev) =>
@@ -95,24 +102,29 @@ export default function UserManagement() {
             }
         } else {
             if (!trimmedPassword.trim()) return;
-            const nextId = users.length > 0 ? Math.max(...users.map((u) => u.id)) + 1 : 1;
-            const createdUser: UsersInterface = {
-                id: nextId,
-                fullname: trimmedFullname,
-                email: trimmedEmail,
-                telephone: trimmedTelephone,
-                password: trimmedPassword,
-                role,
-            };
-            syncUsers((prev) => [...prev, createdUser]);
+            const ok = await runApi(async () => {
+                const created = await usersApi.createUser({
+                    fullname: trimmedFullname,
+                    email: trimmedEmail,
+                    telephone: trimmedTelephone,
+                    password: trimmedPassword,
+                    role,
+                });
+                setUsers((prev) => [...prev, created]);
+            });
+            if (!ok) return;
         }
 
         setIsModalOpen(false);
     };
 
-    const deleteUser = (user: UsersInterface) => {
+    const deleteUser = async (user: UsersInterface) => {
         if (user.id === currentUserId) return;
-        syncUsers((prev) => prev.filter((u) => u.id !== user.id));
+        const ok = await runApi(async () => {
+            await usersApi.deleteUser(user.id);
+            setUsers((prev) => prev.filter((u) => u.id !== user.id));
+        });
+        if (!ok) return;
         if (selectedUser?.id === user.id) {
             setSelectedUser(null);
         }
@@ -133,6 +145,7 @@ export default function UserManagement() {
                                 Quản lý danh mục vali, đơn đặt hàng, tài khoản khách hàng và đánh giá sản phẩm.
                             </p>
                         </div>
+                    {error && <div role="alert" style={{ color: 'var(--coral)', margin: '8px 0' }}>{error}</div>}
                     </div>
                     <section className="panel">
                         <div className="panelHead">

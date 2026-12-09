@@ -1,4 +1,15 @@
-export const StoresData: any = [
+export interface StoreInterface {
+    id: string
+    name: string
+    cityCode: string
+    cityName: string
+    address: string
+    hours: string
+    phone: string
+    phoneRaw: string
+}
+
+export const StoresData: StoreInterface[] = [
     {
         id: 'nguyen-hue',
         name: 'Valigo Nguyễn Huệ',

@@ -16,7 +16,7 @@ export default function PageHeader({ current }: { current?: string }) {
     const [suppressMega, setSuppressMega] = useState(false);
     const cartCount = useAppSelector(selectCartCount);
     const wishCount = useAppSelector(selectWishIds).length;
-    const accountPath = session ? getRedirectPathByRole(session.user.role) : "/login";
+    const accountPath = session ? (session.user.role === "Admin" ? getRedirectPathByRole(session.user.role) : "/account") : "/login";
 
     const closeMegaMenu = () => {
         setSuppressMega(true);

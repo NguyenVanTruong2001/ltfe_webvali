@@ -1,7 +1,7 @@
 import type {Role, UsersInterface} from "../../dataset/Users.tsx";
-import {UsersData} from "../../dataset/Users.tsx";
+import {usersApi} from "../../services/usersApi.ts";
 import type {SessionAuth, SessionUser} from "./session.ts";
-import {getRegisters, saveRegisters, saveSession} from "./session.ts";
+import {saveSession} from "./session.ts";
 
 
 export interface LogInPayload {
@@ -34,9 +34,7 @@ export function getRedirectPathByRole(role?: Role) {
     return role ? REDIRECT_MAP[role] ?? "/" : "/";
 }
 
-export function getAllUsers(): UsersInterface[] {
-    return [...UsersData, ...getRegisters()];
-}
+const SERVER_ERROR = "Không kết nối được máy chủ. Hãy chắc chắn đã chạy `npm run api` (cổng 1080).";
 
 function toSessionUser(user: UsersInterface): SessionUser {
     return {
@@ -48,10 +46,15 @@ function toSessionUser(user: UsersInterface): SessionUser {
     };
 }
 
-export function logIn({identifier, password, isRemembered = false}: LogInPayload): AuthResult {
+export async function logIn({identifier, password, isRemembered = false}: LogInPayload): Promise<AuthResult> {
     const cleanEmail = identifier.trim().toLowerCase();
     const cleanPhone = identifier.replace(/[\s.-]/g, "").trim();
-    const allUsers = getAllUsers();
+    let allUsers: UsersInterface[];
+    try {
+        allUsers = await usersApi.fetchUsers();
+    } catch {
+        return {isSuccess: false, message: SERVER_ERROR};
+    }
     const matchedUser = allUsers.find(
         (u) =>
             u.email.toLowerCase() === cleanEmail || u.telephone === cleanPhone
@@ -79,12 +82,17 @@ export function logIn({identifier, password, isRemembered = false}: LogInPayload
     };
 }
 
-export function register({fullname, email, phone, password, remember = false}: RegisterPayload): AuthResult {
+export async function register({fullname, email, phone, password, remember = false}: RegisterPayload): Promise<AuthResult> {
     const cleanName = fullname.trim();
     const cleanEmail = email.trim().toLowerCase();
     const cleanPhone = phone.replace(/[\s.-]/g, "").trim();
 
-    const allUsers = getAllUsers();
+    let allUsers: UsersInterface[];
+    try {
+        allUsers = await usersApi.fetchUsers();
+    } catch {
+        return {isSuccess: false, message: SERVER_ERROR};
+    }
 
     const existedByEmail = allUsers.some((u) => u.email.toLowerCase() === cleanEmail);
     if (existedByEmail) {
@@ -102,19 +110,18 @@ export function register({fullname, email, phone, password, remember = false}: R
         };
     }
 
-    const maxId = allUsers.reduce((max, u) => (u.id > max ? u.id : max), 0);
-
-    const newUser: UsersInterface = {
-        id: maxId + 1,
-        fullname: cleanName,
-        email: cleanEmail,
-        telephone: cleanPhone,
-        password,
-        role: "User",
-    };
-
-    const updatedRegistered = [...getRegisters(), newUser];
-    saveRegisters(updatedRegistered);
+    let newUser: UsersInterface;
+    try {
+        newUser = await usersApi.createUser({
+            fullname: cleanName,
+            email: cleanEmail,
+            telephone: cleanPhone,
+            password,
+            role: "User",
+        });
+    } catch {
+        return {isSuccess: false, message: SERVER_ERROR};
+    }
 
     const session = saveSession(toSessionUser(newUser), remember);
 

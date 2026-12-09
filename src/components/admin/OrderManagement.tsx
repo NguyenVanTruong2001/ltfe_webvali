@@ -9,7 +9,7 @@ export default function OrderManagement() {
     const [orders, setOrders] = useState(OrdersData);
     const [searchTerm, setSearchTerm] = useState('');
     const [statusFilter, setStatusFilter] = useState('all');
-    const [selectedOrder, setSelectedOrder] = useState<OrderInterface>(null);
+    const [selectedOrder, setSelectedOrder] = useState<OrderInterface | null>(null);
 
     const filteredOrders = orders.filter((o: OrderInterface) => {
         const matchStatus = statusFilter === 'all' || o.status === statusFilter;
@@ -195,7 +195,7 @@ export default function OrderManagement() {
                                             Số điện thoại: {selectedOrder.customer?.phone}
                                         </div>
                                         <div>
-                                            Ngày nhận hàng: {formatOrderDate(selectedOrder.deliveredAt)}
+                                            Ngày nhận hàng: {formatOrderDate(selectedOrder.deliveredAt ?? "")}
                                         </div>
                                         <div>
                                             Ghi chú: {selectedOrder.customer?.note}
@@ -224,7 +224,7 @@ export default function OrderManagement() {
                                                         {item.color} - {item.size}
                                                     </td>
                                                     <td>{item.quantity}</td>
-                                                    <td>{formatPrice(item.price * item.quantity)}</td>
+                                                    <td>{formatPrice((item.price ?? 0) * item.quantity)}</td>
                                                 </tr>
                                             ))}
                                             </tbody>
