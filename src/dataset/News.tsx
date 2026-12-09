@@ -1,4 +1,20 @@
-export const NewsCategory: any = [
+export interface NewsCategoryInterface {
+    id: number
+    category: string
+    topic: string
+}
+
+export interface NewsInterface {
+    id: number
+    category: string
+    topic: string
+    title: string
+    excerpt: string
+    releasedDate: string
+    readTime: number
+}
+
+export const NewsCategory: NewsCategoryInterface[] = [
     {
         id: 1,
         category: "all",
@@ -20,7 +36,7 @@ export const NewsCategory: any = [
         topic: "Review sản phẩm"
     },
 ]
-export const Newsletter: any = [
+export const Newsletter: NewsInterface[] = [
     {
         id: 1,
         category: "size",

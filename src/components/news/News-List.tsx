@@ -9,7 +9,7 @@ export default function News() {
     const [activeTopic, setActiveTopic] = useState(NewsCategory[0].category);
     const filteredNews = useMemo(() => {
         if (activeTopic === "all") return Newsletter;
-        else return Newsletter.filter((topic: any) => topic.category === activeTopic);
+        else return Newsletter.filter((topic) => topic.category === activeTopic);
     }, [activeTopic]);
 
     return (
@@ -30,7 +30,7 @@ export default function News() {
                         <p className="newsIntro">Mẹo chọn vali, kinh nghiệm du lịch và đánh giá sản phẩm từ đội ngũ Valigo.</p>
                     </div>
                     <div className="newsTabs" role="group" aria-label="Chủ đề bài viết">
-                        {NewsCategory.map((category: any) => (
+                        {NewsCategory.map((category) => (
                             <button
                                 key={category.id}
                                 type="button"
@@ -44,7 +44,7 @@ export default function News() {
                         ))}
                     </div>
                     <ul className="newsList" id="newsList">
-                        {filteredNews.map((news: any) => <NewsItem News={news} key={news.id} />)}
+                        {filteredNews.map((news) => <NewsItem News={news} key={news.id} />)}
                     </ul>
                 </div>
             </main>
