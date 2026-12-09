@@ -209,23 +209,28 @@ export default function PageHeader({ current }: { current?: string }) {
                                             <p className="megaTitle">Chọn loại sản phẩm</p>
                                             <ul>
                                                 <li>
-                                                    <Link to="/products?category=suitchase-hard" onClick={closeMegaMenu}>
-                                                        Vali khung nhôm
+                                                    <Link to="/products?category=vali-nhua" onClick={closeMegaMenu}>
+                                                        Vali kéo nhựa
                                                     </Link>
                                                 </li>
                                                 <li>
-                                                    <Link to="/products?category=suitcase-soft" onClick={closeMegaMenu}>
-                                                        Vali nhựa PP
+                                                    <Link to="/products?category=vali-vai" onClick={closeMegaMenu}>
+                                                        Vali kéo vải
                                                     </Link>
                                                 </li>
                                                 <li>
-                                                    <Link to="/products?category=travel-bag" onClick={closeMegaMenu}>
-                                                        Vali nhựa PC
+                                                    <Link to="/products?category=vali-size-trung" onClick={closeMegaMenu}>
+                                                        Vali size trung
                                                     </Link>
                                                 </li>
                                                 <li>
-                                                    <Link to="/products?category=accessory" onClick={closeMegaMenu}>
-                                                        Vali vải
+                                                    <Link to="/products?category=vali-size-dai" onClick={closeMegaMenu}>
+                                                        Vali size đại
+                                                    </Link>
+                                                </li>
+                                                <li>
+                                                    <Link to="/products?category=vali-tre-em" onClick={closeMegaMenu}>
+                                                        Vali trẻ em
                                                     </Link>
                                                 </li>
                                             </ul>
@@ -234,23 +239,28 @@ export default function PageHeader({ current }: { current?: string }) {
                                             <p className="megaTitle">Chọn thương hiệu</p>
                                             <ul>
                                                 <li>
-                                                    <Link to="/products?brand=pisani" onClick={closeMegaMenu}>
-                                                        Pisani
+                                                    <Link to="/products?brand=HOL" onClick={closeMegaMenu}>
+                                                        HOL
                                                     </Link>
                                                 </li>
                                                 <li>
-                                                    <Link to="/products?brand=larita" onClick={closeMegaMenu}>
-                                                        Larita
+                                                    <Link to="/products?brand=Samsonite" onClick={closeMegaMenu}>
+                                                        Samsonite
                                                     </Link>
                                                 </li>
                                                 <li>
-                                                    <Link to="/products?brand=bamozo" onClick={closeMegaMenu}>
-                                                        Bamozo
+                                                    <Link to="/products?brand=American%20Tourister" onClick={closeMegaMenu}>
+                                                        American Tourister
                                                     </Link>
                                                 </li>
                                                 <li>
-                                                    <Link to="/products?brand=mrvui" onClick={closeMegaMenu}>
-                                                        Mr.Vui
+                                                    <Link to="/products?brand=Delsey" onClick={closeMegaMenu}>
+                                                        Delsey
+                                                    </Link>
+                                                </li>
+                                                <li>
+                                                    <Link to="/products?brand=Kamiliant" onClick={closeMegaMenu}>
+                                                        Kamiliant
                                                     </Link>
                                                 </li>
                                             </ul>

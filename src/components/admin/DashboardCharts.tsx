@@ -57,10 +57,11 @@ export const DashboardCharts: React.FC<AdminOverviewTabProps> =
 
     const categoryStats = useMemo(() => {
         const map: Record<string, { label: string; color: string; count: number }> = {
-            'suitchase-hard': { label: 'Vali khung nhôm', color: '#12263a', count: 0 },
-            'suitcase-soft': { label: 'Vali nhựa PP', color: '#ffc400', count: 0 },
-            'travel-bag': { label: 'Vali nhựa PC', color: '#1e7a5c', count: 0 },
-            'accessory': { label: 'Vali vải', color: '#d13438', count: 0 },
+            "vali-nhua": { label: "Vali kéo nhựa", color: '#12263a', count: 0 },
+            "vali-vai": { label: "Vali kéo vải", color: '#ffc400', count: 0 },
+            "vali-size-trung": { label: "Vali size trung", color: '#1e7a5c', count: 0 },
+            "vali-size-dai": { label: "Vali size đại", color: '#d13438', count: 0 },
+            "vali-tre-em": { label: "Vali trẻ em", color: "lightblue", count: 0 }
         };
         products.forEach((p) => {
             if (map[p.category]) map[p.category].count += 1;

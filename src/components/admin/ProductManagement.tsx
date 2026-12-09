@@ -1,14 +1,16 @@
 import AdminPageHeader from "./AdminPage-Header.tsx";
-import {type ProductInterface, Products} from "../../dataset/Products.tsx";
+import {type ProductInterface} from "../../dataset/Products.tsx";
+import {useProducts} from "../../hooks/useProducts.ts";
 import {useState} from "react";
 import {formatPrice} from "../../lib/productList/format.ts";
 
 const ALL_SIZES = ["S", "M", "L"];
 const ALL_CATEGORY = {
-    "suitchase-hard": "Vali khung nhôm",
-    "suitcase-soft": "Vali nhựa PP",
-    "travel-bag": "Vali nhựa PC",
-    "accessory": "Vali vải",
+    "vali-nhua": "Vali kéo nhựa",
+    "vali-vai": "Vali kéo vải",
+    "vali-size-trung": "Vali size trung",
+    "vali-size-dai": "Vali size đại",
+    "vali-tre-em": "Vali trẻ em"
 };
 const PRODUCT_STORAGE = "product_storage";
 const toSlug = (text: string) =>
@@ -21,18 +23,19 @@ const toSlug = (text: string) =>
         .replace(/\s+/g, "-")
         .replace(/-+/g, "-");
 
-export function getAllProducts(): ProductInterface[] {
-    try {
-        const saved = sessionStorage.getItem(PRODUCT_STORAGE);
-        if (saved) {
-            const parsed = JSON.parse(saved);
-            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-        }
-    } catch {}
-    return Products;
-}
-
 export default function ProductManagement() {
+    const base = useProducts();
+    const [productState, setProductState] = useState(() => {
+        try {
+            const saved = sessionStorage.getItem(PRODUCT_STORAGE);
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                if (Array.isArray(parsed) && parsed.length > 0)
+                    return {...base, products: parsed};
+            }
+        } catch {}
+        return base;
+    });
     const [searchTerm, setSearchTerm] = useState("");
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [selectedProduct, setSelectedProduct] = useState<ProductInterface>(null);
@@ -40,31 +43,32 @@ export default function ProductManagement() {
     const [newColorName, setNewColorName] = useState("");
     const [newColorHex, setNewColorHex] = useState("#12263a");
     const [newImageUrl, setNewImageUrl] = useState("");
-    const [products, setProducts] = useState(() => getAllProducts());
-    const filteredProducts = getAllProducts().filter(
+    const products = productState.products;
+    const filteredProducts = products.filter(
         (p) =>
             p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
             p.sku.toLowerCase().includes(searchTerm.toLowerCase()) ||
             p.brand.toLowerCase().includes(searchTerm.toLowerCase())
     );
+
     const syncProducts = (updater: (prev: ProductInterface[]) => ProductInterface[]) => {
-        setProducts((prev) => {
-            const next = updater(prev);
+        setProductState((prevState) => {
+            const next = updater(prevState.products);
             try {sessionStorage.setItem(PRODUCT_STORAGE, JSON.stringify(next));}
             catch {}
-            return next;
+            return {...prevState, products: next};
         });
     };
 
     const openAddModal = () => {
         setEditingProduct({
             name: "",
-            slug: "",
             sku: "",
-            brand: "Pisani",
+            slug: "",
+            brand: "HOL",
             price: 1500000,
             originalPrice: 2000000,
-            category: 'suitchase-hard',
+            category: "vali-nhua",
             inStock: true,
             isBestSeller: false,
             isNewArrival: false,
@@ -104,7 +108,7 @@ export default function ProductManagement() {
         setNewImageUrl("");
         setIsModalOpen(true);
     };
-    
+
     const changeName = (string: string) => {
         if (!editingProduct) return;
         setEditingProduct({
@@ -471,11 +475,12 @@ export default function ProductManagement() {
                                                 <div className="formField">
                                                     <label>Thương hiệu <sup>*</sup></label>
                                                     <select
-                                                        value={editingProduct.brand || 'Pisani'}
+                                                        value={editingProduct.brand || 'HOL'}
                                                         onChange={(e) =>
                                                             setEditingProduct({ ...editingProduct, brand: e.target.value })
                                                         }
                                                     >
+                                                        <option value="HOL">HOL</option>
                                                         <option value="Pisani">Pisani</option>
                                                         <option value="Larita">Larita</option>
                                                         <option value="Bamozo">Bamozo</option>

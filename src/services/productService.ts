@@ -9,5 +9,5 @@ const http = axios.create({
 
 export async function fetchProducts(signal?: AbortSignal): Promise<ProductInterface[]> {
     const response = await http.get<ProductInterface[]>(PRODUCTS_URL, {signal})
-    return response.data
+    return response.data.map((product) => ({...product, id: Number(product.id)}))
 }

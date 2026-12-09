@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import PageHeader from "../Page-Header.tsx";
 import PageFooter from "../Page-Footer.tsx";
 import type { ProductInterface } from "../../dataset/Products.tsx";
-import {Products} from "../../dataset/Products.tsx";
+import {useProducts} from "../../hooks/useProducts.ts";
 import { useAppDispatch, useAppSelector } from "../../store/hooks.ts";
 import {
     clearCompare,
@@ -44,7 +44,7 @@ const COMPARE_ROWS: CompareRow[] = [
 ];
 
 export default function ComparePage() {
-    const allProducts: ProductInterface[] = Products;
+    const {products: allProducts} = useProducts();
     const dispatch = useAppDispatch();
     const compareIds = useAppSelector(selectCompareIds);
     const [onlyDiff, setOnlyDiff] = useState(false);

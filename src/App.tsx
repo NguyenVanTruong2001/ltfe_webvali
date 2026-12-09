@@ -6,10 +6,11 @@ import FlashSaleList from "./components/index/FlashSale-ProductList.tsx";
 
 const HOME_CATEGORY_TABS = [
   { id: "featured", label: "Nổi bật" },
-  { id: "suitchase-hard", label: "Vali khung nhôm" },
-  { id: "suitcase-soft", label: "Vali nhựa PP" },
-  { id: "travel-bag", label: "Vali nhựa PC" },
-  { id: "accessory", label: "Vali vải" },
+  { id: "vali-nhua", label: "Vali kéo nhựa" },
+  { id: "vali-vai", label: "Vali kéo vải" },
+  { id: "vali-size-trung", label: "Vali size trung" },
+  { id: "vali-size-dai", label: "Vali size đại" },
+  { id: "vali-tre-em", label: "Vali trẻ em" },
 ];
 
 const HOME_SIZE_OPTIONS = ["ALL", '20"', '24"', '28"'];
@@ -41,7 +42,7 @@ function App() {
                         Sao chép
                       </button>
                     </div>
-                    <a href="#sanPham" className="btn btnPrimary">Xem vali khung nhôm</a>
+                    <a href="" className="btn btnPrimary">Xem vali khung nhôm</a>
                   </div>
                   <div className="heroControls">
                     <button type="button" className="roundBtn" aria-label="Banner trước">
