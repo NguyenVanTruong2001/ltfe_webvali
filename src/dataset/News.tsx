@@ -43,8 +43,8 @@ export const Newsletter: any = [
         id: 3,
         category: "review",
         topic: "Review sản phẩm",
-        title: "Đánh giá vali khung nhôm Atlas A9 sau 3 tháng sử dụng",
-        excerpt: "Độ bền khung, bánh xe và khóa số sau nhiều chuyến bay, kèm ưu nhược điểm thực tế.",
+        title: "Đánh giá vali cabin vỏ cứng sau 3 tháng sử dụng",
+        excerpt: "Độ bền vỏ, bánh xe và khóa số sau nhiều chuyến bay, kèm ưu nhược điểm thực tế.",
         releasedDate: "24/10/2026",
         readTime: 7
     },
