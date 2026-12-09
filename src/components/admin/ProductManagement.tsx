@@ -5,18 +5,19 @@ import React, {useState} from "react";
 import {formatPrice} from "../../lib/productList/format.ts";
 
 const ALL_SIZES = ['S', 'M', 'L'];
-const ALL_CATEGORY = {
-    "suitchase-hard": "Vali khung nhôm",
-    "suitcase-soft": "Vali nhựa PP",
-    "travel-bag": "Vali nhựa PC",
-    "accessory": "Vali vải",
+const ALL_CATEGORY: Record<string, string> = {
+    "vali-nhua": "Vali kéo nhựa",
+    "vali-vai": "Vali kéo vải",
+    "vali-tre-em": "Vali trẻ em",
+    "vali-size-trung": "Vali size trung",
+    "vali-size-dai": "Vali size dài",
 };
 
 export default function ProductManagement() {
     const {products} = useProducts();
     const [searchTerm, setSearchTerm] = useState("");
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [selectedProduct, setSelectedProduct] = useState<ProductInterface>(null);
+    const [selectedProduct, setSelectedProduct] = useState<ProductInterface | null>(null);
     const [editingProduct, setEditingProduct] = useState<Partial<ProductInterface> | null>(null);
 
     const filteredProducts = products.filter(
@@ -33,7 +34,7 @@ export default function ProductManagement() {
             brand: 'HOL',
             price: 1500000,
             originalPrice: 2000000,
-            category: 'suitchase-hard',
+            category: 'vali-nhua',
             inStock: true,
             sizes: ['S', 'M', 'L'],
             colors: [{ name: 'Đen Thạch Anh', hex: '#1A1A1A' }],
@@ -118,7 +119,7 @@ export default function ProductManagement() {
                                                 SKU: {product.sku} | Size: {product.sizes.join(', ')}
                                             </div>
                                         </td>
-                                        <td>{ALL_CATEGORY[product.category]}</td>
+                                        <td>{ALL_CATEGORY[product.category] ?? product.category}</td>
                                         <td>{product.brand}</td>
                                         <td>
                                             <strong>{formatPrice(product.price)}</strong>
@@ -257,15 +258,14 @@ export default function ProductManagement() {
                                                 <div className="formField">
                                                     <label>Danh mục <sup>*</sup></label>
                                                     <select
-                                                        value={editingProduct.category || 'suitchase-hard'}
+                                                        value={editingProduct.category || 'vali-nhua'}
                                                         onChange={(e) =>
                                                             setEditingProduct({ ...editingProduct, category: e.target.value })
                                                         }
                                                     >
-                                                        <option value="suitchase-hard">Vali khung nhôm (suitchase-hard)</option>
-                                                        <option value="suitcase-soft">Vali nhựa PP (suitcase-soft)</option>
-                                                        <option value="travel-bag">Vali nhựa PC (travel-bag)</option>
-                                                        <option value="accessory">Vali vải (accessory)</option>
+                                                        {Object.entries(ALL_CATEGORY).map(([value, label]) => (
+                                                            <option key={value} value={value}>{label} ({value})</option>
+                                                        ))}
                                                     </select>
                                                 </div>
                                             </div>
@@ -350,7 +350,7 @@ export default function ProductManagement() {
                                             </div>
                                             <div style={{ marginTop: 10, fontSize: 13, color: 'var(--inkSoft)' }}>
                                                 Phần trăm giảm giá tự động tính:{' '}
-                                                <strong style={{ color: 'var(--coral)' }}>-{Math.round(100 - editingProduct.price * 100 / editingProduct.originalPrice)}%</strong>
+                                                <strong style={{ color: 'var(--coral)' }}>-{Math.round(100 - (editingProduct.price ?? 0) * 100 / (editingProduct.originalPrice || 1))}%</strong>
                                             </div>
                                         </div>
 

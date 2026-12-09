@@ -35,8 +35,8 @@ export default function News() {
                                 key={category.id}
                                 type="button"
                                 className={category.category === activeTopic ? "newsTab isActive" : "newsTab"}
-                                data-topic={activeTopic}
-                                aria-pressed={activeTopic}
+                                data-topic={category.category}
+                                aria-pressed={category.category === activeTopic}
                                 onClick={() => setActiveTopic(category.category)}
                             >
                                 {category.topic}

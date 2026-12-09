@@ -6,7 +6,7 @@ import {getAllUsers} from "../account/authentication.ts";
 
 export default function UserManagement() {
     const currentUserId = getSession()?.user.id;
-    const [selectedUser, setSelectedUser] = useState<UsersInterface>(null);
+    const [selectedUser, setSelectedUser] = useState<UsersInterface | null>(null);
     const [searchTerm, setSearchTerm] = useState("");
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [users, setUsers] = useState(() => {
@@ -28,7 +28,7 @@ export default function UserManagement() {
             return next;
         });
     };
-    const [editingUser, setEditingUser] = useState<Partial<UsersInterface>>(null);
+    const [editingUser, setEditingUser] = useState<Partial<UsersInterface> | null>(null);
     const filteredUsers = users.filter(
         (u) =>
             u.fullname.toLowerCase().includes(searchTerm.toLowerCase()) ||
