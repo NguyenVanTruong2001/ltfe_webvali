@@ -1,4 +1,4 @@
-import type {Role, UsersInterface} from "../../dataset/Users.tsx";
+import type {Role} from "../../dataset/Users.tsx";
 
 export interface SessionUser {
     id: number | string
@@ -13,8 +13,18 @@ export interface SessionAuth {
     remember: boolean
 }
 
-export const SESSION_STORAGE= "SESSION_STORAGE";
-export const REGISTER_STORAGE = "REGISTER_STORAGE";
+export const SESSION_STORAGE = "SESSION_STORAGE";
+export const SESSION_CHANGE_EVENT = "valigo:session-changed";
+
+function notifySessionChange(userId: string | number, mergeGuest: boolean) {
+    if (typeof window !== "undefined") {
+        window.dispatchEvent(
+            new CustomEvent(SESSION_CHANGE_EVENT, {
+                detail: { userId, mergeGuest },
+            })
+        );
+    }
+}
 
 export function saveSession(user: SessionUser, remember = false): SessionAuth {
     const session: SessionAuth = {user, remember};
@@ -22,6 +32,7 @@ export function saveSession(user: SessionUser, remember = false): SessionAuth {
         sessionStorage.setItem(SESSION_STORAGE, JSON.stringify(session));
     } catch (e) {}
 
+    notifySessionChange(user.id, true);
     return session;
 }
 
@@ -31,7 +42,7 @@ export function getSession(): SessionAuth | null {
         if (!raw) return null;
 
         const parsed = JSON.parse(raw);
-        if (!parsed.user.id || !parsed.user.role) return null;
+        if (!parsed.user?.id || !parsed.user?.role) return null;
         return parsed;
     } catch (e) {return null;}
 }
@@ -39,18 +50,6 @@ export function getSession(): SessionAuth | null {
 export function clearSession() {
     try {sessionStorage.removeItem(SESSION_STORAGE);}
     catch (e) {}
-}
 
-export function getRegisters(): UsersInterface[] {
-    try {
-        const raw = sessionStorage.getItem(REGISTER_STORAGE);
-        if (!raw) return [];
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) ? parsed : [];
-    } catch (e) {return [];}
-}
-
-export function saveRegisters(user: UsersInterface[]): void {
-    try {sessionStorage.setItem(REGISTER_STORAGE, JSON.stringify(user));}
-    catch (e) {}
+    notifySessionChange("guest", false);
 }
