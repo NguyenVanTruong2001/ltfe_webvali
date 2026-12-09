@@ -26,6 +26,7 @@ export interface OrderCustomer {
 
 export interface OrderInterface {
     code: string
+    userId?: number | string
     placedAt: string
     status: OrderStatus
     deliveredAt?: string
