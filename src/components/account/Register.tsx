@@ -385,7 +385,7 @@ export const Register: React.FC<RegisterProps> = ({onNav, onAuthSuccess}) => {
                             </ul>
                             <p className="stubCoupon">
                                 <span>Đơn đầu tiên</span>
-                                <strong>ATLAS10</strong>
+                                <strong>CABIN10</strong>
                                 <span>Giảm 10%</span>
                             </p>
                         </aside>

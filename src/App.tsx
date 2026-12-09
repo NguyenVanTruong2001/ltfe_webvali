@@ -3,6 +3,8 @@ import PageHeader from "./components/Page-Header.tsx";
 import PageFooter from "./components/Page-Footer.tsx";
 import ProductList from "./components/Product-List.tsx";
 import FlashSaleList from "./components/index/FlashSale-ProductList.tsx";
+import { useProducts } from "./hooks/useProducts.ts";
+import { formatPrice } from "./lib/productList/format.ts";
 
 const HOME_CATEGORY_TABS = [
   { id: "featured", label: "Nổi bật" },
@@ -18,6 +20,10 @@ const HOME_SIZE_OPTIONS = ["ALL", '20"', '24"', '28"'];
 function App() {
   const [selectedCategory, setSelectedCategory] = useState("featured");
   const [selectedSize, setSelectedSize] = useState("ALL");
+  const { products } = useProducts();
+  const cheapest = products.length > 0
+      ? products.reduce((min, product) => (product.price < min.price ? product : min))
+      : undefined;
 
   return (
       <>
@@ -28,13 +34,13 @@ function App() {
               <div className="ticket">
                 <div className="ticketMain">
                   <div className="slide">
-                    <h1 className="heroTitle">Atlas khung nhôm: nhẹ tay kéo, bền qua nhiều chuyến bay</h1>
+                    <h1 className="heroTitle">Vali gọn nhẹ, đủ màu cho mọi chuyến đi</h1>
                     <p className="heroText">
-                      Ba size 20, 24 và 28 inch, khóa TSA, bánh xe xoay 360°. Bảo hành toàn quốc.
+                      Size S, M, L từ nhiều thương hiệu, mỗi mẫu có nhiều màu để bạn chọn.
                     </p>
                     <div className="coupon">
-                      <span className="couponCode">ATLAS10</span>
-                      <span className="couponNote">Giảm thêm 10% cho đơn đầu tiên</span>
+                      <span className="couponCode">CABIN10</span>
+                      <span className="couponNote">Giảm thêm 10% cho vali size S</span>
                       <button type="button" className="couponCopy">
                         <svg className="icon iconSm" aria-hidden="true">
                           <use href="#iCopy" />
@@ -42,7 +48,7 @@ function App() {
                         Sao chép
                       </button>
                     </div>
-                    <a href="" className="btn btnPrimary">Xem vali khung nhôm</a>
+                    <a href="#sanPham" className="btn btnPrimary">Xem vali</a>
                   </div>
                   <div className="heroControls">
                     <button type="button" className="roundBtn" aria-label="Banner trước">
@@ -70,10 +76,13 @@ function App() {
                 </div>
                 <div className="ticketStub">
                   <div className="stubContent">
-                    <img className="stubImage" src={"https://plus.unsplash.com/premium_photo-1684407616508-b9e82c8bc8a0?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"}
-                         alt={"Vali Khung Nhôm Cao Cấp Horizon Titan"} />
-                    <p className="stubLabel">Giá từ</p>
-                    <p className="stubPrice">1.039.000₫</p>
+                    {cheapest && (
+                        <>
+                          <img className="stubImage" src={cheapest.images[0]} alt={cheapest.name} />
+                          <p className="stubLabel">Giá từ</p>
+                          <p className="stubPrice">{formatPrice(cheapest.price)}</p>
+                        </>
+                    )}
                   </div>
                 </div>
               </div>
