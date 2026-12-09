@@ -48,7 +48,7 @@ function App() {
                         Sao chép
                       </button>
                     </div>
-                    <a href="#sanPham" className="btn btnPrimary">Xem vali</a>
+                    <a href={"#sanPham"} className="btn btnPrimary">Xem vali</a>
                   </div>
                   <div className="heroControls">
                     <button type="button" className="roundBtn" aria-label="Banner trước">
