@@ -1,17 +1,34 @@
 import AdminPageHeader from "./AdminPage-Header.tsx";
 import {type ProductInterface, Products} from "../../dataset/Products.tsx";
-import React, {useState} from "react";
+import {useState} from "react";
 import {formatPrice} from "../../lib/productList/format.ts";
 
-const ALL_SIZES = ['S', 'M', 'L'];
+const ALL_SIZES = ["S", "M", "L"];
 const ALL_CATEGORY = {
     "suitchase-hard": "Vali khung nhôm",
     "suitcase-soft": "Vali nhựa PP",
     "travel-bag": "Vali nhựa PC",
     "accessory": "Vali vải",
 };
+const PRODUCT_STORAGE = "product_storage";
+const toSlug = (text: string) =>
+    text.toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .replace(/[^a-z0-9\s-]/g, "")
+        .trim()
+        .replace(/\s+/g, "-")
+        .replace(/-+/g, "-");
 
 export function getAllProducts(): ProductInterface[] {
+    try {
+        const saved = sessionStorage.getItem(PRODUCT_STORAGE);
+        if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+    } catch {}
     return Products;
 }
 
@@ -19,42 +36,249 @@ export default function ProductManagement() {
     const [searchTerm, setSearchTerm] = useState("");
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [selectedProduct, setSelectedProduct] = useState<ProductInterface>(null);
-    const [editingProduct, setEditingProduct] = useState<Partial<ProductInterface> | null>(null);
-
+    const [editingProduct, setEditingProduct] = useState<Partial<ProductInterface>>(null);
+    const [newColorName, setNewColorName] = useState("");
+    const [newColorHex, setNewColorHex] = useState("#12263a");
+    const [newImageUrl, setNewImageUrl] = useState("");
+    const [products, setProducts] = useState(() => getAllProducts());
     const filteredProducts = getAllProducts().filter(
         (p) =>
             p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
             p.sku.toLowerCase().includes(searchTerm.toLowerCase()) ||
             p.brand.toLowerCase().includes(searchTerm.toLowerCase())
     );
+    const syncProducts = (updater: (prev: ProductInterface[]) => ProductInterface[]) => {
+        setProducts((prev) => {
+            const next = updater(prev);
+            try {sessionStorage.setItem(PRODUCT_STORAGE, JSON.stringify(next));}
+            catch {}
+            return next;
+        });
+    };
 
     const openAddModal = () => {
         setEditingProduct({
-            name: '',
-            sku: '',
-            brand: 'Pisani',
+            name: "",
+            slug: "",
+            sku: "",
+            brand: "Pisani",
             price: 1500000,
             originalPrice: 2000000,
             category: 'suitchase-hard',
             inStock: true,
-            sizes: ['S', 'M', 'L'],
-            colors: [{ name: 'Đen Thạch Anh', hex: '#1A1A1A' }],
+            isBestSeller: false,
+            isNewArrival: false,
+            sizes: ["S", "M", "L"],
+            colors: [{ name: "Đen Thạch Anh", hex: "#1A1A1A" }],
             images: [
-                'https://plus.unsplash.com/premium_photo-1684407616508-b9e82c8bc8a0?w=600&auto=format&fit=crop&q=60',
+                "https://plus.unsplash.com/premium_photo-1684407616508-b9e82c8bc8a0?w=600&auto=format&fit=crop&q=60",
             ],
-            description: '',
+            description: "",
+            specs: {
+                material: "",
+                weight: "",
+                dimensions: "",
+                capacity: "",
+                wheels: "",
+                lock: "",
+                warranty: "",
+            }
         });
+        setNewColorName("");
+        setNewColorHex("#12263a");
+        setNewImageUrl("");
         setIsModalOpen(true);
     };
 
     const openEditModal = (product: ProductInterface) => {
-        setEditingProduct({ ...product });
+        setEditingProduct(
+            {
+                ...product,
+                images: product.images ? [...product.images] : [],
+                colors: product.colors ? product.colors.map(c => ({...c})) : [],
+                sizes: product.sizes ? [...product.sizes] : [],
+                specs: product.specs
+            });
+        setNewColorName("");
+        setNewColorHex("#12263a");
+        setNewImageUrl("");
         setIsModalOpen(true);
     };
+    
+    const changeName = (string: string) => {
+        if (!editingProduct) return;
+        setEditingProduct({
+            ...editingProduct,
+            name: string,
+            slug: editingProduct.id ? editingProduct.slug : toSlug(string)
+        })
+    }
 
-    const handleSubmit = (e: React.SubmitEvent) => {
+    const toggleSize = (size: string) => {
+        if (!editingProduct) return;
+        const current = editingProduct.sizes || [];
+        const next = current.includes(size) ? current.filter((s) => s !== size) : [...current, size];
+        setEditingProduct({ ...editingProduct, sizes: next });
+    };
+
+    const changeSpecialists = (key: keyof ProductInterface["specs"], value: string) => {
+        if (!editingProduct) return;
+        setEditingProduct({
+            ...editingProduct,
+            specs: {
+                material: editingProduct.specs?.material || "",
+                weight: editingProduct.specs?.weight || "",
+                dimensions: editingProduct.specs?.dimensions || "",
+                capacity: editingProduct.specs?.capacity || "",
+                wheels: editingProduct.specs?.wheels || "",
+                lock: editingProduct.specs?.lock || "",
+                warranty: editingProduct.specs?.warranty || "",
+                [key]: value,
+            },
+        });
+    };
+
+    const addColor = () => {
+        if (!editingProduct || !newColorName.trim()) return;
+        setEditingProduct({
+            ...editingProduct,
+            colors: [...(editingProduct.colors || []), { name: newColorName.trim(), hex: newColorHex }],
+        });
+        setNewColorName("");
+    };
+
+    const updateColor = (idx: number, field: "name" | "hex", value: string) => {
+        if (!editingProduct) return;
+        setEditingProduct({
+            ...editingProduct,
+            colors: (editingProduct.colors || []).map(
+                (color, i) => (i === idx ? { ...color, [field]: value } : color)),
+        });
+    };
+
+    const removeColor = (idx: number) => {
+        if (!editingProduct) return;
+        setEditingProduct({
+            ...editingProduct,
+            colors: (editingProduct.colors || []).filter(
+                (_, i) => i !== idx),
+        });
+    };
+
+    const addImage = () => {
+        if (!editingProduct || !newImageUrl.trim()) return;
+        setEditingProduct({
+            ...editingProduct,
+            images: [...(editingProduct.images || []), newImageUrl.trim()],
+        });
+        setNewImageUrl("");
+    };
+
+    const updateImage = (idx: number, value: string) => {
+        if (!editingProduct) return;
+        setEditingProduct({
+            ...editingProduct,
+            images: (editingProduct.images ?? []).map(
+                (img, i) => (i === idx ? value : img)),
+        });
+    };
+
+    const removeImage = (idx: number) => {
+        if (!editingProduct) return;
+        setEditingProduct({
+            ...editingProduct,
+            images: (editingProduct.images ?? []).filter((_, i) => i !== idx),
+        });
+    };
+
+    const toggleStock = (productId: number) => {
+        syncProducts((prev) =>
+            prev.map((p) => (p.id === productId ? { ...p, inStock: !p.inStock } : p))
+        );
+    };
+
+    const deleteProduct = (product: ProductInterface) => {
+        syncProducts((prev) => prev.filter((p) => p.id !== product.id));
+        if (selectedProduct?.id === product.id) {
+            setSelectedProduct(null);
+        }
+    };
+
+    const handleSubmit = (e: any) => {
         e.preventDefault();
-        if (!editingProduct?.name || !editingProduct?.sku) return;
+        if (!editingProduct?.name?.trim() || !editingProduct?.sku?.trim()) return;
+
+        const price = editingProduct.price || 0;
+        const originalPrice = editingProduct.originalPrice || price;
+        const discountPercent = Math.round(100 - editingProduct.price * 100 / editingProduct.originalPrice);
+        const cleanImages = (editingProduct.images || []).map(u => u);
+        const finalImages = cleanImages.length > 0 ? cleanImages : [];
+        const finalColors =
+            editingProduct.colors && editingProduct.colors.length > 0
+                ? editingProduct.colors
+                : [{ name: "Đen Thạch Anh", hex: "#1A1A1A" }];
+        const finalSizes =
+            editingProduct.sizes && editingProduct.sizes.length > 0 ? editingProduct.sizes : ["S"];
+
+        const finalSpecs: ProductInterface["specs"] = {
+            material: editingProduct.specs.material || "",
+            weight: editingProduct.specs.weight || "",
+            dimensions: editingProduct.specs.dimensions || "",
+            capacity: editingProduct.specs.capacity || "",
+            wheels: editingProduct.specs.wheels || "",
+            lock: editingProduct.specs.lock || "",
+            warranty: editingProduct.specs.warranty || "",
+        };
+
+        if (editingProduct.id !== undefined) {
+            const updatedProduct: ProductInterface = {
+                ...(editingProduct as ProductInterface),
+                id: editingProduct.id,
+                name: editingProduct.name.trim(),
+                slug: (editingProduct.slug || toSlug(editingProduct.name)).trim(),
+                sku: editingProduct.sku.trim(),
+                price,
+                originalPrice,
+                discountPercent,
+                images: finalImages,
+                colors: finalColors,
+                sizes: finalSizes,
+                specs: finalSpecs,
+            };
+
+            syncProducts((prev) =>
+                prev.map((p) => (p.id === updatedProduct.id ? updatedProduct : p))
+            );
+            if (selectedProduct?.id === updatedProduct.id) {
+                setSelectedProduct(updatedProduct);
+            }
+        } else {
+            const nextId = products.length > 0 ? Math.max(...products.map((p) => p.id)) + 1 : 1;
+            const createdProduct: ProductInterface = {
+                id: nextId,
+                name: editingProduct.name.trim(),
+                slug: (editingProduct.slug || toSlug(editingProduct.name)).trim(),
+                sku: editingProduct.sku.trim(),
+                brand: editingProduct.brand || "Pisani",
+                category: editingProduct.category || "suitchase-hard",
+                price,
+                originalPrice,
+                discountPercent,
+                inStock: editingProduct.inStock,
+                isBestSeller: editingProduct.isBestSeller,
+                isNewArrival: editingProduct.isNewArrival,
+                rating: 0,
+                reviewCount: 0,
+                sizes: finalSizes,
+                colors: finalColors,
+                images: finalImages,
+                description: editingProduct.description ?? "",
+                specs: finalSpecs,
+                reviews: [],
+            };
+
+            syncProducts((prev) => [createdProduct, ...prev]);
+        }
         setIsModalOpen(false);
         setEditingProduct(null);
     };
@@ -110,7 +334,7 @@ export default function ProductManagement() {
                                 <tbody>
                                 {filteredProducts.map((product) => (
                                     <tr key={product.id}>
-                                        <td>#{product.id}</td>
+                                        <td>{product.id}</td>
                                         <td>
                                             <img src={product.images[0]} alt={product.name} className="adminThumb" />
                                         </td>
@@ -136,6 +360,7 @@ export default function ProductManagement() {
                                                 className={`statusBadge ${product.inStock ? 'isDelivered' : 'isCancelled'}`}
                                                 style={{ border: 0, cursor: 'pointer' }}
                                                 title="Nhấn để đổi trạng thái kho"
+                                                onClick={() => toggleStock(product.id)}
                                             >
                                                 {product.inStock ? 'Còn hàng' : 'Tạm hết'}
                                             </button>
@@ -160,6 +385,7 @@ export default function ProductManagement() {
                                                 <button
                                                     type="button"
                                                     className="btn btnDanger btnSm"
+                                                    onClick={() => deleteProduct(product)}
                                                 >
                                                     Xóa
                                                 </button>
@@ -211,13 +437,15 @@ export default function ProductManagement() {
                                                         type="text"
                                                         required
                                                         placeholder="VD: Vali Khung Nhôm Cao Cấp Horizon Titan"
-                                                        value={editingProduct.name || ''}
+                                                        value={editingProduct.name || ""}
+                                                        onChange={(e) => changeName(e.target.value)}
                                                     />
                                                 </div>
 
                                                 <div className="formField">
                                                     <label>Slug (Đường dẫn URL) <sup>*</sup></label>
                                                     <input
+                                                        readOnly={true}
                                                         type="text"
                                                         placeholder="vali-khung-nhom-horizon-titan"
                                                         value={editingProduct.slug || ''}
@@ -263,10 +491,10 @@ export default function ProductManagement() {
                                                             setEditingProduct({ ...editingProduct, category: e.target.value })
                                                         }
                                                     >
-                                                        <option value="suitchase-hard">Vali khung nhôm (suitchase-hard)</option>
-                                                        <option value="suitcase-soft">Vali nhựa PP (suitcase-soft)</option>
-                                                        <option value="travel-bag">Vali nhựa PC (travel-bag)</option>
-                                                        <option value="accessory">Vali vải (accessory)</option>
+                                                        <option value="suitchase-hard">Vali khung nhôm</option>
+                                                        <option value="suitcase-soft">Vali nhựa PP</option>
+                                                        <option value="travel-bag">Vali nhựa PC</option>
+                                                        <option value="accessory">Vali vải</option>
                                                     </select>
                                                 </div>
                                             </div>
@@ -275,7 +503,7 @@ export default function ProductManagement() {
                                                 <label className="checkLine" style={{ marginTop: 0 }}>
                                                     <input
                                                         type="checkbox"
-                                                        checked={Boolean(editingProduct.inStock)}
+                                                        checked={editingProduct.inStock}
                                                         onChange={(e) =>
                                                             setEditingProduct({ ...editingProduct, inStock: e.target.checked })
                                                         }
@@ -286,7 +514,7 @@ export default function ProductManagement() {
                                                 <label className="checkLine" style={{ marginTop: 0 }}>
                                                     <input
                                                         type="checkbox"
-                                                        checked={Boolean(editingProduct.isBestSeller)}
+                                                        checked={editingProduct.isBestSeller}
                                                         onChange={(e) =>
                                                             setEditingProduct({
                                                                 ...editingProduct,
@@ -300,7 +528,7 @@ export default function ProductManagement() {
                                                 <label className="checkLine" style={{ marginTop: 0 }}>
                                                     <input
                                                         type="checkbox"
-                                                        checked={Boolean(editingProduct.isNewArrival)}
+                                                        checked={editingProduct.isNewArrival}
                                                         onChange={(e) =>
                                                             setEditingProduct({
                                                                 ...editingProduct,
@@ -323,7 +551,7 @@ export default function ProductManagement() {
                                                         required
                                                         min={1000000}
                                                         step={1000}
-                                                        value={editingProduct.price ?? 0}
+                                                        value={editingProduct.price || 0}
                                                         onChange={(e) =>
                                                             setEditingProduct({
                                                                 ...editingProduct,
@@ -339,7 +567,7 @@ export default function ProductManagement() {
                                                         type="number"
                                                         min={1000000}
                                                         step={1000}
-                                                        value={editingProduct.originalPrice ?? 0}
+                                                        value={editingProduct.originalPrice || 0}
                                                         onChange={(e) =>
                                                             setEditingProduct({
                                                                 ...editingProduct,
@@ -368,6 +596,7 @@ export default function ProductManagement() {
                                                                 key={sz}
                                                                 type="button"
                                                                 className={`chip ${active ? 'isActive' : ''}`}
+                                                                onClick={() => toggleSize(sz)}
                                                             >
                                                                 Size {sz}
                                                             </button>
@@ -386,21 +615,25 @@ export default function ProductManagement() {
                                                                 value={col.hex}
                                                                 title="Chọn mã màu"
                                                                 style={{ width: 42, height: 38, padding: 2, cursor: 'pointer' }}
+                                                                onChange={e => updateColor(idx, "hex", e.target.value)}
                                                             />
                                                             <input
                                                                 type="text"
                                                                 value={col.hex}
                                                                 style={{ width: 105, height: 38, padding: '0 8px' }}
+                                                                onChange={e => updateColor(idx, "hex", e.target.value)}
                                                             />
                                                             <input
                                                                 type="text"
                                                                 value={col.name}
                                                                 placeholder="Tên màu"
                                                                 style={{ flex: 1, minWidth: 130, height: 38, padding: '0 10px' }}
+                                                                onChange={e => updateColor(idx, "name", e.target.value)}
                                                             />
                                                             <button
                                                                 type="button"
                                                                 className="btn btnDanger btnSm"
+                                                                onClick={() => removeColor(idx)}
                                                             >
                                                                 Xóa
                                                             </button>
@@ -412,19 +645,22 @@ export default function ProductManagement() {
                                                     <input
                                                         type="color"
                                                         style={{ width: 42, height: 40, padding: 2, cursor: 'pointer' }}
+                                                        onChange={event => setNewColorHex(event.target.value)}
                                                     />
                                                     <input
                                                         type="text"
                                                         className="adminSearchInput"
                                                         style={{ height: 40, flex: 1, minWidth: 160 }}
                                                         placeholder="Tên màu mới (VD: Xanh Rêu)..."
+                                                        onChange={event => setNewColorName(event.target.value)}
                                                     />
                                                     <button
                                                         type="button"
                                                         className="btn btnGhost btnSm"
                                                         style={{ height: 40 }}
+                                                        onClick={addColor}
                                                     >
-                                                        Thêm màu
+                                                        Thêm
                                                     </button>
                                                 </div>
                                             </div>
@@ -448,20 +684,12 @@ export default function ProductManagement() {
                                                             value={url}
                                                             placeholder="https://..."
                                                             style={{ flex: 1, minWidth: 160, padding: '0 10px' }}
+                                                            onChange={e => updateImage(idx, e.target.value)}
                                                         />
-                                                        {idx === 0 ? (
-                                                            <span className="tag isDefault">Ảnh chính</span>
-                                                        ) : (
-                                                            <button
-                                                                type="button"
-                                                                className="btn btnGhost btnSm"
-                                                            >
-                                                                Đặt làm ảnh chính
-                                                            </button>
-                                                        )}
                                                         <button
                                                             type="button"
                                                             className="btn btnDanger btnSm"
+                                                            onClick={() => removeImage(idx)}
                                                         >
                                                             Xóa
                                                         </button>
@@ -474,13 +702,15 @@ export default function ProductManagement() {
                                                     className="adminSearchInput"
                                                     style={{ height: 40, flex: 1 }}
                                                     placeholder="Dán link ảnh mới (https://...)..."
+                                                    onChange={e => setNewImageUrl(e.target.value)}
                                                 />
                                                 <button
                                                     type="button"
                                                     className="btn btnGhost btnSm"
                                                     style={{ height: 40 }}
+                                                    onClick={addImage}
                                                 >
-                                                    Thêm ảnh
+                                                    Thêm
                                                 </button>
                                             </div>
                                         </div>
@@ -490,7 +720,9 @@ export default function ProductManagement() {
                                             <div className="fieldGrid">
                                                 <div className="formField span2">
                                                     <label>Chất liệu (material) <sup>*</sup></label>
-                                                    <textarea value={editingProduct.specs?.material || ''}/>
+                                                    <textarea value={editingProduct.specs?.material || ''}
+                                                              onChange={e => changeSpecialists("material", e.target.value)}
+                                                    />
                                                 </div>
 
                                                 <div className="formField">
@@ -498,6 +730,7 @@ export default function ProductManagement() {
                                                     <textarea
                                                         placeholder="VD: 3.8 kg (Size S)"
                                                         value={editingProduct.specs?.weight || ''}
+                                                        onChange={e => changeSpecialists("weight", e.target.value)}
                                                     />
                                                 </div>
 
@@ -506,6 +739,7 @@ export default function ProductManagement() {
                                                     <textarea
                                                         placeholder="VD: 55 x 36 x 23 cm"
                                                         value={editingProduct.specs?.dimensions || ''}
+                                                        onChange={e => changeSpecialists("dimensions", e.target.value)}
                                                     />
                                                 </div>
 
@@ -514,6 +748,7 @@ export default function ProductManagement() {
                                                     <textarea
                                                         placeholder="VD: 42 Lít"
                                                         value={editingProduct.specs?.capacity || ''}
+                                                        onChange={e => changeSpecialists("capacity", e.target.value)}
                                                     />
                                                 </div>
 
@@ -522,6 +757,7 @@ export default function ProductManagement() {
                                                     <textarea
                                                         placeholder="VD: 8 Bánh xe xoay 360 độ"
                                                         value={editingProduct.specs?.wheels || ''}
+                                                        onChange={e => changeSpecialists("wheels", e.target.value)}
                                                     />
                                                 </div>
 
@@ -530,6 +766,7 @@ export default function ProductManagement() {
                                                     <textarea
                                                         placeholder="VD: Khóa mã số TSA"
                                                         value={editingProduct.specs?.lock || ''}
+                                                        onChange={e => changeSpecialists("lock", e.target.value)}
                                                     />
                                                 </div>
 
@@ -538,6 +775,7 @@ export default function ProductManagement() {
                                                     <textarea
                                                         placeholder="VD: 10 năm chính hãng"
                                                         value={editingProduct.specs?.warranty || ''}
+                                                        onChange={e => changeSpecialists("warranty", e.target.value)}
                                                     />
                                                 </div>
 
@@ -599,7 +837,7 @@ export default function ProductManagement() {
                                                     <p>Slug (Đường dẫn URL): {selectedProduct.slug}</p>
                                                     <p>Mã SKU: {selectedProduct.sku}</p>
                                                     <p>Thương hiệu: {selectedProduct.brand}</p>
-                                                    <p>Loại sản phẩm: {selectedProduct.category}</p>
+                                                    <p>Loại sản phẩm: {ALL_CATEGORY[selectedProduct.category]}</p>
                                                     <div className="toggleRow">
                                                         <p>Hàng mới: {selectedProduct.isNewArrival ? "true" : "false"}</p>
                                                         <p>Bán chạy: {selectedProduct.isBestSeller ? "true" : "false"}</p>
