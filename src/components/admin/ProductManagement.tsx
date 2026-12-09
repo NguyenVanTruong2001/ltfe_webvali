@@ -43,7 +43,7 @@ export default function ProductManagement() {
     const [newColorName, setNewColorName] = useState("");
     const [newColorHex, setNewColorHex] = useState("#12263a");
     const [newImageUrl, setNewImageUrl] = useState("");
-    const products = productState.products;
+    const products: ProductInterface[] = productState.products;
     const filteredProducts = products.filter(
         (p) =>
             p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -51,7 +51,7 @@ export default function ProductManagement() {
             p.brand.toLowerCase().includes(searchTerm.toLowerCase())
     );
 
-    const syncProducts = (updater: (prev: ProductInterface[]) => ProductInterface[]) => {
+    const syncProducts = (updater: (prevState: ProductInterface[]) => ProductInterface[]) => {
         setProductState((prevState) => {
             const next = updater(prevState.products);
             try {sessionStorage.setItem(PRODUCT_STORAGE, JSON.stringify(next));}
@@ -75,7 +75,7 @@ export default function ProductManagement() {
             sizes: ["S", "M", "L"],
             colors: [{ name: "Đen Thạch Anh", hex: "#1A1A1A" }],
             images: [
-                "https://plus.unsplash.com/premium_photo-1684407616508-b9e82c8bc8a0?w=600&auto=format&fit=crop&q=60",
+                "https://cdn.hstatic.net/products/200000117085/xanhduong_cabin5321_1_373151f98e3544618cd5e6fc85cb5dd0.jpg",
             ],
             description: "",
             specs: {
@@ -114,7 +114,8 @@ export default function ProductManagement() {
         setEditingProduct({
             ...editingProduct,
             name: string,
-            slug: editingProduct.id ? editingProduct.slug : toSlug(string)
+            slug: editingProduct.id ? editingProduct.slug : toSlug(string),
+            sku: editingProduct.id ? editingProduct.sku : ("VL-" + (products.length + 1))
         })
     }
 
@@ -451,7 +452,6 @@ export default function ProductManagement() {
                                                     <input
                                                         readOnly={true}
                                                         type="text"
-                                                        placeholder="vali-khung-nhom-horizon-titan"
                                                         value={editingProduct.slug || ''}
                                                         onChange={(e) =>
                                                             setEditingProduct({ ...editingProduct, slug: e.target.value })
@@ -462,9 +462,9 @@ export default function ProductManagement() {
                                                 <div className="formField">
                                                     <label>Mã SKU <sup>*</sup></label>
                                                     <input
+                                                        readOnly={true}
                                                         type="text"
                                                         required
-                                                        placeholder="VD: HT-2026-BLK"
                                                         value={editingProduct.sku || ''}
                                                         onChange={(e) =>
                                                             setEditingProduct({ ...editingProduct, sku: e.target.value })
@@ -481,10 +481,10 @@ export default function ProductManagement() {
                                                         }
                                                     >
                                                         <option value="HOL">HOL</option>
-                                                        <option value="Pisani">Pisani</option>
-                                                        <option value="Larita">Larita</option>
-                                                        <option value="Bamozo">Bamozo</option>
-                                                        <option value="Mr.Vui">Mr.Vui</option>
+                                                        <option value="Samsonite">Samsonite</option>
+                                                        <option value="Kamiliant">Kamiliant</option>
+                                                        <option value="American Tourister">American Tourister</option>
+                                                        <option value="Delsey">Delsey</option>
                                                     </select>
                                                 </div>
 
@@ -496,10 +496,11 @@ export default function ProductManagement() {
                                                             setEditingProduct({ ...editingProduct, category: e.target.value })
                                                         }
                                                     >
-                                                        <option value="suitchase-hard">Vali khung nhôm</option>
-                                                        <option value="suitcase-soft">Vali nhựa PP</option>
-                                                        <option value="travel-bag">Vali nhựa PC</option>
-                                                        <option value="accessory">Vali vải</option>
+                                                        <option value="vali-nhua">Vali kéo nhựa</option>
+                                                        <option value="vali-vai">Vali kéo vải</option>
+                                                        <option value="vali-size-trung">Vali size trung</option>
+                                                        <option value="vali-size-dai">Vali size đại</option>
+                                                        <option value="vali-tre-em">Vali trẻ em</option>
                                                     </select>
                                                 </div>
                                             </div>
