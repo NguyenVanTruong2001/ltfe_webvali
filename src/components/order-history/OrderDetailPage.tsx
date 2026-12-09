@@ -7,6 +7,7 @@ import {cancelOrderAsync, selectOrderByCode, selectOrdersLoading} from "../../st
 import {ordersApi} from "../../services/ordersApi.ts";
 import {formatPrice} from "../../lib/productList/format.ts";
 import type {OrderInterface, OrderStatus, PaymentMethod, ShippingMethod} from "../../dataset/Orders.tsx";
+import {getSession} from "../account/session.ts";
 
 const STATUS_LABEL: Record<OrderStatus, string> = {
     pending: "Chờ xác nhận",
@@ -32,6 +33,7 @@ const PROGRESS_STEPS: {key: string; label: string}[] = [
     {key: "shipping", label: "Đang vận chuyển"},
     {key: "delivered", label: "Đã giao"},
 ];
+
 function formatDateTime(iso: string): string {
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return iso;
@@ -61,7 +63,23 @@ export default function OrderDetailPage() {
     const [isCancelling, setIsCancelling] = useState(false);
     const [cancelError, setCancelError] = useState<string | null>(null);
 
-    const order = orderFromStore ?? fetchedOrder;
+    const rawOrder = orderFromStore ?? fetchedOrder;
+    const session = getSession();
+
+    const isOwner = (() => {
+        if (!rawOrder || !session) return false;
+        if (session.user.role === "Admin") return true;
+        if (rawOrder.userId !== undefined && rawOrder.userId !== null) {
+            return String(rawOrder.userId) === String(session.user.id);
+        }
+        const currentEmail = session.user.email?.trim().toLowerCase();
+        if (currentEmail && rawOrder.customer?.email) {
+            return rawOrder.customer.email.trim().toLowerCase() === currentEmail;
+        }
+        return false;
+    })();
+
+    const order = isOwner ? rawOrder : null;
 
     useEffect(() => {
         if (!code || orderFromStore) return;
@@ -129,7 +147,7 @@ export default function OrderDetailPage() {
                         <p className="emptyTitle" style={{padding: "3rem 0"}}>Đang tải thông tin đơn hàng...</p>
                     ) : !order ? (
                         <p className="detailMissing">
-                            Không tìm thấy đơn hàng {code ? <strong>{code}</strong> : "này"}.
+                            Không tìm thấy đơn hàng {code ? <strong>{code}</strong> : "này"} trong tài khoản của bạn.
                             <br />
                             <Link to="/orders" className="btn btnPrimary" style={{marginTop: "1rem"}}>
                                 Về lịch sử đơn hàng
