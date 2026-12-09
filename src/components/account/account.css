@@ -1,0 +1,143 @@
+.account {
+    padding-bottom: 64px;
+}
+
+.accountLayout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 32px;
+    margin-top: 24px;
+    align-items: start;
+}
+
+.accountSide {
+    display: grid;
+    gap: 16px;
+}
+
+.accountCard {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 18px;
+    border: 1px solid var(--line);
+    background: #fff;
+    box-shadow: var(--shadowSoft);
+}
+
+.accountAvatar {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--strap);
+    font-family: var(--fontDisplay);
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.accountName {
+    margin: 0;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.accountMail {
+    margin: 2px 0 6px;
+    font-size: 13px;
+    color: var(--inkSoft);
+    overflow-wrap: anywhere;
+}
+
+.accountRole {
+    display: inline-block;
+    padding: 2px 8px;
+    background: var(--sky);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.accountMenu {
+    display: grid;
+    border: 1px solid var(--line);
+    background: #fff;
+}
+
+.accountMenuItem {
+    display: block;
+    padding: 13px 16px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.accountMenuItem:last-child {
+    border-bottom: 0;
+}
+
+.accountMenuItem:hover {
+    background: var(--sky);
+}
+
+.accountMenuItem.isActive {
+    background: var(--sky);
+    box-shadow: inset 4px 0 0 var(--strap);
+    font-weight: 700;
+}
+
+.accountMenuItem.isDanger {
+    color: var(--coral);
+}
+
+.accountMenuItem:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+}
+
+.accountPanel {
+    padding: 28px;
+    border: 1px solid var(--line);
+    background: #fff;
+    box-shadow: var(--shadowSoft);
+}
+
+.accountTitle {
+    margin: 0;
+    font-family: var(--fontDisplay);
+    font-size: 28px;
+}
+
+.accountPanel .form {
+    margin-top: 20px;
+    max-width: 560px;
+}
+
+.accountActions {
+    display: flex;
+    gap: 12px;
+}
+
+.accountCheck {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+@media (max-width: 860px) {
+    .accountLayout {
+        grid-template-columns: 1fr;
+    }
+
+    .accountPanel {
+        padding: 20px;
+    }
+}
