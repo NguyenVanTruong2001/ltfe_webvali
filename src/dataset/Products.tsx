@@ -25,6 +25,7 @@ export interface ProductInterface {
     colors: ProductColor[]
     sizes: string[]
     inStock: boolean
+    stock?: number
     isBestSeller: boolean
     isNewArrival: boolean
     category: string
