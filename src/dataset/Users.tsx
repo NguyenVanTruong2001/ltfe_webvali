@@ -1,5 +1,5 @@
 export interface UsersInterface {
-    id: number
+    id: number | string
     fullname: string
     email: string
     telephone: string

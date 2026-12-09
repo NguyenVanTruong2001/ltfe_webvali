@@ -61,7 +61,7 @@ export const LogIn: React.FC<LogInProps> = ({onNav, onAuthSuccess}) => {
         passwordRef.current?.focus();
     }
 
-    const handleLogIn = (e: React.SubmitEvent<HTMLFormElement>) => {
+    const handleLogIn = async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
         if (isLoading) return;
         setFormStatus("");
@@ -76,23 +76,21 @@ export const LogIn: React.FC<LogInProps> = ({onNav, onAuthSuccess}) => {
 
         setIsLoading(true);
 
-        setTimeout(() => {
-            const user = logIn({
-                identifier: logInId,
-                password: password,
-                isRemembered: remember
-            });
+        const user = await logIn({
+            identifier: logInId,
+            password: password,
+            isRemembered: remember
+        });
 
-            if (!user.isSuccess || !user.session || !user.redirection) {
-                setIsLoading(false);
-                setFormStatus(user.message || "Đăng nhập thất bại. Vui lòng thử lại.");
-                return;
-            }
+        if (!user.isSuccess || !user.session || !user.redirection) {
+            setIsLoading(false);
+            setFormStatus(user.message || "Đăng nhập thất bại. Vui lòng thử lại.");
+            return;
+        }
 
-            onAuthSuccess?.(user);
-            if (onNav) onNav(user.redirection, user.session);
-            else window.location.assign(user.redirection)
-        }, 1000)
+        onAuthSuccess?.(user);
+        if (onNav) onNav(user.redirection, user.session);
+        else window.location.assign(user.redirection)
     }
 
     return (

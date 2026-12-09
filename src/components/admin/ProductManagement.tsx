@@ -5,7 +5,7 @@ import {useState} from "react";
 import {formatPrice} from "../../lib/productList/format.ts";
 
 const ALL_SIZES = ["S", "M", "L"];
-const ALL_CATEGORY = {
+const ALL_CATEGORY: Record<string, string> = {
     "vali-nhua": "Vali kéo nhựa",
     "vali-vai": "Vali kéo vải",
     "vali-size-trung": "Vali size trung",
@@ -38,8 +38,8 @@ export default function ProductManagement() {
     });
     const [searchTerm, setSearchTerm] = useState("");
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [selectedProduct, setSelectedProduct] = useState<ProductInterface>(null);
-    const [editingProduct, setEditingProduct] = useState<Partial<ProductInterface>>(null);
+    const [selectedProduct, setSelectedProduct] = useState<ProductInterface | null>(null);
+    const [editingProduct, setEditingProduct] = useState<Partial<ProductInterface> | null>(null);
     const [newColorName, setNewColorName] = useState("");
     const [newColorHex, setNewColorHex] = useState("#12263a");
     const [newImageUrl, setNewImageUrl] = useState("");
@@ -215,7 +215,7 @@ export default function ProductManagement() {
 
         const price = editingProduct.price || 0;
         const originalPrice = editingProduct.originalPrice || price;
-        const discountPercent = Math.round(100 - editingProduct.price * 100 / editingProduct.originalPrice);
+        const discountPercent = originalPrice > 0 ? Math.round(100 - price * 100 / originalPrice) : 0;
         const cleanImages = (editingProduct.images || []).map(u => u);
         const finalImages = cleanImages.length > 0 ? cleanImages : [];
         const finalColors =
@@ -225,14 +225,15 @@ export default function ProductManagement() {
         const finalSizes =
             editingProduct.sizes && editingProduct.sizes.length > 0 ? editingProduct.sizes : ["S"];
 
+        const specs = editingProduct.specs ?? {};
         const finalSpecs: ProductInterface["specs"] = {
-            material: editingProduct.specs.material || "",
-            weight: editingProduct.specs.weight || "",
-            dimensions: editingProduct.specs.dimensions || "",
-            capacity: editingProduct.specs.capacity || "",
-            wheels: editingProduct.specs.wheels || "",
-            lock: editingProduct.specs.lock || "",
-            warranty: editingProduct.specs.warranty || "",
+            material: specs.material || "",
+            weight: specs.weight || "",
+            dimensions: specs.dimensions || "",
+            capacity: specs.capacity || "",
+            wheels: specs.wheels || "",
+            lock: specs.lock || "",
+            warranty: specs.warranty || "",
         };
 
         if (editingProduct.id !== undefined) {
@@ -269,9 +270,9 @@ export default function ProductManagement() {
                 price,
                 originalPrice,
                 discountPercent,
-                inStock: editingProduct.inStock,
-                isBestSeller: editingProduct.isBestSeller,
-                isNewArrival: editingProduct.isNewArrival,
+                inStock: editingProduct.inStock ?? true,
+                isBestSeller: editingProduct.isBestSeller ?? false,
+                isNewArrival: editingProduct.isNewArrival ?? false,
                 rating: 0,
                 reviewCount: 0,
                 sizes: finalSizes,
@@ -585,7 +586,7 @@ export default function ProductManagement() {
                                             </div>
                                             <div style={{ marginTop: 10, fontSize: 13, color: 'var(--inkSoft)' }}>
                                                 Phần trăm giảm giá tự động tính:{' '}
-                                                <strong style={{ color: 'var(--coral)' }}>-{Math.round(100 - editingProduct.price * 100 / editingProduct.originalPrice)}%</strong>
+                                                <strong style={{ color: 'var(--coral)' }}>-{(editingProduct.price && editingProduct.originalPrice) ? Math.round(100 - editingProduct.price * 100 / editingProduct.originalPrice) : 0}%</strong>
                                             </div>
                                         </div>
 

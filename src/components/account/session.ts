@@ -1,7 +1,7 @@
 import type {Role, UsersInterface} from "../../dataset/Users.tsx";
 
 export interface SessionUser {
-    id: number
+    id: number | string
     fullname: string
     email: string
     telephone: string

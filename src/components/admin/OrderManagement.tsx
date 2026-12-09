@@ -165,7 +165,7 @@ export default function OrderManagement() {
                                             Số điện thoại: {selectedOrder.customer?.phone}
                                         </div>
                                         <div>
-                                            Ngày nhận hàng: {selectedOrder.deliveredAt ? formatOrderDate(selectedOrder.deliveredAt) : "—"}
+                                            Ngày nhận hàng: {formatOrderDate(selectedOrder.deliveredAt ?? "")}
                                         </div>
                                         <div>
                                             Ghi chú: {selectedOrder.customer?.note}
