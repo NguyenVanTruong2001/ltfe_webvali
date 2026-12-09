@@ -270,7 +270,8 @@
         "lock": "Khóa số âm chuẩn TSA",
         "wheels": "4 bánh đôi xoay êm ái",
         "warranty": "Bảo hành quốc tế 5 năm"
-      }
+      },
+      "stock": 18
     },
     {
       "id": "6",
@@ -1926,7 +1927,15 @@
       "password": "Anhhau@05",
       "role": "User",
       "id": "jNQmRetRlsc"
+    },
+    {
+      "fullname": "Cao Nhật Nam",
+      "email": "20130325@st.hcmuaf.edu.vn",
+      "telephone": "0888919452",
+      "password": "namcao123",
+      "role": "User",
+      "id": "_7jQa7V1GhU"
     }
-  ],
-  "$schema": "./node_modules/json-server/schema.json"
+  ]
+
 }
