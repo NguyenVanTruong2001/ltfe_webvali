@@ -1,4 +1,5 @@
 import type {ProductInterface} from '../../dataset/Products.tsx'
+import {resolveProductStock} from '../../services/productService.ts'
 import type {CartLine} from '../../store/cartSlice.ts'
 
 export interface CartEntry {
@@ -11,16 +12,26 @@ export function buildEntries(lines: CartLine[], products: ProductInterface[]): C
     return lines.map((line) => ({line, product: byId.get(line.productId)}))
 }
 
+export function availableStockOf(product: ProductInterface | undefined): number {
+    if (!product) return 0
+    return resolveProductStock(product)
+}
+
 export function isPurchasable(entry: CartEntry): boolean {
-    return entry.product !== undefined && entry.product.inStock
+    if (!entry.product || !entry.product.inStock) return false
+    const stock = availableStockOf(entry.product)
+    return stock > 0 && entry.line.quantity <= stock
 }
 
 export function isUnavailable(entry: CartEntry): boolean {
-    return entry.product !== undefined && !entry.product.inStock
+    if (!entry.product) return false
+    return !entry.product.inStock || availableStockOf(entry.product) <= 0
 }
 
 export function lineTotal(entry: CartEntry): number {
-    return entry.product && entry.product.inStock ? entry.product.price * entry.line.quantity : 0
+    return entry.product && entry.product.inStock && availableStockOf(entry.product) > 0
+        ? entry.product.price * entry.line.quantity
+        : 0
 }
 
 export function subtotalOf(entries: CartEntry[]): number {
@@ -37,7 +48,7 @@ export function variantLabel(line: CartLine): string {
 
 export function savingsOf(entries: CartEntry[]): number {
     return entries.reduce((sum, entry) => {
-        if (!entry.product || !entry.product.inStock) return sum
+        if (!entry.product || !entry.product.inStock || availableStockOf(entry.product) <= 0) return sum
         return sum + Math.max(0, entry.product.originalPrice - entry.product.price) * entry.line.quantity
     }, 0)
 }
