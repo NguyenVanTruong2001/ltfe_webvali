@@ -5,6 +5,7 @@ import {clampQuantity, MAX_QUANTITY, MIN_QUANTITY} from "../../lib/productDetail
 interface CartQuantityProps {
     name: string
     quantity: number
+    maxStock?: number
     disabled?: boolean
     onChange: (quantity: number) => void
 }
@@ -17,8 +18,18 @@ function Icon({id}: {id: string}) {
     );
 }
 
-export default function CartQuantity({name, quantity, disabled = false, onChange}: CartQuantityProps) {
+export default function CartQuantity({
+                                         name,
+                                         quantity,
+                                         maxStock,
+                                         disabled = false,
+                                         onChange,
+                                     }: CartQuantityProps) {
     const [draft, setDraft] = useState(String(quantity));
+
+    const effectiveMax = typeof maxStock === "number" && maxStock >= MIN_QUANTITY
+        ? Math.min(MAX_QUANTITY, Math.floor(maxStock))
+        : MAX_QUANTITY;
 
     useEffect(() => {
         setDraft(String(quantity));
@@ -30,7 +41,7 @@ export default function CartQuantity({name, quantity, disabled = false, onChange
             setDraft(String(quantity));
             return;
         }
-        const next = clampQuantity(parsed);
+        const next = Math.min(effectiveMax, clampQuantity(parsed));
         setDraft(String(next));
         if (next !== quantity) onChange(next);
     };
@@ -48,7 +59,7 @@ export default function CartQuantity({name, quantity, disabled = false, onChange
                 type="button"
                 aria-label={`Giảm số lượng ${name}`}
                 disabled={disabled || quantity <= MIN_QUANTITY}
-                onClick={() => onChange(quantity - 1)}
+                onClick={() => onChange(Math.max(MIN_QUANTITY, quantity - 1))}
             >
                 <Icon id="iMinus" />
             </button>
@@ -56,7 +67,7 @@ export default function CartQuantity({name, quantity, disabled = false, onChange
                 type="number"
                 inputMode="numeric"
                 min={MIN_QUANTITY}
-                max={MAX_QUANTITY}
+                max={effectiveMax}
                 value={draft}
                 disabled={disabled}
                 aria-label={`Số lượng ${name}`}
@@ -67,8 +78,8 @@ export default function CartQuantity({name, quantity, disabled = false, onChange
             <button
                 type="button"
                 aria-label={`Tăng số lượng ${name}`}
-                disabled={disabled || quantity >= MAX_QUANTITY}
-                onClick={() => onChange(quantity + 1)}
+                disabled={disabled || quantity >= effectiveMax}
+                onClick={() => onChange(Math.min(effectiveMax, quantity + 1))}
             >
                 <Icon id="iPlus" />
             </button>
