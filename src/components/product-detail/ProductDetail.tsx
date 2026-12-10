@@ -1,4 +1,4 @@
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import {useNavigate} from "react-router";
 import type {ProductInterface} from "../../dataset/Products.tsx";
 import ProductBreadcrumb from "./ProductBreadcrumb.tsx";
@@ -11,10 +11,12 @@ import ProductTabs from "./ProductTabs.tsx";
 import RelatedProducts from "./RelatedProducts.tsx";
 import {useProductOptions} from "../../hooks/useProductOptions.ts";
 import {useAppDispatch, useAppSelector} from "../../store/hooks.ts";
-import {addToCart} from "../../store/cartSlice.ts";
+import {addToCart, selectCartLines} from "../../store/cartSlice.ts";
 import {selectWishIds, toggleWish} from "../../store/wishlistSlice.ts";
 import {getSession} from "../account/session.ts";
 import {imageIndexOfColor} from "../../lib/productList/image.ts";
+import {resolveProductStock} from "../../services/productService.ts";
+import {MIN_QUANTITY} from "../../lib/productDetail/options.ts";
 
 export default function ProductDetail({product}: {product: ProductInterface}) {
     const options = useProductOptions(product);
@@ -22,15 +24,39 @@ export default function ProductDetail({product}: {product: ProductInterface}) {
     const navigate = useNavigate();
     const session = getSession();
     const wished = useAppSelector((state) => selectWishIds(state).includes(product.id));
+    const cartLines = useAppSelector(selectCartLines);
     const [notice, setNotice] = useState<string | null>(null);
 
+    const maxStock = resolveProductStock(product);
+    const effectivelyInStock = product.inStock && maxStock > 0;
+
+    // Tổng số lượng sản phẩm này (mọi biến thể) đã có sẵn trong giỏ
+    const inCartQuantity = cartLines
+        .filter((line) => line.productId === product.id)
+        .reduce((sum, line) => sum + line.quantity, 0);
+
+    const remainingToAdd = Math.max(0, maxStock - inCartQuantity);
+
+    // Tự động điều chỉnh nếu số lượng đang chọn vượt quá phần tồn kho còn lại
+    useEffect(() => {
+        if (remainingToAdd > 0 && options.quantity > remainingToAdd) {
+            options.setQuantity(remainingToAdd);
+        } else if (remainingToAdd === 0 && options.quantity !== MIN_QUANTITY) {
+            options.setQuantity(MIN_QUANTITY);
+        }
+    }, [remainingToAdd, options]);
+
     const addCurrentToCart = () => {
+        if (!effectivelyInStock || remainingToAdd <= 0) return false;
+        const qtyToAdd = Math.min(options.quantity, remainingToAdd);
         dispatch(addToCart({
             productId: product.id,
             color: options.color,
             size: options.size,
-            quantity: options.quantity,
+            quantity: qtyToAdd,
+            maxStock,
         }));
+        return qtyToAdd;
     };
 
     const handleColorChange = (color: string) => {
@@ -39,12 +65,18 @@ export default function ProductDetail({product}: {product: ProductInterface}) {
     };
 
     const handleAddToCart = () => {
-        addCurrentToCart();
-        setNotice(`Đã thêm ${options.quantity} sản phẩm vào giỏ hàng.`);
+        const added = addCurrentToCart();
+        if (!added) {
+            setNotice(`Bạn đã thêm tối đa ${maxStock} sản phẩm hiện có trong kho vào giỏ hàng.`);
+            return;
+        }
+        setNotice(`Đã thêm ${added} sản phẩm vào giỏ hàng.`);
     };
 
     const handleBuyNow = () => {
-        addCurrentToCart();
+        if (remainingToAdd > 0) {
+            addCurrentToCart();
+        }
         navigate("/checkout");
     };
 
@@ -71,7 +103,9 @@ export default function ProductDetail({product}: {product: ProductInterface}) {
                     {session ? (
                         <ProductBuyRow
                             quantity={options.quantity}
-                            inStock={product.inStock}
+                            inStock={effectivelyInStock}
+                            maxStock={maxStock}
+                            inCartQuantity={inCartQuantity}
                             wished={wished}
                             notice={notice}
                             onQuantityChange={options.setQuantity}
@@ -88,7 +122,7 @@ export default function ProductDetail({product}: {product: ProductInterface}) {
                 price={product.price}
                 originalPrice={product.originalPrice}
                 discountPercent={product.discountPercent}
-                inStock={product.inStock}
+                inStock={effectivelyInStock && remainingToAdd > 0}
                 onAddToCart={handleAddToCart}
             />
         </>
