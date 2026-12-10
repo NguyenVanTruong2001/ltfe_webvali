@@ -4,6 +4,8 @@ import {MAX_QUANTITY, MIN_QUANTITY} from "../../lib/productDetail/options.ts";
 interface ProductBuyRowProps {
     quantity: number
     inStock: boolean
+    maxStock: number
+    inCartQuantity?: number
     wished: boolean
     notice: string | null
     onQuantityChange: (quantity: number) => void
@@ -21,17 +23,46 @@ function Icon({id, className = "icon"}: {id: string, className?: string}) {
 }
 
 export default function ProductBuyRow({
-    quantity, inStock, wished, notice, onQuantityChange, onAddToCart, onBuyNow, onToggleWish,
-}: ProductBuyRowProps) {
+                                          quantity,
+                                          inStock,
+                                          maxStock,
+                                          inCartQuantity = 0,
+                                          wished,
+                                          notice,
+                                          onQuantityChange,
+                                          onAddToCart,
+                                          onBuyNow,
+                                          onToggleWish,
+                                      }: ProductBuyRowProps) {
+    const remainingToAdd = Math.max(0, maxStock - inCartQuantity);
+    const effectiveMax = Math.max(MIN_QUANTITY, Math.min(MAX_QUANTITY, remainingToAdd || maxStock));
+    const canAddMore = inStock && remainingToAdd > 0;
+
+    const handleInputChange = (rawValue: number) => {
+        if (Number.isNaN(rawValue)) return;
+        const clamped = Math.max(MIN_QUANTITY, Math.min(effectiveMax, Math.floor(rawValue)));
+        onQuantityChange(clamped);
+    };
+
     return (
         <>
+            <p className="stockHint" style={{marginBottom: "0.75rem", fontSize: "0.9rem", color: "#4b5563"}}>
+                {!inStock || maxStock <= 0 ? (
+                    <strong style={{color: "#b91c1c"}}>Tạm hết hàng</strong>
+                ) : (
+                    <>
+                        Còn <strong>{maxStock}</strong> sản phẩm trong kho
+                        {inCartQuantity > 0 && ` (đã có ${inCartQuantity} trong giỏ hàng)`}
+                    </>
+                )}
+            </p>
             <div className="buyRow">
                 <div className="qtyBox">
                     <button
                         type="button"
                         aria-label="Giảm số lượng"
-                        disabled={quantity <= MIN_QUANTITY}
-                        onClick={() => onQuantityChange(quantity - 1)}
+                        disabled={!canAddMore || quantity <= MIN_QUANTITY}
+                        onClick={() => onQuantityChange(Math.max(MIN_QUANTITY, quantity - 1))}
                     >
                         <Icon id="iMinus" />
                     </button>
@@ -41,22 +72,32 @@ export default function ProductBuyRow({
                         name="quantity"
                         value={quantity}
                         min={MIN_QUANTITY}
-                        max={MAX_QUANTITY}
+                        max={effectiveMax}
+                        disabled={!canAddMore}
                         aria-label="Số lượng"
-                        onChange={(event) => onQuantityChange(event.target.valueAsNumber)}
+                        onChange={(event) => handleInputChange(event.target.valueAsNumber)}
                     />
                     <button
                         type="button"
                         aria-label="Tăng số lượng"
-                        disabled={quantity >= MAX_QUANTITY}
-                        onClick={() => onQuantityChange(quantity + 1)}
+                        disabled={!canAddMore || quantity >= effectiveMax}
+                        onClick={() => onQuantityChange(Math.min(effectiveMax, quantity + 1))}
                     >
                         <Icon id="iPlus" />
                     </button>
                 </div>
-                <button type="button" className="btn btnPrimary addBtn" disabled={!inStock} onClick={onAddToCart}>
+                <button
+                    type="button"
+                    className="btn btnPrimary addBtn"
+                    disabled={!canAddMore}
+                    onClick={onAddToCart}
+                >
                     <Icon id="iBag" />
-                    Thêm vào giỏ hàng
+                    {!inStock || maxStock <= 0
+                        ? "Hết hàng"
+                        : remainingToAdd <= 0
+                            ? "Đã đạt tối đa kho"
+                            : "Thêm vào giỏ hàng"}
                 </button>
                 <button
                     type="button"
@@ -68,7 +109,12 @@ export default function ProductBuyRow({
                     <Icon id="iHeart" className="icon iconLg" />
                 </button>
             </div>
-            <button type="button" className="btn btnDark btnBlock" disabled={!inStock} onClick={onBuyNow}>
+            <button
+                type="button"
+                className="btn btnDark btnBlock"
+                disabled={!inStock || maxStock <= 0}
+                onClick={onBuyNow}
+            >
                 Mua ngay
             </button>
             <p className="addNotice" role="status">
