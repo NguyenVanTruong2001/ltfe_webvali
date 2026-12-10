@@ -1,6 +1,6 @@
 import {createSlice} from '@reduxjs/toolkit'
 import type {PayloadAction} from '@reduxjs/toolkit'
-import {clampQuantity, MAX_QUANTITY} from '../lib/productDetail/options.ts'
+import {clampQuantity, MAX_QUANTITY, MIN_QUANTITY} from '../lib/productDetail/options.ts'
 import {getSession} from '../components/account/session.ts'
 
 const STORAGE_PREFIX = 'valigo:cart'
@@ -8,6 +8,13 @@ const STORAGE_PREFIX = 'valigo:cart'
 function getCartStorageKey(userId?: string | number): string {
     const id = userId ?? getSession()?.user.id
     return id ? `${STORAGE_PREFIX}:${id}` : `${STORAGE_PREFIX}:guest`
+}
+
+function clampWithStock(quantity: number, maxStock?: number): number {
+    const upper = typeof maxStock === 'number' && maxStock >= MIN_QUANTITY
+        ? Math.min(MAX_QUANTITY, Math.floor(maxStock))
+        : MAX_QUANTITY
+    return Math.min(upper, clampQuantity(quantity))
 }
 
 export interface CartLine {
@@ -27,9 +34,10 @@ export interface AddToCartPayload {
     color: string
     size: string
     quantity: number
+    maxStock?: number
 }
 
-export function lineKey({productId, color, size}: Omit<AddToCartPayload, 'quantity'>): string {
+export function lineKey({productId, color, size}: Omit<AddToCartPayload, 'quantity' | 'maxStock'>): string {
     return `${productId}|${color}|${size}`
 }
 
@@ -67,19 +75,26 @@ const cartSlice = createSlice({
     initialState: {lines: loadCart()} as CartState,
     reducers: {
         addToCart(state, action: PayloadAction<AddToCartPayload>) {
-            const key = lineKey(action.payload)
+            const {maxStock, ...itemData} = action.payload
+            if (typeof maxStock === 'number' && maxStock <= 0) return
+
+            const key = lineKey(itemData)
             const existing = state.lines.find((line) => line.key === key)
             if (existing) {
-                existing.quantity = Math.min(MAX_QUANTITY, existing.quantity + action.payload.quantity)
+                existing.quantity = clampWithStock(existing.quantity + itemData.quantity, maxStock)
             } else {
-                state.lines.push({...action.payload, key, quantity: clampQuantity(action.payload.quantity)})
+                state.lines.push({
+                    ...itemData,
+                    key,
+                    quantity: clampWithStock(itemData.quantity, maxStock),
+                })
             }
             saveCart(state.lines)
         },
-        setLineQuantity(state, action: PayloadAction<{key: string, quantity: number}>) {
+        setLineQuantity(state, action: PayloadAction<{key: string; quantity: number; maxStock?: number}>) {
             const line = state.lines.find((item) => item.key === action.payload.key)
             if (line) {
-                line.quantity = clampQuantity(action.payload.quantity)
+                line.quantity = clampWithStock(action.payload.quantity, action.payload.maxStock)
                 saveCart(state.lines)
             }
         },
