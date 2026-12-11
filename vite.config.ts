@@ -11,5 +11,5 @@ export default defineConfig({
       },
     },
   },
-  base: "/ltfe_webvali/"
+  base: "/"
 })
