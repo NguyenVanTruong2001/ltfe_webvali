@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "api": "json-server --watch server/db.json --port 1080",
+    "api": "json-server --watch public/db.json --port 1080",
     "start": "concurrently \"npm run api\" \"npm run dev\"",
     "lint": "oxlint",
     "preview": "vite preview"
