@@ -5,7 +5,7 @@ const PRODUCTS_URL = '/products'
 const DEFAULT_INITIAL_STOCK = 20
 
 const http = axios.create({
-    baseURL: import.meta.env.VITE_API_URL || 'http://localhost:1080',
+    baseURL: import.meta.env.BASE_URL || 'http://localhost:1080',
 })
 
 export function resolveProductStock(product: Pick<ProductInterface, 'stock' | 'inStock'>): number {
