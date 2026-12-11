@@ -168,6 +168,9 @@ export const router = createBrowserRouter([
             { path: "ui/orderDetail.html", element: <Redirect pathname="/order-detail" /> },
             { path: "ui/orderTracking.html", element: <Redirect pathname="/order-tracking" /> },
             { path: "compare", element: <ComparePage />, loader: productsLoader },
-        ],
-    },
-]);
+        ]
+    }],
+    {
+        basename: import.meta.env.BASE_URL,
+    }
+);
