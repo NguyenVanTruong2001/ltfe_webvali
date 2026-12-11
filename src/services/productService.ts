@@ -3,10 +3,26 @@ import type {ProductInterface} from '../dataset/Products.tsx'
 
 const PRODUCTS_URL = '/products'
 const DEFAULT_INITIAL_STOCK = 20
-
+const rawURL = import.meta.env.VITE_API_URL || 'http://localhost:1080';
 const http = axios.create({
-    baseURL: import.meta.env.BASE_URL || 'http://localhost:1080',
-})
+    baseURL: rawURL,
+});
+
+function getStaticDbUrl(): string {
+    const base =
+        import.meta.env.BASE_URL.endsWith('/')
+        ? import.meta.env.BASE_URL
+        : `${import.meta.env.BASE_URL}/`
+    return `${base}db.json`
+}
+
+function normalizeProduct(product: ProductInterface): ProductInterface {
+    return {
+        ...product,
+        id: Number(product.id),
+        stock: resolveProductStock(product),
+    }
+}
 
 export function resolveProductStock(product: Pick<ProductInterface, 'stock' | 'inStock'>): number {
     if (typeof product.stock === 'number' && Number.isFinite(product.stock)) {
@@ -15,13 +31,28 @@ export function resolveProductStock(product: Pick<ProductInterface, 'stock' | 'i
     return product.inStock ? DEFAULT_INITIAL_STOCK : 0
 }
 
+async function fetchFromStaticDb(signal?: AbortSignal): Promise<ProductInterface[]> {
+    const res = await fetch(getStaticDbUrl(), { signal, cache: 'no-store' });
+    if (!res.ok) {
+        throw new Error(`Không tải được ${getStaticDbUrl()} (HTTP ${res.status})`);
+    }
+    const data =
+        (await res.json()) as { products?: ProductInterface[] } | ProductInterface[];
+    const list = Array.isArray(data) ? data : data.products ?? [];
+    return list.map(normalizeProduct);
+}
+
 export async function fetchProducts(signal?: AbortSignal): Promise<ProductInterface[]> {
-    const response = await http.get<ProductInterface[]>(PRODUCTS_URL, {signal})
-    return response.data.map((product) => ({
-        ...product,
-        id: Number(product.id),
-        stock: resolveProductStock(product),
-    }))
+    try {
+        const response =
+            await http.get<ProductInterface[]>(PRODUCTS_URL, {signal});
+        return response.data.map(normalizeProduct);
+    } catch (error) {
+        if (axios.isCancel(error)) {
+            throw error;
+        }
+        return fetchFromStaticDb(signal);
+    }
 }
 
 export interface StockAdjustment {
@@ -66,18 +97,27 @@ export async function adjustProductsStock(adjustments: StockAdjustment[]): Promi
         const nextStock = Math.max(0, currentStock + delta)
         const nextInStock = nextStock > 0
 
-        const res = await http.patch<ProductInterface>(`${PRODUCTS_URL}/${productId}`, {
-            stock: nextStock,
-            inStock: nextInStock,
-        })
+        try {
+            const res =
+                await http.patch<ProductInterface>(`${PRODUCTS_URL}/${productId}`, {
+                    stock: nextStock,
+                    inStock: nextInStock,
+                });
 
-        updatedProducts.push({
-            ...product,
-            ...res.data,
-            id: Number(product.id),
-            stock: nextStock,
-            inStock: nextInStock,
-        })
+            updatedProducts.push({
+                ...product,
+                ...res.data,
+                id: Number(product.id),
+                stock: nextStock,
+                inStock: nextInStock,
+            })
+        } catch {
+            updatedProducts.push({
+                ...product,
+                stock: nextStock,
+                inStock: nextInStock,
+            })
+        }
     }
 
     return updatedProducts
