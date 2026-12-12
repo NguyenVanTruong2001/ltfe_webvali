@@ -25,13 +25,13 @@ export interface AuthResult {
     redirection?: string;
 }
 
-const REDIRECT_MAP: Record<Role, string> = {
-    Admin: `${import.meta.env.BASE_URL}admin/dashboard`,
-    User: `${import.meta.env.BASE_URL}`
+export const REDIRECT_MAP: Record<Role, string> = {
+    Admin: "/admin/dashboard",
+    User: "/"
 };
 
 export function getRedirectPathByRole(role?: Role) {
-    return role ? REDIRECT_MAP[role] ?? `${import.meta.env.BASE_URL}` : `${import.meta.env.BASE_URL}`;
+    return role ? REDIRECT_MAP[role] ?? "/" : "/";
 }
 
 const SERVER_ERROR = "Không kết nối được máy chủ. Hãy chắc chắn đã chạy `npm run api` (cổng 1080).";
