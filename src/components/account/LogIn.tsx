@@ -1,6 +1,6 @@
 import PageHeader from "../Page-Header.tsx";
 import PageFooter from "../Page-Footer.tsx";
-import {Link} from "react-router";
+import {Link, useNavigate} from "react-router";
 import {useRef, useState} from "react";
 import type {SessionAuth} from "./session.ts";
 import type {AuthResult} from "./authentication.ts";
@@ -16,6 +16,7 @@ export interface LogInProps {
 }
 
 export const LogIn: React.FC<LogInProps> = ({onNav, onAuthSuccess}) => {
+    const navigate = useNavigate();
     const [logInId, setLogInId] = useState("");
     const [password, setPassword] = useState("");
     const [remember, setRemember] = useState(false);
@@ -65,7 +66,7 @@ export const LogIn: React.FC<LogInProps> = ({onNav, onAuthSuccess}) => {
         e.preventDefault();
         if (isLoading) return;
         setFormStatus("");
-        
+
         const id = validateLogInId(logInId);
         const pass = validatePassword(password);
         if (!id || !pass) {
@@ -76,21 +77,32 @@ export const LogIn: React.FC<LogInProps> = ({onNav, onAuthSuccess}) => {
 
         setIsLoading(true);
 
-        const user = await logIn({
-            identifier: logInId,
-            password: password,
-            isRemembered: remember
-        });
+        try {
+            const user = await logIn({
+                identifier: logInId,
+                password: password,
+                isRemembered: remember
+            });
 
-        if (!user.isSuccess || !user.session || !user.redirection) {
+            if (!user.isSuccess || !user.session || !user.redirection) {
+                setIsLoading(false);
+                setFormStatus(user.message || "Đăng nhập thất bại. Vui lòng thử lại.");
+                return;
+            }
+
+            onAuthSuccess?.(user);
+            if (onNav) {
+                onNav(user.redirection, user.session);
+            } else {
+                const target = user.redirection.startsWith("/")
+                    ? user.redirection
+                    : `/${user.redirection}`;
+                navigate(target, {replace: true});
+            }
+        } catch {
             setIsLoading(false);
-            setFormStatus(user.message || "Đăng nhập thất bại. Vui lòng thử lại.");
-            return;
+            setFormStatus("Không thể kết nối máy chủ đăng nhập. Vui lòng thử lại.");
         }
-
-        onAuthSuccess?.(user);
-        if (onNav) onNav(user.redirection, user.session);
-        else window.location.assign(user.redirection)
     }
 
     return (
