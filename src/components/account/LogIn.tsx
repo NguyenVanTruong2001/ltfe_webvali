@@ -2,6 +2,7 @@ import PageHeader from "../Page-Header.tsx";
 import PageFooter from "../Page-Footer.tsx";
 import {Link, useNavigate} from "react-router";
 import {useRef, useState} from "react";
+import * as React from "react";
 import type {SessionAuth} from "./session.ts";
 import type {AuthResult} from "./authentication.ts";
 import {logIn, REDIRECT_MAP} from "./authentication.ts";
@@ -25,7 +26,7 @@ function toRelativeRouterPath(rawPath: string): string {
     return clean.startsWith("/") ? clean : `/${clean || ""}`;
 }
 
-function getRouterPathByRole(result: AuthResult): string {
+export function getRouterPathByRole(result: AuthResult): string {
     const role = String(result.session?.user?.role ?? "").trim().toLowerCase();
     if (role === "Admin") return REDIRECT_MAP["Admin"];
     if (role === "User") return REDIRECT_MAP["User"];
