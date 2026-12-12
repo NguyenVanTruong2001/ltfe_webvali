@@ -4,8 +4,7 @@ import {Link, useNavigate} from "react-router";
 import {useRef, useState} from "react";
 import type {SessionAuth} from "./session.ts";
 import type {AuthResult} from "./authentication.ts";
-import * as React from "react";
-import {logIn} from "./authentication.ts";
+import {logIn, REDIRECT_MAP} from "./authentication.ts";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const phonePattern = /^(0)\d{9}$/;
@@ -13,6 +12,24 @@ const phonePattern = /^(0)\d{9}$/;
 export interface LogInProps {
     onNav?: (path: string, sessionAuth: SessionAuth) => void,
     onAuthSuccess?: (result: AuthResult) => void
+}
+
+function toRelativeRouterPath(rawPath: string): string {
+    const baseNoSlash = (import.meta.env.BASE_URL || "/").replace(/\/+$/, "");
+    let clean = rawPath.trim();
+
+    if (baseNoSlash && baseNoSlash !== "/" && (clean === baseNoSlash || clean.startsWith(`${baseNoSlash}/`))) {
+        clean = clean.slice(baseNoSlash.length);
+    }
+
+    return clean.startsWith("/") ? clean : `/${clean || ""}`;
+}
+
+function getRouterPathByRole(result: AuthResult): string {
+    const role = String(result.session?.user?.role ?? "").trim().toLowerCase();
+    if (role === "Admin") return REDIRECT_MAP["Admin"];
+    if (role === "User") return REDIRECT_MAP["User"];
+    return toRelativeRouterPath(result.redirection || "/");
 }
 
 export const LogIn: React.FC<LogInProps> = ({onNav, onAuthSuccess}) => {
@@ -77,32 +94,22 @@ export const LogIn: React.FC<LogInProps> = ({onNav, onAuthSuccess}) => {
 
         setIsLoading(true);
 
-        try {
-            const user = await logIn({
-                identifier: logInId,
-                password: password,
-                isRemembered: remember
-            });
+        const user = await logIn({
+            identifier: logInId,
+            password: password,
+            isRemembered: remember
+        });
 
-            if (!user.isSuccess || !user.session || !user.redirection) {
-                setIsLoading(false);
-                setFormStatus(user.message || "Đăng nhập thất bại. Vui lòng thử lại.");
-                return;
-            }
-
-            onAuthSuccess?.(user);
-            if (onNav) {
-                onNav(user.redirection, user.session);
-            } else {
-                const target = user.redirection.startsWith("/")
-                    ? user.redirection
-                    : `/${user.redirection}`;
-                navigate(target, {replace: true});
-            }
-        } catch {
+        if (!user.isSuccess || !user.session || !user.redirection) {
             setIsLoading(false);
-            setFormStatus("Không thể kết nối máy chủ đăng nhập. Vui lòng thử lại.");
+            setFormStatus(user.message || "Đăng nhập thất bại. Vui lòng thử lại.");
+            return;
         }
+
+        const routerPath = getRouterPathByRole(user);
+        onAuthSuccess?.(user);
+        if (onNav) onNav(routerPath, user.session);
+        else navigate(routerPath, {replace: true});
     }
 
     return (
