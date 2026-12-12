@@ -8,7 +8,7 @@ const http = axios.create({
     baseURL: rawURL,
 });
 
-function getStaticDbUrl(): string {
+export function getStaticDbUrl(): string {
     const base =
         import.meta.env.BASE_URL.endsWith('/')
         ? import.meta.env.BASE_URL
