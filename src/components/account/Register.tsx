@@ -1,11 +1,12 @@
 import PageHeader from "../Page-Header.tsx";
 import PageFooter from "../Page-Footer.tsx";
-import {Link} from "react-router";
+import {Link, useNavigate} from "react-router";
 import type {SessionAuth} from "./session.ts";
 import type {AuthResult} from "./authentication.ts";
 import * as React from "react";
 import {useRef, useState} from "react";
 import {register} from "./authentication.ts";
+import {getRouterPathByRole} from "./LogIn.tsx";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const phonePattern = /^(0)\d{9}$/;
@@ -16,6 +17,7 @@ interface RegisterProps {
 }
 
 export const Register: React.FC<RegisterProps> = ({onNav, onAuthSuccess}) => {
+    const navigate = useNavigate();
     const [fullname, setFullname] = useState("");
     const [email, setEmail] = useState("");
     const [phone, setPhone] = useState("");
@@ -145,7 +147,7 @@ export const Register: React.FC<RegisterProps> = ({onNav, onAuthSuccess}) => {
 
         setIsLoading(true);
 
-        const result = await register({
+        const user = await register({
             fullname,
             email,
             phone,
@@ -153,19 +155,16 @@ export const Register: React.FC<RegisterProps> = ({onNav, onAuthSuccess}) => {
             remember: true,
         });
 
-        if (!result.isSuccess || !result.session || !result.redirection) {
+        if (!user.isSuccess || !user.session || !user.redirection) {
             setIsLoading(false);
-            setFormStatus(result.message || "Đăng ký không thành công. Vui lòng thử lại.");
+            setFormStatus(user.message || "Đăng ký không thành công. Vui lòng thử lại.");
             return;
         }
 
-        onAuthSuccess?.(result);
-
-        if (onNav) {
-            onNav(result.redirection, result.session);
-        } else {
-            window.location.assign(result.redirection);
-        }
+        const routerPath = getRouterPathByRole(user);
+        onAuthSuccess?.(user);
+        if (onNav) onNav(routerPath, user.session);
+        else navigate(routerPath, {replace: true});
     };
 
     return (
