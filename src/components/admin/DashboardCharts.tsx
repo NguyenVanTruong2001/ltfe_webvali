@@ -273,97 +273,97 @@ export const DashboardCharts: React.FC<AdminOverviewTabProps> =
                 </section>
             </div>
 
-                <section className="panel">
-                    <div className="panelHead">
-                        <h2 className="panelTitle">Đơn hàng cần xử lý gần đây</h2>
-                    </div>
+            <section className="panel">
+                <div className="panelHead">
+                    <h2 className="panelTitle">Đơn hàng cần xử lý gần đây</h2>
+                </div>
 
-                    <div className="adminTableWrap">
-                        <table className="adminTable">
-                            <thead>
-                            <tr>
-                                <th>Mã đơn</th>
-                                <th>Khách hàng</th>
-                                <th>Tổng tiền</th>
-                                <th>Trạng thái</th>
+                <div className="adminTableWrap">
+                    <table className="adminTable">
+                        <thead>
+                        <tr>
+                            <th>Mã đơn</th>
+                            <th>Khách hàng</th>
+                            <th>Tổng tiền</th>
+                            <th>Trạng thái</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {orders.slice(0, 4).map((o) => (
+                            <tr key={o.code}>
+                                <td>
+                                    <strong>{o.code}</strong>
+                                    <div style={{ fontSize: 12, color: 'var(--inkSoft)' }}>{formatOrderDate(o.placedAt)}</div>
+                                </td>
+                                <td>{o.customer?.fullName ?? "Khách hàng Valigo"}</td>
+                                <td>
+                                    <strong>{formatPrice(o.total ?? 0)}</strong>
+                                </td>
+                                <td>
+                                    <span className={ORDER_STATUS_MAP[o.status].className}>
+                                        {ORDER_STATUS_MAP[o.status].label}
+                                    </span>
+                                </td>
                             </tr>
-                            </thead>
-                            <tbody>
-                            {orders.slice(0, 4).map((o) => (
-                                <tr key={o.code}>
-                                    <td>
-                                        <strong>{o.code}</strong>
-                                        <div style={{ fontSize: 12, color: 'var(--inkSoft)' }}>{formatOrderDate(o.placedAt)}</div>
-                                    </td>
-                                    <td>{o.customer?.fullName ?? "Khách hàng Valigo"}</td>
-                                    <td>
-                                        <strong>{formatPrice(o.total ?? 0)}</strong>
-                                    </td>
-                                    <td>
-                                        <span className={ORDER_STATUS_MAP[o.status].className}>
-                                            {ORDER_STATUS_MAP[o.status].label}
-                                        </span>
-                                    </td>
-                                </tr>
-                            ))}
-                            </tbody>
-                        </table>
-                    </div>
-                </section>
-
-                <section className="panel">
-                    <div className="panelHead">
-                        <h2 className="panelTitle">Top Sản phẩm Nổi bật</h2>
-                    </div>
-
-                    <div style={{ display: 'grid', gap: 12 }}>
-                        {topProducts.map((p, idx) => (
-                            <div
-                                key={p.id}
-                                style={{
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    gap: 12,
-                                    padding: 10,
-                                    border: '1px solid var(--line)',
-                                }}
-                            >
-                                <span style={{
-                                    width: 26,
-                                    height: 26,
-                                    display: 'grid',
-                                    placeItems: 'center',
-                                    background: idx === 0 ? 'var(--strap)' : 'var(--sky)',
-                                    fontWeight: 700,
-                                    fontSize: 13,
-                                }}
-                                >
-                                    #{idx + 1}
-                                </span>
-                                <img src={p.images[0]} alt={p.name} className="adminThumb" style={{ width: 44, height: 44 }} />
-                                <div style={{ flex: 1, minWidth: 0 }}>
-                                    <div
-                                        style={{
-                                            fontWeight: 600,
-                                            fontSize: 14,
-                                            whiteSpace: 'nowrap',
-                                            overflow: 'hidden',
-                                            textOverflow: 'ellipsis',
-                                        }}
-                                    >
-                                        {p.name}
-                                    </div>
-                                    <div style={{ fontSize: 12, color: 'var(--inkSoft)' }}>
-                                        {p.brand} • {p.rating} ★ ({p.reviewCount} đánh giá)
-                                    </div>
-                                </div>
-                                <strong style={{ fontFamily: 'var(--fontDisplay)', fontSize: 18 }}>
-                                    {formatPrice(p.price)}
-                                </strong>
-                            </div>
                         ))}
-                    </div>
-                </section>
-            </div>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section className="panel">
+                <div className="panelHead">
+                    <h2 className="panelTitle">Top Sản phẩm Nổi bật</h2>
+                </div>
+
+                <div style={{ display: 'grid', gap: 12 }}>
+                    {topProducts.map((p, idx) => (
+                        <div
+                            key={p.id}
+                            style={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: 12,
+                                padding: 10,
+                                border: '1px solid var(--line)',
+                            }}
+                        >
+                            <span style={{
+                                width: 26,
+                                height: 26,
+                                display: 'grid',
+                                placeItems: 'center',
+                                background: idx === 0 ? 'var(--strap)' : 'var(--sky)',
+                                fontWeight: 700,
+                                fontSize: 13,
+                            }}
+                            >
+                                #{idx + 1}
+                            </span>
+                            <img src={p.images[0]} alt={p.name} className="adminThumb" style={{ width: 44, height: 44 }} />
+                            <div style={{ flex: 1, minWidth: 0 }}>
+                                <div
+                                    style={{
+                                        fontWeight: 600,
+                                        fontSize: 14,
+                                        whiteSpace: 'nowrap',
+                                        overflow: 'hidden',
+                                        textOverflow: 'ellipsis',
+                                    }}
+                                >
+                                    {p.name}
+                                </div>
+                                <div style={{ fontSize: 12, color: 'var(--inkSoft)' }}>
+                                    {p.brand} • {p.rating} ★ ({p.reviewCount} đánh giá)
+                                </div>
+                            </div>
+                            <strong style={{ fontFamily: 'var(--fontDisplay)', fontSize: 18 }}>
+                                {formatPrice(p.price)}
+                            </strong>
+                        </div>
+                    ))}
+                </div>
+            </section>
+        </div>
     );
 };
