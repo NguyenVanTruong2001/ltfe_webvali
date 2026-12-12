@@ -11,7 +11,14 @@ export default function AdminPage() {
     const [users, setUsers] = useState<UsersInterface[]>([]);
     useEffect(() => {
         const controller = new AbortController();
-        usersApi.fetchUsers(controller.signal).then(setUsers).catch(() => {});
+        usersApi
+            .fetchUsers(controller.signal)
+            .then(data => {
+                if (!controller.signal.aborted) setUsers(data);
+            })
+            .catch(err => {
+                if (!controller.signal.aborted) console.error(err)
+            });
         return () => controller.abort();
     }, []);
     const [orders, setOrders] = useState(OrdersData);
